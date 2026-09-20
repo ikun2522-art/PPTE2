@@ -15,6 +15,9 @@ namespace PrisonersPayToEat2
     /// <summary>儿童饭票扣费模式：先自己的 / 先父母的 / 合并钱包。</summary>
     public enum ChildPayMode { OwnFirst, ParentFirst, MergedPool }
 
+    /// <summary>收费类别（免付费判定用）：食物 / 娱乐 / 卫生。</summary>
+    public enum FeeCategory { Food, Joy, Hygiene }
+
     /// <summary>
     /// 一条未还清的囚犯间借款记录。还款由借方收入自动触发（见
     /// <see cref="PrisonersPayToEat2Manager.AddTickets"/>），还清后从列表移除；
@@ -59,7 +62,12 @@ namespace PrisonersPayToEat2
         public PPTE2SocialSetting robberySetting = PPTE2SocialSetting.Follow;  // 抢劫
         public PPTE2SocialSetting beggingSetting = PPTE2SocialSetting.Follow;  // 乞讨
         public PPTE2SocialSetting childPaySetting = PPTE2SocialSetting.Follow; // 父母代付（仅儿童）
-        public PPTE2SocialSetting workSetting = PPTE2SocialSetting.Follow;     // 强制工作（内置劳工系统）
+        public PPTE2SocialSetting workSetting    = PPTE2SocialSetting.Follow;     // 强制工作（内置劳工系统）
+        // 免付费：Follow=跟随全局设置，Allow=该类费用全免，Deny=强制收费（覆盖全局豁免）
+        public PPTE2SocialSetting foodFeeSetting    = PPTE2SocialSetting.Follow;  // 食物费
+        public PPTE2SocialSetting joyFeeSetting     = PPTE2SocialSetting.Follow;  // 娱乐费
+        public PPTE2SocialSetting hygieneFeeSetting = PPTE2SocialSetting.Follow;  // 卫生费
+        public int requestCooldownUntilTick = -1; // 派系索要冷却到期时刻（TicksGame）；-1 = 无冷却
 
         public void ExposeData()
         {
@@ -80,6 +88,10 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref beggingSetting, "beggingSetting", PPTE2SocialSetting.Follow);
             Scribe_Values.Look(ref childPaySetting, "childPaySetting", PPTE2SocialSetting.Follow);
             Scribe_Values.Look(ref workSetting, "workSetting", PPTE2SocialSetting.Follow);
+            Scribe_Values.Look(ref foodFeeSetting, "foodFeeSetting", PPTE2SocialSetting.Follow);
+            Scribe_Values.Look(ref joyFeeSetting, "joyFeeSetting", PPTE2SocialSetting.Follow);
+            Scribe_Values.Look(ref hygieneFeeSetting, "hygieneFeeSetting", PPTE2SocialSetting.Follow);
+            Scribe_Values.Look(ref requestCooldownUntilTick, "requestCooldownUntilTick", -1);
         }
     }
 
@@ -342,6 +354,38 @@ namespace PrisonersPayToEat2
                 if (pay > 0f) mgr.DataFor(pawns[i]).ticketBalance -= pay;
                 remaining -= pay;
                 if (remaining <= 0.0001f) break;
+            }
+        }
+
+        // ================= 免付费豁免（食物/娱乐/卫生） =================
+
+        /// <summary>
+        /// 该囚犯当前是否免除某类费用。优先级：
+        /// 每囚犯"强制免费" > 每囚犯"强制收费" > 全局类别豁免 > 食物内容豁免（尸体/营养膏）。
+        /// food 仅在判定食物内容豁免时传入（尸体、营养膏）。
+        /// </summary>
+        public bool IsExempt(Pawn p, FeeCategory category, Thing food = null)
+        {
+            if (p == null) return false;
+            var s = PrisonersPayToEat2Mod.Settings;
+            var d = DataFor(p);
+            var setting = category switch
+            {
+                FeeCategory.Food => d.foodFeeSetting,
+                FeeCategory.Joy => d.joyFeeSetting,
+                _ => d.hygieneFeeSetting
+            };
+            if (setting == PPTE2SocialSetting.Allow) return true;   // 强制免费
+            if (setting == PPTE2SocialSetting.Deny) return false;   // 强制收费（覆盖全局豁免）
+            // Follow：看全局
+            switch (category)
+            {
+                case FeeCategory.Food:
+                    if (s.freeAllFood) return true;
+                    if (food == null) return false;
+                    return food.def != null && s.freeFoodItems.Contains(food.def.defName);
+                case FeeCategory.Joy: return s.freeJoyAll;
+                default: return s.freeHygieneAll;
             }
         }
 
@@ -669,6 +713,8 @@ namespace PrisonersPayToEat2
             PrisonerSocialTicker.ResetTransientState();
             PrisonLaborWageTicker.ResetTransientState();
             Harmony_Ingest.ResetTransientState();
+            PrisonerJoyCharge.ResetTransientState();
+            HygieneBridge.ResetTransientState();
         }
 
         /// <summary>

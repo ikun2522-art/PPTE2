@@ -11,4 +11,16 @@
     <showOnNeedList>true</showOnNeedList>
     <minIntelligence>Humanlike</minIntelligence>
   </NeedDef>
+
+  <!-- 囚犯娱乐需求条（原版囚犯没有娱乐条；随时间衰减，娱乐活动时恢复，可在设置关闭） -->
+  <NeedDef>
+    <defName>PPTE2_PrisonerJoy</defName>
+    <label>recreation</label>
+    <description>This prisoner's need for recreation. It falls over time and is restored when the prisoner entertains themselves. Using recreation buildings costs meal tickets.</description>
+    <needClass>PrisonersPayToEat2.Need_PrisonerJoy</needClass>
+    <listPriority>89</listPriority>
+    <baseLevel>0.5</baseLevel>
+    <showOnNeedList>true</showOnNeedList>
+    <minIntelligence>Humanlike</minIntelligence>
+  </NeedDef>
 </Defs>

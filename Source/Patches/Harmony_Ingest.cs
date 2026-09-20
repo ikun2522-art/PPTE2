@@ -168,6 +168,9 @@ namespace PrisonersPayToEat2
             if (s.ignoreDuringRiot && (ingester.MentalStateDef != null || InPrisonBreak(ingester)))
                 return false;
             if (!IsChargeableFood(food.def)) return false;
+            // 免付费：每囚犯豁免 / 全局豁免（任何食物免费、尸体免费、营养膏免费）
+            if (PrisonersPayToEat2Manager.Current?.IsExempt(ingester, FeeCategory.Food, food) == true)
+                return false;
 
             ticketCost = MarketPriceHelper.TicketCost(food, ingester);
             return true;

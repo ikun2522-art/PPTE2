@@ -46,8 +46,15 @@ namespace PrisonersPayToEat2
             list.Gap(34f);
         }
 
+        private Vector2 _scroll = Vector2.zero;
+
         public override void DoWindowContents(Rect inRect)
         {
+            // v2.3.1 起内容变多，包一层滚动视图；后续所有绘制都落在虚拟内容区 view 上
+            var view = new Rect(0f, 0f, inRect.width - 20f, 1180f);
+            Widgets.BeginScrollView(inRect, ref _scroll, view);
+            inRect = view;
+
             var list = new Listing_Standard();
             list.ColumnWidth = inRect.width - 8f;
             list.Begin(inRect);
@@ -96,6 +103,17 @@ namespace PrisonersPayToEat2
                 _data.robberySetting, v => _data.robberySetting = v);
             DrawSocialFeatureRow(list, inRect, "PPTE2_FeatureBegging".Translate(),
                 _data.beggingSetting, v => _data.beggingSetting = v);
+
+            // 免付费：每项三态（跟随全局 / 免费 / 收费）
+            list.Gap(6f);
+            list.Label("PPTE2_FeeExemptTitle".Translate());
+            list.Gap(4f);
+            DrawSocialFeatureRow(list, inRect, "PPTE2_FeeFood".Translate(),
+                _data.foodFeeSetting, v => _data.foodFeeSetting = v);
+            DrawSocialFeatureRow(list, inRect, "PPTE2_FeeJoy".Translate(),
+                _data.joyFeeSetting, v => _data.joyFeeSetting = v);
+            DrawSocialFeatureRow(list, inRect, "PPTE2_FeeHygiene".Translate(),
+                _data.hygieneFeeSetting, v => _data.hygieneFeeSetting = v);
 
             // 强制工作（内置劳工系统；装 Prison Labor 时由它接管，此处不显示）
             if (!PrisonLaborBridge.Present)
@@ -150,6 +168,9 @@ namespace PrisonersPayToEat2
                 _data.beggingSetting = PPTE2SocialSetting.Follow;
                 _data.childPaySetting = PPTE2SocialSetting.Follow;
                 _data.workSetting = PPTE2SocialSetting.Follow;
+                _data.foodFeeSetting = PPTE2SocialSetting.Follow;
+                _data.joyFeeSetting = PPTE2SocialSetting.Follow;
+                _data.hygieneFeeSetting = PPTE2SocialSetting.Follow;
             }
 
             list.Gap(16f);
@@ -189,6 +210,7 @@ namespace PrisonersPayToEat2
             GUI.color = Color.white;
 
             list.End();
+            Widgets.EndScrollView();
         }
     }
 }

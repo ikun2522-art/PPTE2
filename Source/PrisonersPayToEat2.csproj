@@ -64,6 +64,7 @@
     <Compile Include="Hediff_MealTickets.cs" />
     <Compile Include="MarketPriceHelper.cs" />
     <Compile Include="PPTEName.cs" />
+    <Compile Include="PPTETextures.cs" />
     <Compile Include="OrganHarvestHelper.cs" />
     <Compile Include="PieceRateWorker.cs" />
     <Compile Include="RecipeWorker_OrganSale.cs" />
@@ -87,6 +88,14 @@
     <Compile Include="UI\Window_PrisonerMenu.cs" />
     <Compile Include="UI\Dialog_GiveTickets.cs" />
     <Compile Include="UI\Dialog_LoanRequest.cs" />
+    <Compile Include="UI\Dialog_RequestTickets.cs" />
+    <Compile Include="Requests\FactionRequestSystem.cs" />
+    <Compile Include="Requests\JobDriver_RequestTickets.cs" />
+    <Compile Include="Requests\ThinkNode_RequestTicketsGate.cs" />
+    <Compile Include="Requests\Harmony_CommsConsole.cs" />
+    <Compile Include="Joy\Need_PrisonerJoy.cs" />
+    <Compile Include="Joy\Harmony_JoyCharges.cs" />
+    <Compile Include="ModCompat\HygieneBridge.cs" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>

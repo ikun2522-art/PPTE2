@@ -10,11 +10,11 @@
       <li>LabelWithIcon</li>
       <li>GapTiny</li>
       <li>PPTE2_ColWorkToggle</li>
-      <li>GapTiny</li>
+      <li>Gap</li>
       <li>PPTE2_ColMotivation</li>
-      <li>GapTiny</li>
+      <li>Gap</li>
       <li>PPTE2_ColBalance</li>
-      <li>GapTiny</li>
+      <li>Gap</li>
       <li>PPTE2_ColWorkStatus</li>
       <li>RemainingSpace</li>
     </columns>
@@ -78,7 +78,7 @@
     <headerTip>Whether this prisoner is forced to work for meal tickets.</headerTip>
     <workerClass>PrisonersPayToEat2.PawnColumnWorker_WorkToggle</workerClass>
     <sortable>true</sortable>
-    <width>60</width>
+    <width>70</width>
   </PawnColumnDef>
 
   <PawnColumnDef>
@@ -87,7 +87,7 @@
     <headerTip>Prisoner motivation. Unsupervised, hungry prisoners lose motivation; prisoners with low motivation refuse to work.</headerTip>
     <workerClass>PrisonersPayToEat2.PawnColumnWorker_Motivation</workerClass>
     <sortable>true</sortable>
-    <width>90</width>
+    <width>110</width>
   </PawnColumnDef>
 
   <PawnColumnDef>
@@ -96,7 +96,7 @@
     <headerTip>Meal ticket balance. Click to open the prisoner menu.</headerTip>
     <workerClass>PrisonersPayToEat2.PawnColumnWorker_TicketBalance</workerClass>
     <sortable>true</sortable>
-    <width>90</width>
+    <width>110</width>
   </PawnColumnDef>
 
   <PawnColumnDef>
@@ -105,7 +105,7 @@
     <headerTip>What this prisoner is currently doing.</headerTip>
     <workerClass>PrisonersPayToEat2.PawnColumnWorker_WorkStatus</workerClass>
     <sortable>true</sortable>
-    <width>110</width>
+    <width>190</width>
   </PawnColumnDef>
 
   <!-- 活动区列：原版 PawnColumnWorker_AllowedArea 有 Faction==OfPlayer 检查，囚犯不画控件，故自研 -->

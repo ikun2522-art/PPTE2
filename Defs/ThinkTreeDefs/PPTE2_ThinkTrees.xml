@@ -39,4 +39,20 @@
       </subNodes>
     </thinkRoot>
   </ThinkTreeDef>
+
+  <!--
+    牢房自动索要饭票：没钱且牢房内有通讯台的囚犯会自己走过去向所属派系索要。
+    独立于劳工系统的子树（劳工系统关闭时也能用），insertPriority 79 排在工作子树之前。
+    Gate 节点自己挡掉非囚犯/有钱/冷却中/崩溃/越狱的人，空开销极小。
+  -->
+  <ThinkTreeDef>
+    <defName>PPTE2_PrisonerRequests</defName>
+    <insertTag>Humanlike_PostDuty</insertTag>
+    <insertPriority>79</insertPriority>
+    <thinkRoot Class="PrisonersPayToEat2.ThinkNode_RequestTicketsGate">
+      <subNodes>
+        <li Class="PrisonersPayToEat2.JobGiver_RequestTickets"/>
+      </subNodes>
+    </thinkRoot>
+  </ThinkTreeDef>
 </Defs>

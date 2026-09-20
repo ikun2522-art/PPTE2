@@ -44,7 +44,7 @@ namespace PrisonersPayToEat2
             {
                 defaultLabel = "PPTE2_GizmoMenu".Translate() + (ransomPending ? " (!)" : ""),
                 defaultDesc = "PPTE2_GizmoMenuDesc".Translate(),
-                icon = TexButton.Info,
+                icon = PPTETextures.Ticket,
                 action = () => Find.WindowStack.Add(new Window_PrisonerMenu(p)),
                 groupKey = 8978100,
             };

@@ -9,6 +9,8 @@ namespace PrisonersPayToEat2
     /// <summary>总览列：强制工作开关。点击在 允许/禁止 间切换（覆盖全局默认）。</summary>
     public class PawnColumnWorker_WorkToggle : PawnColumnWorker
     {
+        public override int GetMinWidth(PawnTable table) => Mathf.Max(base.GetMinWidth(table), 60);
+
         public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
         {
             var mgr = PrisonersPayToEat2Manager.Current;
@@ -33,6 +35,10 @@ namespace PrisonersPayToEat2
     /// <summary>总览列：动机条（动机系统关闭时整列隐藏）。</summary>
     public class PawnColumnWorker_Motivation : PawnColumnWorker
     {
+        public override int GetMinWidth(PawnTable table) => Mathf.Max(base.GetMinWidth(table), 100);
+
+        public override int GetOptimalWidth(PawnTable table) => Mathf.Max(GetMinWidth(table), 110);
+
         public override bool VisibleCurrently =>
             PrisonersPayToEat2Mod.Settings != null && PrisonersPayToEat2Mod.Settings.enableMotivation;
 
@@ -54,14 +60,21 @@ namespace PrisonersPayToEat2
     /// <summary>总览列：饭票余额（点击打开该囚犯的饭票菜单）。</summary>
     public class PawnColumnWorker_TicketBalance : PawnColumnWorker
     {
+        public override int GetMinWidth(PawnTable table) => Mathf.Max(base.GetMinWidth(table), 100);
+
+        public override int GetOptimalWidth(PawnTable table) => Mathf.Max(GetMinWidth(table), 110);
+
         public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
         {
             var mgr = PrisonersPayToEat2Manager.Current;
             if (mgr == null || pawn == null) return;
             var cell = rect.ContractedBy(2f, 4f);
+            bool prevWrap = Text.WordWrap;
+            Text.WordWrap = false; // 防止数字换行/被裁
             Text.Anchor = TextAnchor.MiddleCenter;
             Widgets.Label(cell, mgr.Balance(pawn).ToString("0.##"));
             Text.Anchor = TextAnchor.UpperLeft;
+            Text.WordWrap = prevWrap;
             if (Mouse.IsOver(rect)) Widgets.DrawHighlight(rect);
             TooltipHandler.TipRegion(rect, "PPTE2_ColBalanceTip".Translate(PPTEName.Ticket));
             if (Widgets.ButtonInvisible(rect, false))
@@ -87,12 +100,19 @@ namespace PrisonersPayToEat2
             return "PPTE2_StatusIdle".Translate();
         }
 
+        public override int GetMinWidth(PawnTable table) => Mathf.Max(base.GetMinWidth(table), 170);
+
+        public override int GetOptimalWidth(PawnTable table) => Mathf.Max(GetMinWidth(table), 190);
+
         public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
         {
             var cell = rect.ContractedBy(2f, 4f);
+            bool prevWrap = Text.WordWrap;
+            Text.WordWrap = false; // 单行显示，工种名过长时按列宽裁切而不是换行
             Text.Anchor = TextAnchor.MiddleCenter;
             Widgets.Label(cell, Status(pawn));
             Text.Anchor = TextAnchor.UpperLeft;
+            Text.WordWrap = prevWrap;
         }
 
         public override int Compare(Pawn a, Pawn b) =>

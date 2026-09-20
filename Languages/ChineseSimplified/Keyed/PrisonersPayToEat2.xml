@@ -188,4 +188,60 @@
   <PPTE2_WorkSettingsTitle>工作</PPTE2_WorkSettingsTitle>
   <PPTE2_FeatureWork>强制工作</PPTE2_FeatureWork>
 
+  <!-- v2.3.1: 派系索要 -->
+  <PPTE2_TabRequest>派系索要</PPTE2_TabRequest>
+  <PPTE2_EnableFactionRequest>启用派系索要（通讯台）</PPTE2_EnableFactionRequest>
+  <PPTE2_EnableCellAutoRequest>牢房内没钱的囚犯自动向派系索要</PPTE2_EnableCellAutoRequest>
+  <PPTE2_RequestSilverMinFactor>索要范围下限（×囚犯价值）：{0}</PPTE2_RequestSilverMinFactor>
+  <PPTE2_RequestSilverMaxFactor>索要范围上限（×囚犯价值）：{0}</PPTE2_RequestSilverMaxFactor>
+  <PPTE2_RequestBaseChance>基础成功率：{0}</PPTE2_RequestBaseChance>
+  <PPTE2_RequestChancePerSocial>每点社交技能加成：+{0}%</PPTE2_RequestChancePerSocial>
+  <PPTE2_RequestChancePerValue>囚犯每万点价值加成：+{0}%</PPTE2_RequestChancePerValue>
+  <PPTE2_RequestAmountPenalty>拉满索要的成功惩罚：-{0}</PPTE2_RequestAmountPenalty>
+  <PPTE2_RequestCooldownDays>每囚犯索要冷却（天）：{0}</PPTE2_RequestCooldownDays>
+  <PPTE2_RequestTriggerBalance>自动索要触发余额：{0}</PPTE2_RequestTriggerBalance>
+  <PPTE2_RequestHint>殖民者或奴隶右键通讯台可为囚犯向其所属派系索要生活费。成功后白银会空投到通讯台附近，囚犯同时获得等额{0}（按银换票汇率）。索要范围与成功率按囚犯市场价值计算，打电话者的社交技能提高成功率；要得越多（占上限比例越高）成功率越低。无论成败，每名囚犯都有冷却时间。把通讯台建在牢房里，没钱的囚犯会自己走过去索要。</PPTE2_RequestHint>
+  <PPTE2_RequestTicketsOption>为囚犯索要饭票…</PPTE2_RequestTicketsOption>
+  <PPTE2_RequestDialogTitle>为囚犯索要饭票</PPTE2_RequestDialogTitle>
+  <PPTE2_RequestSelectHint>在左侧选择一名囚犯</PPTE2_RequestSelectHint>
+  <PPTE2_RequestValue>市场价值：{0} 白银</PPTE2_RequestValue>
+  <PPTE2_RequestRange>可索要范围：{0} ~ {1} 白银</PPTE2_RequestRange>
+  <PPTE2_RequestAmount>索要 {0} 白银（折合 {1} {2}）</PPTE2_RequestAmount>
+  <PPTE2_RequestChance>成功率：{0}（社交 {1} 级）</PPTE2_RequestChance>
+  <PPTE2_RequestCooldown>冷却中：剩余约 {0} 天</PPTE2_RequestCooldown>
+  <PPTE2_RequestConfirm>打电话索要</PPTE2_RequestConfirm>
+  <PPTE2_RequestOnCooldownTag>（冷却中）</PPTE2_RequestOnCooldownTag>
+  <PPTE2_RequestFailed>{0}的所属派系（{1}）拒绝了索要 {2} 白银的请求。</PPTE2_RequestFailed>
+  <PPTE2_RequestSucceededLetter>派系送来了生活费</PPTE2_RequestSucceededLetter>
+  <PPTE2_RequestSucceededText>{0}的所属派系（{1}）答应了请求，空投来 {2} 白银，{0}同时获得 {3} {4}。</PPTE2_RequestSucceededText>
+
+  <!-- v2.3.1: 娱乐 -->
+  <PPTE2_TabJoyHygiene>娱乐与卫生</PPTE2_TabJoyHygiene>
+  <PPTE2_EnablePrisonerJoyNeed>启用囚犯娱乐需求条</PPTE2_EnablePrisonerJoyNeed>
+  <PPTE2_EnableJoyFees>囚犯使用娱乐建筑收费</PPTE2_EnableJoyFees>
+  <PPTE2_JoyFeePerUse>默认娱乐费（白银/次）：{0}</PPTE2_JoyFeePerUse>
+  <PPTE2_CustomJoyFeesTitle>按建筑单独定价（白银/次，留空用默认）</PPTE2_CustomJoyFeesTitle>
+  <PPTE2_JoyHint>囚犯使用娱乐建筑时按次缴费：每累计娱乐满 1 个游戏小时计一次，被打断按实际时长比例收费；费用按「白银×汇率」折算为{0}。散步、冥想等不用建筑的娱乐免费。赊账开启时付不起会欠账；赊账关闭时付不起就不去娱乐。娱乐需求条只用于展示与计费，不影响心情。</PPTE2_JoyHint>
+  <PPTE2_JoyOnCredit>{0} 娱乐时欠下 {1} {2}。</PPTE2_JoyOnCredit>
+  <PPTE2_JoyBlocked>{0} 付不起娱乐费（需要 {1} {2}，只有 {3}），没有去娱乐。</PPTE2_JoyBlocked>
+
+  <!-- v2.3.1: 卫生 -->
+  <PPTE2_EnableHygieneFees>启用卫生费（上厕所/洗澡按水电消耗收费）</PPTE2_EnableHygieneFees>
+  <PPTE2_WaterPricePerLiter>水费：每升 {0} {1}</PPTE2_WaterPricePerLiter>
+  <PPTE2_PowerPricePerWd>电费：每 Wd {0} {1}</PPTE2_PowerPricePerWd>
+  <PPTE2_HygieneModMissing>未检测到卫生与温控模组（Dubs Bad Hygiene），以下设置不会生效。</PPTE2_HygieneModMissing>
+  <PPTE2_HygieneHint>仅在安装卫生与温控模组后生效：囚犯上厕所、洗澡按实际水电消耗缴纳{0}。付不起的囚犯会被禁止使用——会一直憋尿直到憋不住，或忍着不洗；如果牢房活动区能够到河流，仍可去河里免费洗澡。卫生费不走赊账。</PPTE2_HygieneHint>
+  <PPTE2_HygieneBlocked>{0} 付不起卫生费（需要 {1} {2}，只有 {3}），只能忍着。</PPTE2_HygieneBlocked>
+
+  <!-- v2.3.1: 免付费 -->
+  <PPTE2_FeeExemptTitle>免付费</PPTE2_FeeExemptTitle>
+  <PPTE2_FreeAllFood>吃任何食物免费</PPTE2_FreeAllFood>
+  <PPTE2_FreeJoyAll>所有囚犯免娱乐费</PPTE2_FreeJoyAll>
+  <PPTE2_FreeHygieneAll>所有囚犯免卫生费</PPTE2_FreeHygieneAll>
+  <PPTE2_FeeExemptHint>指定食物免费：在「食物价格」页把对应食物（含尸体、营养膏）的「免费」勾上即可。每个囚犯还可以在「配置囚犯」窗口按类别设置免费/收费。</PPTE2_FeeExemptHint>
+  <PPTE2_HdrFree>免费</PPTE2_HdrFree>
+  <PPTE2_FeeFood>食物费</PPTE2_FeeFood>
+  <PPTE2_FeeJoy>娱乐费</PPTE2_FeeJoy>
+  <PPTE2_FeeHygiene>卫生费</PPTE2_FeeHygiene>
+
 </LanguageData>

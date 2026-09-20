@@ -188,4 +188,60 @@
   <PPTE2_WorkSettingsTitle>Work</PPTE2_WorkSettingsTitle>
   <PPTE2_FeatureWork>Forced work</PPTE2_FeatureWork>
 
+  <!-- v2.3.1: faction requests -->
+  <PPTE2_TabRequest>Requests</PPTE2_TabRequest>
+  <PPTE2_EnableFactionRequest>Enable faction requests (comms console)</PPTE2_EnableFactionRequest>
+  <PPTE2_EnableCellAutoRequest>Broke prisoners request automatically when a comms console is in their cell</PPTE2_EnableCellAutoRequest>
+  <PPTE2_RequestSilverMinFactor>Request range lower bound (× prisoner value): {0}</PPTE2_RequestSilverMinFactor>
+  <PPTE2_RequestSilverMaxFactor>Request range upper bound (× prisoner value): {0}</PPTE2_RequestSilverMaxFactor>
+  <PPTE2_RequestBaseChance>Base success chance: {0}</PPTE2_RequestBaseChance>
+  <PPTE2_RequestChancePerSocial>Success bonus per Social level: +{0}%</PPTE2_RequestChancePerSocial>
+  <PPTE2_RequestChancePerValue>Success bonus per 10,000 prisoner value: +{0}%</PPTE2_RequestChancePerValue>
+  <PPTE2_RequestAmountPenalty>Success penalty at max request: -{0}</PPTE2_RequestAmountPenalty>
+  <PPTE2_RequestCooldownDays>Cooldown per prisoner (days): {0}</PPTE2_RequestCooldownDays>
+  <PPTE2_RequestTriggerBalance>Auto-request trigger balance: {0}</PPTE2_RequestTriggerBalance>
+  <PPTE2_RequestHint>Colonists or slaves can right-click a comms console to request upkeep for a prisoner from their faction. On success, silver is drop-podded near the console and the prisoner gains the same amount of {0} (at the silver exchange rate). The range and success chance scale with the prisoner's market value; the caller's Social skill raises the odds, and asking closer to the maximum lowers them. Each prisoner has a cooldown whether the request succeeds or not. Build a comms console inside a cell and broke prisoners will walk over and call their faction themselves.</PPTE2_RequestHint>
+  <PPTE2_RequestTicketsOption>Request meal tickets for a prisoner…</PPTE2_RequestTicketsOption>
+  <PPTE2_RequestDialogTitle>Request meal tickets for a prisoner</PPTE2_RequestDialogTitle>
+  <PPTE2_RequestSelectHint>Select a prisoner on the left</PPTE2_RequestSelectHint>
+  <PPTE2_RequestValue>Market value: {0} silver</PPTE2_RequestValue>
+  <PPTE2_RequestRange>Request range: {0} ~ {1} silver</PPTE2_RequestRange>
+  <PPTE2_RequestAmount>Request {0} silver (= {1} {2})</PPTE2_RequestAmount>
+  <PPTE2_RequestChance>Success chance: {0} (Social level {1})</PPTE2_RequestChance>
+  <PPTE2_RequestCooldown>On cooldown: about {0} days left</PPTE2_RequestCooldown>
+  <PPTE2_RequestConfirm>Make the call</PPTE2_RequestConfirm>
+  <PPTE2_RequestOnCooldownTag> (cooldown)</PPTE2_RequestOnCooldownTag>
+  <PPTE2_RequestFailed>{0}'s faction ({1}) refused the request for {2} silver.</PPTE2_RequestFailed>
+  <PPTE2_RequestSucceededLetter>Faction sent upkeep</PPTE2_RequestSucceededLetter>
+  <PPTE2_RequestSucceededText>{0}'s faction ({1}) agreed to the request and drop-podded {2} silver; {0} also received {3} {4}.</PPTE2_RequestSucceededText>
+
+  <!-- v2.3.1: joy -->
+  <PPTE2_TabJoyHygiene>Joy &amp; hygiene</PPTE2_TabJoyHygiene>
+  <PPTE2_EnablePrisonerJoyNeed>Enable prisoner recreation need</PPTE2_EnablePrisonerJoyNeed>
+  <PPTE2_EnableJoyFees>Charge prisoners for using joy buildings</PPTE2_EnableJoyFees>
+  <PPTE2_JoyFeePerUse>Default joy fee (silver per use): {0}</PPTE2_JoyFeePerUse>
+  <PPTE2_CustomJoyFeesTitle>Per-building fees (silver per use, blank = default)</PPTE2_CustomJoyFeesTitle>
+  <PPTE2_JoyHint>Prisoners pay when using joy buildings: one charge per full in-game hour of entertainment, prorated if interrupted; silver is converted to {0} at the exchange rate. Free-form joy without buildings (walking, meditation) is free. With meal credit enabled they can go into debt; without it, prisoners who cannot afford it simply skip entertainment. The recreation need is for display and billing only and does not affect mood.</PPTE2_JoyHint>
+  <PPTE2_JoyOnCredit>{0} ran up {1} {2} of entertainment debt.</PPTE2_JoyOnCredit>
+  <PPTE2_JoyBlocked>{0} cannot afford entertainment (needs {1} {2}, has {3}) and skipped it.</PPTE2_JoyBlocked>
+
+  <!-- v2.3.1: hygiene -->
+  <PPTE2_EnableHygieneFees>Enable hygiene fees (toilets/showers billed by water &amp; power use)</PPTE2_EnableHygieneFees>
+  <PPTE2_WaterPricePerLiter>Water: {0} {1} per liter</PPTE2_WaterPricePerLiter>
+  <PPTE2_PowerPricePerWd>Power: {0} {1} per Wd</PPTE2_PowerPricePerWd>
+  <PPTE2_HygieneModMissing>Dubs Bad Hygiene not detected; the settings below have no effect.</PPTE2_HygieneModMissing>
+  <PPTE2_HygieneHint>Only active with Dubs Bad Hygiene installed: prisoners pay {0} for the water and power consumed when using toilets or showers. Prisoners who cannot pay are banned from using them — they will hold it in until they have an accident, or stay dirty; if their cell can reach a river they can still wash there for free. Hygiene fees never go on credit.</PPTE2_HygieneHint>
+  <PPTE2_HygieneBlocked>{0} cannot afford hygiene fees (needs {1} {2}, has {3}) and has to hold it in.</PPTE2_HygieneBlocked>
+
+  <!-- v2.3.1: fee exemptions -->
+  <PPTE2_FeeExemptTitle>Fee exemptions</PPTE2_FeeExemptTitle>
+  <PPTE2_FreeAllFood>All food is free</PPTE2_FreeAllFood>
+  <PPTE2_FreeJoyAll>Joy fees waived for all prisoners</PPTE2_FreeJoyAll>
+  <PPTE2_FreeHygieneAll>Hygiene fees waived for all prisoners</PPTE2_FreeHygieneAll>
+  <PPTE2_FeeExemptHint>To make specific foods free, tick them in the Free column on the Food prices tab (corpses and nutrient paste included). Each prisoner can also be set free/charged per fee category in the Configure Prisoner window.</PPTE2_FeeExemptHint>
+  <PPTE2_HdrFree>Free</PPTE2_HdrFree>
+  <PPTE2_FeeFood>Food fee</PPTE2_FeeFood>
+  <PPTE2_FeeJoy>Joy fee</PPTE2_FeeJoy>
+  <PPTE2_FeeHygiene>Hygiene fee</PPTE2_FeeHygiene>
+
 </LanguageData>

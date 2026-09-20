@@ -76,6 +76,37 @@ namespace PrisonersPayToEat2
         public float motivationWorkThreshold = 0.2f;  // 动机低于此值拒绝工作（怠工）
         public List<string> prisonerAllowedWorkTypes = PrisonerWorkSystem.DefaultWorkTypes();
 
+        // ============ 派系索要（通讯台）：向囚犯所属派系索要白银，白银空投、囚犯加饭票 ============
+        public bool enableFactionRequest = true;        // 总开关
+        public bool enableCellAutoRequest = true;       // 牢房内有通讯台时，没钱囚犯自己走过去索要
+        public float requestSilverMinFactor = 0.1f;     // 可索要范围下限 = 囚犯市场价值 × 此系数
+        public float requestSilverMaxFactor = 0.3f;     // 可索要范围上限
+        public float requestBaseChance = 0.5f;          // 基础成功率
+        public float requestChancePerSocial = 0.02f;    // 每点社交技能的成功率加成
+        public float requestChancePerValue = 0.0001f;   // 每点囚犯市场价值的成功率加成
+        public float requestAmountPenalty = 0.3f;       // 按索要额占上限比例扣减的成功率
+        public float requestCooldownDays = 1f;          // 每名囚犯的索要冷却（游戏天）
+        public float requestTriggerBalance = 5f;        // 自动索要触发余额（低于此值才会去）
+
+        // ============ 囚犯娱乐（娱乐需求条 + 娱乐费） ============
+        public bool enablePrisonerJoyNeed = true;       // 囚犯娱乐需求条（原版囚犯没有这条）
+        public bool enableJoyFees = true;               // 囚犯使用娱乐建筑收费
+        public float joyFeePerUse = 50f;                // 默认娱乐费（白银/次，按汇率折算饭票）
+        public Dictionary<string, float> customJoyFees = new Dictionary<string, float>(); // 按建筑单独定价
+
+        // ============ 卫生费（Dubs Bad Hygiene）：上厕所/洗澡按消耗的水电收费，付不起就禁用 ============
+        public bool enableHygieneFees = true;           // 卫生费总开关
+        public float waterPricePerLiter = 0.2f;         // 水单价（饭票/升）
+        public float powerPricePerWd = 0.05f;           // 电单价（饭票/Wd）
+
+        // ============ 免付费（全局内容豁免；每囚犯按类别豁免在配置囚犯窗口） ============
+        public bool freeAllFood = false;                // 吃任何东西免费
+        public bool freeJoyAll = false;                 // 所有囚犯免娱乐费
+        public bool freeHygieneAll = false;             // 所有囚犯免卫生费
+        // 指定食物免费清单（ThingDef.defName；尸体/营养膏等任何食物都可加入，
+        // 在"食物价格"页勾选）。例如加入 Corpse_Human 即"吃尸体免费"。
+        public List<string> freeFoodItems = new List<string>();
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -129,6 +160,29 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref motivationWorkThreshold, "motivationWorkThreshold", 0.2f);
             Scribe_Collections.Look(ref prisonerAllowedWorkTypes, "prisonerAllowedWorkTypes", LookMode.Value);
             if (prisonerAllowedWorkTypes == null) prisonerAllowedWorkTypes = PrisonerWorkSystem.DefaultWorkTypes();
+            Scribe_Values.Look(ref enableFactionRequest, "enableFactionRequest", true);
+            Scribe_Values.Look(ref enableCellAutoRequest, "enableCellAutoRequest", true);
+            Scribe_Values.Look(ref requestSilverMinFactor, "requestSilverMinFactor", 0.1f);
+            Scribe_Values.Look(ref requestSilverMaxFactor, "requestSilverMaxFactor", 0.3f);
+            Scribe_Values.Look(ref requestBaseChance, "requestBaseChance", 0.5f);
+            Scribe_Values.Look(ref requestChancePerSocial, "requestChancePerSocial", 0.02f);
+            Scribe_Values.Look(ref requestChancePerValue, "requestChancePerValue", 0.0001f);
+            Scribe_Values.Look(ref requestAmountPenalty, "requestAmountPenalty", 0.3f);
+            Scribe_Values.Look(ref requestCooldownDays, "requestCooldownDays", 1f);
+            Scribe_Values.Look(ref requestTriggerBalance, "requestTriggerBalance", 5f);
+            Scribe_Values.Look(ref enablePrisonerJoyNeed, "enablePrisonerJoyNeed", true);
+            Scribe_Values.Look(ref enableJoyFees, "enableJoyFees", true);
+            Scribe_Values.Look(ref joyFeePerUse, "joyFeePerUse", 50f);
+            Scribe_Collections.Look(ref customJoyFees, "customJoyFees", LookMode.Value, LookMode.Value);
+            if (customJoyFees == null) customJoyFees = new Dictionary<string, float>();
+            Scribe_Values.Look(ref enableHygieneFees, "enableHygieneFees", true);
+            Scribe_Values.Look(ref waterPricePerLiter, "waterPricePerLiter", 0.2f);
+            Scribe_Values.Look(ref powerPricePerWd, "powerPricePerWd", 0.05f);
+            Scribe_Values.Look(ref freeAllFood, "freeAllFood", false);
+            Scribe_Values.Look(ref freeJoyAll, "freeJoyAll", false);
+            Scribe_Values.Look(ref freeHygieneAll, "freeHygieneAll", false);
+            Scribe_Collections.Look(ref freeFoodItems, "freeFoodItems", LookMode.Value);
+            if (freeFoodItems == null) freeFoodItems = new List<string>();
         }
 
         /// <summary>Hourly wage for a given WorkTypeDef.defName; falls back to defaultWagePerHour.</summary>
@@ -140,7 +194,7 @@ namespace PrisonersPayToEat2
 
         // ================= Settings window: self-drawn tab bar + per-tab scrolling =================
 
-        private int _curTab; // 0=General, 1=WorkTypeWages, 2=FoodPrices, 3=Social, 4=PrisonWork
+        private int _curTab; // 0=General, 1=WorkTypeWages, 2=FoodPrices, 3=Social, 4=PrisonWork, 5=Request, 6=JoyHygiene
 
         public void DoWindowContents(Rect inRect)
         {
@@ -151,7 +205,9 @@ namespace PrisonersPayToEat2
                 "PPTE2_TabWorkWages".Translate(),
                 "PPTE2_TabFoodPrices".Translate(),
                 "PPTE2_TabSocial".Translate(),
-                "PPTE2_TabPrisonWork".Translate()
+                "PPTE2_TabPrisonWork".Translate(),
+                "PPTE2_TabRequest".Translate(),
+                "PPTE2_TabJoyHygiene".Translate()
             };
 
             float tabW = inRect.width / tabLabels.Length;
@@ -181,7 +237,9 @@ namespace PrisonersPayToEat2
                 case 1: DrawWorkTypeWagesTab(content); break;
                 case 2: DrawFoodPricesTab(content); break;
                 case 3: DrawSocialTab(content); break;
-                default: DrawPrisonWorkTab(content); break;
+                case 4: DrawPrisonWorkTab(content); break;
+                case 5: DrawRequestTab(content); break;
+                default: DrawJoyHygieneTab(content); break;
             }
         }
 
@@ -316,14 +374,157 @@ namespace PrisonersPayToEat2
             Widgets.EndScrollView();
         }
 
+        // ================= Tab 6: 派系索要（通讯台） =================
+
+        private Vector2 _requestScroll = Vector2.zero;
+
+        private void DrawRequestTab(Rect rect)
+        {
+            var view = new Rect(0f, 0f, rect.width - 20f, 760f);
+            Widgets.BeginScrollView(rect, ref _requestScroll, view);
+            float colW = (view.width - 40f) / 2f;
+            float ly = 4f;
+
+            DrawCheckboxRow(0f, ref ly, "PPTE2_EnableFactionRequest".Translate(), ref enableFactionRequest);
+            DrawCheckboxRow(0f, ref ly, "PPTE2_EnableCellAutoRequest".Translate(), ref enableCellAutoRequest);
+            ly += 8f;
+
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_RequestSilverMinFactor".Translate(requestSilverMinFactor.ToString("0.##")),
+                ref requestSilverMinFactor, 0.01f, 1f);
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_RequestSilverMaxFactor".Translate(requestSilverMaxFactor.ToString("0.##")),
+                ref requestSilverMaxFactor, 0.05f, 2f);
+            if (requestSilverMaxFactor < requestSilverMinFactor) requestSilverMaxFactor = requestSilverMinFactor;
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_RequestBaseChance".Translate(requestBaseChance.ToStringPercent()),
+                ref requestBaseChance, 0f, 1f);
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_RequestChancePerSocial".Translate((requestChancePerSocial * 100f).ToString("0.0")),
+                ref requestChancePerSocial, 0f, 0.1f);
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_RequestChancePerValue".Translate((requestChancePerValue * 10000f).ToString("0.0")),
+                ref requestChancePerValue, 0f, 0.001f);
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_RequestAmountPenalty".Translate(requestAmountPenalty.ToStringPercent()),
+                ref requestAmountPenalty, 0f, 1f);
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_RequestCooldownDays".Translate(requestCooldownDays.ToString("0.#")),
+                ref requestCooldownDays, 0f, 10f);
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_RequestTriggerBalance".Translate(requestTriggerBalance.ToString("0.##")),
+                ref requestTriggerBalance, 0f, 100f);
+
+            GUI.color = new Color(0.7f, 0.7f, 0.65f);
+            float hintH = Text.CalcHeight("PPTE2_RequestHint".Translate(PPTEName.Ticket), view.width);
+            Widgets.Label(new Rect(0f, ly + 12f, view.width, hintH), "PPTE2_RequestHint".Translate(PPTEName.Ticket));
+            GUI.color = Color.white;
+            Widgets.EndScrollView();
+        }
+
+        // ================= Tab 7: 娱乐与卫生 =================
+
+        private Vector2 _joyHygieneScroll = Vector2.zero;
+        private Vector2 _joyFeeScroll = Vector2.zero;
+        private static List<ThingDef> _cachedJoyBuildings;
+
+        private void DrawJoyHygieneTab(Rect rect)
+        {
+            float colW = (rect.width - 40f) / 2f;
+
+            // 左列：娱乐设置
+            var left = new Rect(rect.x, rect.y, colW, rect.height);
+            var leftView = new Rect(0f, 0f, colW - 16f, 560f + JoyBuildingCount() * 30f);
+            Widgets.BeginScrollView(left, ref _joyHygieneScroll, leftView);
+            float ly = 4f;
+            DrawCheckboxRow(0f, ref ly, "PPTE2_EnablePrisonerJoyNeed".Translate(), ref enablePrisonerJoyNeed);
+            DrawCheckboxRow(0f, ref ly, "PPTE2_EnableJoyFees".Translate(), ref enableJoyFees);
+            DrawSliderRow(0f, ref ly, colW - 20f, "PPTE2_JoyFeePerUse".Translate(joyFeePerUse.ToString("0.##")),
+                ref joyFeePerUse, 0f, 200f);
+            ly += 6f;
+            Widgets.Label(new Rect(0f, ly + 2f, colW - 60f, 24f), "PPTE2_CustomJoyFeesTitle".Translate());
+            if (Widgets.ButtonText(new Rect(colW - 90f, ly, 86f, 26f), "PPTE2_ClearAllFoodPrices".Translate()))
+                customJoyFees.Clear();
+            ly += 32f;
+
+            EnsureJoyBuildingsCached();
+            float iconW = 34f;
+            float inputW = 80f;
+            float nameW = colW - 20f - iconW - inputW - 16f;
+            for (int i = 0; i < _cachedJoyBuildings.Count; i++)
+            {
+                var def = _cachedJoyBuildings[i];
+                var row = new Rect(0f, ly, colW - 20f, 28f);
+                if (i % 2 == 0) Widgets.DrawLightHighlight(row);
+                Widgets.ThingIcon(new Rect(2f, ly + 1f, 26f, 26f), def);
+                Widgets.Label(new Rect(2f + iconW, ly + 4f, nameW, 22f), def.LabelCap);
+                bool has = customJoyFees.TryGetValue(def.defName, out float cur);
+                string buf = has ? cur.ToString("0.##") : "";
+                string newBuf = Widgets.TextField(new Rect(2f + iconW + nameW + 8f, ly + 3f, inputW, 24f), buf);
+                if (newBuf != buf)
+                {
+                    if (float.TryParse(newBuf, out float res) && res >= 0f) customJoyFees[def.defName] = res;
+                    else customJoyFees.Remove(def.defName);
+                }
+                ly += 30f;
+            }
+            ly += 6f;
+            GUI.color = new Color(0.7f, 0.7f, 0.65f);
+            float joyHintH = Text.CalcHeight("PPTE2_JoyHint".Translate(PPTEName.Ticket), colW - 20f);
+            Widgets.Label(new Rect(0f, ly, colW - 20f, joyHintH), "PPTE2_JoyHint".Translate(PPTEName.Ticket));
+            GUI.color = Color.white;
+            Widgets.EndScrollView();
+
+            // 右列：卫生费设置
+            float rx = rect.x + colW + 40f;
+            var right = new Rect(rx, rect.y, colW, rect.height);
+            var rightView = new Rect(0f, 0f, colW - 16f, 420f);
+            Widgets.BeginScrollView(right, ref _joyFeeScroll, rightView);
+            float ry = 4f;
+            bool hyg = HygieneBridge.Present;
+            if (!hyg)
+            {
+                GUI.color = new Color(0.7f, 0.7f, 0.65f);
+                float nh = Text.CalcHeight("PPTE2_HygieneModMissing".Translate(), colW - 20f);
+                Widgets.Label(new Rect(0f, ry, colW - 20f, nh), "PPTE2_HygieneModMissing".Translate());
+                GUI.color = Color.white;
+                ry += nh + 8f;
+            }
+            bool hygOn = enableHygieneFees;
+            DrawCheckboxRow(0f, ref ry, "PPTE2_EnableHygieneFees".Translate(), ref hygOn);
+            enableHygieneFees = hygOn;
+            DrawSliderRow(0f, ref ry, colW - 20f, "PPTE2_WaterPricePerLiter".Translate(waterPricePerLiter.ToString("0.##"), PPTEName.Ticket),
+                ref waterPricePerLiter, 0f, 2f);
+            DrawSliderRow(0f, ref ry, colW - 20f, "PPTE2_PowerPricePerWd".Translate(powerPricePerWd.ToString("0.###"), PPTEName.Ticket),
+                ref powerPricePerWd, 0f, 1f);
+            GUI.color = new Color(0.7f, 0.7f, 0.65f);
+            float hygHintH = Text.CalcHeight("PPTE2_HygieneHint".Translate(PPTEName.Ticket), colW - 20f);
+            Widgets.Label(new Rect(0f, ry + 8f, colW - 20f, hygHintH), "PPTE2_HygieneHint".Translate(PPTEName.Ticket));
+            GUI.color = Color.white;
+            Widgets.EndScrollView();
+        }
+
+        private int JoyBuildingCount()
+        {
+            EnsureJoyBuildingsCached();
+            return _cachedJoyBuildings.Count;
+        }
+
+        private static void EnsureJoyBuildingsCached()
+        {
+            if (_cachedJoyBuildings != null) return;
+            _cachedJoyBuildings = new List<ThingDef>();
+            foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (def == null) continue;
+                if (def.category != ThingCategory.Building) continue;
+                if (def.building?.joyKind == null) continue;
+                _cachedJoyBuildings.Add(def);
+            }
+            _cachedJoyBuildings.Sort((a, b) =>
+                string.CompareOrdinal(a.label ?? a.defName, b.label ?? b.defName));
+        }
+
         // ================= Tab 1: General =================
 
         private Vector2 _generalScroll = Vector2.zero;
 
         private void DrawGeneralTab(Rect rect)
         {
-            // Content height: 6 sliders * 54 + 6 checkboxes * 30 + ticket name + child-pay mode + hints (auto height)
-            var view = new Rect(0f, 0f, rect.width - 20f, 800f);
+            // Content height: 6 sliders * 54 + 11 checkboxes * 30 + ticket name + child-pay mode + hints (auto height)
+            var view = new Rect(0f, 0f, rect.width - 20f, 1050f);
             Widgets.BeginScrollView(rect, ref _generalScroll, view);
 
             float colW = (view.width - 40f) / 2f;
@@ -387,6 +588,19 @@ namespace PrisonersPayToEat2
             float ransomHintH = Text.CalcHeight("PPTE2_RansomHint".Translate(), colW);
             Widgets.Label(new Rect(0f, ly, colW, ransomHintH), "PPTE2_RansomHint".Translate());
             GUI.color = Color.white;
+            ly += ransomHintH + 12f;
+
+            // 免付费（全局内容豁免；每囚犯按类别豁免在"配置囚犯"窗口）
+            Widgets.Label(new Rect(0f, ly + 2f, colW, 24f), "PPTE2_FeeExemptTitle".Translate());
+            ly += 30f;
+            DrawCheckboxRow(0f, ref ly, "PPTE2_FreeAllFood".Translate(), ref freeAllFood);
+            DrawCheckboxRow(0f, ref ly, "PPTE2_FreeJoyAll".Translate(), ref freeJoyAll);
+            DrawCheckboxRow(0f, ref ly, "PPTE2_FreeHygieneAll".Translate(), ref freeHygieneAll);
+            GUI.color = new Color(0.7f, 0.7f, 0.65f);
+            float freeHintH = Text.CalcHeight("PPTE2_FeeExemptHint".Translate(), colW);
+            Widgets.Label(new Rect(0f, ly, colW, freeHintH), "PPTE2_FeeExemptHint".Translate());
+            GUI.color = Color.white;
+            ly += freeHintH + 8f;
 
             // right column: sliders
             float rx = colW + 40f;
@@ -583,18 +797,21 @@ namespace PrisonersPayToEat2
             const float iconW = 34f;
             const float baseW = 90f;
             const float inputW = 110f;
+            const float freeW = 60f;
             const float pad = 8f;
-            float nameW = view.width - iconW - baseW - inputW - pad * 3f;
+            float nameW = view.width - iconW - baseW - inputW - freeW - pad * 4f;
 
             float x1 = pad;
             float x2 = x1 + iconW + pad;
             float x3 = x2 + nameW + pad;
             float x4 = x3 + baseW + pad;
+            float x5 = x4 + inputW + pad;
 
             GUI.color = new Color(0.8f, 0.8f, 0.6f);
             Widgets.Label(new Rect(x2, 2f, nameW, 22f), "PPTE2_HdrFoodName".Translate());
             Widgets.Label(new Rect(x3, 2f, baseW, 22f), "PPTE2_HdrBaseMarketValue".Translate());
             Widgets.Label(new Rect(x4, 2f, inputW, 22f), "PPTE2_HdrCustomPrice".Translate());
+            Widgets.Label(new Rect(x5, 2f, freeW, 22f), "PPTE2_HdrFree".Translate());
             GUI.color = Color.white;
             Widgets.DrawLineHorizontal(0f, headerH - 2f, view.width);
 
@@ -619,6 +836,16 @@ namespace PrisonersPayToEat2
                     if (float.TryParse(newBuf, out float res) && res > 0f) customFoodPrices[def.defName] = res;
                     else customFoodPrices.Remove(def.defName);
                 }
+
+                // 免费勾选：囚犯吃这种东西不收饭票
+                bool isFree = freeFoodItems.Contains(def.defName);
+                bool newFree = isFree;
+                Widgets.Checkbox(x5 + 8f, y + 3f, ref newFree);
+                if (newFree != isFree)
+                {
+                    if (newFree) freeFoodItems.Add(def.defName);
+                    else freeFoodItems.Remove(def.defName);
+                }
                 y += rowH;
             }
 
@@ -632,9 +859,9 @@ namespace PrisonersPayToEat2
             {
                 if (def == null) continue;
                 if (def.ingestible == null) continue;
-                if (def.category != ThingCategory.Item) continue;
-                if (def.IsCorpse) continue;
+                if (def.category != ThingCategory.Item) continue; // 尸体也是 Item，因此会进列表
                 if (!def.IsNutritionGivingIngestible) continue;
+                // 不再排除尸体：玩家可以把尸体勾成免费（或单独定价）
                 _cachedFoodDefs.Add(def);
             }
             _cachedFoodDefs.Sort((a, b) =>
