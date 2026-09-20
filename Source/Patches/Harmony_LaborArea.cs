@@ -13,7 +13,8 @@ namespace PrisonersPayToEat2
     ///    ExposeData(PostLoadInit) 各补一次 Area_PrisonerLabor（照 vanilla Biotech
     ///    PollutionClear 的补区模式）。
     ///
-    /// 2. 殖民者避让（手动 Apply，从 Mod 构造器调用）：劳作区语义是"禁止殖民者在此工作"。
+    /// 2. 殖民者避让（手动 Apply，必须在 Defs 加载之后调用 —— 见 <see cref="PPTELateInit"/>，
+    ///    切勿移回 Mod 构造函数）：劳作区语义是"禁止殖民者在此工作"。
     ///    HasJobOnThing/HasJobOnCell 是虚方法且各 WorkGiver 大量 override，补丁基类拦不到
     ///    override，所以在启动时枚举 WorkGiver_Scanner 的全部子类，给每个自己声明的
     ///    HasJobOnThing/HasJobOnCell 打 postfix（MOD 新增 WorkGiver 同样覆盖）。

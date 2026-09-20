@@ -111,6 +111,15 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 
 ---
 
+## 🐛 更新日志 / Changelog
+
+### v2.3.2
+- 🐛 **修复：与其他 MOD 共存时可能导致「地图无法生成 / 渲染报错」**。劳作区避让与 Dubs Bad Hygiene 兼容补丁原先在 Mod 构造函数里执行，会枚举并补丁其他 MOD 的类型，而触碰其他 MOD 的方法会触发对方的静态构造器 —— 此时 RimWorld 尚未加载 Defs，凡是在静态字段里解析 Def 的 MOD（如 RJW 的 `xxx` 类，约 110 个 Def）都会把查找结果缓存成 `null`，随后生成 Pawn 时抛 `NullReferenceException`，世界 / 地图生成与渲染一并崩溃。现改为在 Defs 加载完成后（`[StaticConstructorOnStartup]`）再应用这类补丁。
+- 🐛 修复：自带贴图类型缺少 `[StaticConstructorOnStartup]` 导致的启动警告（贴图须在主线程加载）。
+- Fix: mods that resolve defs in static field initializers could have those lookups poisoned (cached as `null`) because our cross-mod patches ran from the Mod constructor, before defs were loaded — that broke world/map generation and rendering when such a mod was loaded alongside us. Those patches are now applied from a `[StaticConstructorOnStartup]` class, i.e. after defs load.
+
+---
+
 ## 📦 依赖 / Requirements
 
 | 依赖 | 必需 | 说明 |

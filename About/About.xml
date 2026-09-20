@@ -130,7 +130,9 @@
 
 ■ 完全基于 Harmony patch + 自定义 RecipeWorker，不修改核心代码，与绝大多数 MOD 兼容。
 
-<size=14><color=#888888>由 ZCode（deepseek-v4*glm5.2*kimi-k3） 制作 · 版本 2.3.1 · 适配 RimWorld 1.6</color></size>
+■ <b>v2.3.2 兼容性修复</b>：修正了与其他 MOD 共存时可能出现的「地图无法生成 / 渲染报错」（跨 MOD 补丁加载时序问题），尤其是同时启用生物科技与大型内容 MOD 时的建图崩溃。
+
+<size=14><color=#888888>由 ZCode（deepseek-v4*glm5.2*kimi-k3） 制作 · 版本 2.3.2 · 适配 RimWorld 1.6</color></size>
 ]]></description>
   <modDependencies>
     <li>

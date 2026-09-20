@@ -22,6 +22,10 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
+    <!-- 脱敏：DLL 的 CodeView 调试目录会内嵌 PDB 的本机绝对路径，PathMap 把它改写成 /src，
+         PDB 里的源文件路径同样被改写（见 AI_DEV_NOTES 脱敏规则）。只影响路径字符串，
+         不影响 IL 与堆栈里的行号。 -->
+    <PathMap>$(MSBuildProjectDirectory)=/src</PathMap>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="0Harmony">
@@ -57,6 +61,7 @@
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="PrisonersPayToEat2Mod.cs" />
+    <Compile Include="PPTELateInit.cs" />
     <Compile Include="PrisonersPayToEat2Settings.cs" />
     <Compile Include="PrisonersPayToEat2Manager.cs" />
     <Compile Include="RansomTicker.cs" />
