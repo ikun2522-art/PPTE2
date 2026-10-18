@@ -42,7 +42,7 @@ namespace PrisonersPayToEat2
         /// </summary>
         private static bool ShouldBlock(Pawn eater, ThingDef foodDef, Thing foodSource)
         {
-            if (eater == null || !eater.IsPrisonerOfColony) return false;
+            if (eater == null || !PrisonersPayToEat2Manager.IsTicketSubject(eater)) return false;
             var s = PrisonersPayToEat2Mod.Settings;
             // Debt enabled → the Ingested layer lets them eat on credit; don't starve them here.
             if (s.allowMealDebt) return false;

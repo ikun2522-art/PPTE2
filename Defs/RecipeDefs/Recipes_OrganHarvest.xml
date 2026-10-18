@@ -7,6 +7,11 @@
     <label>remove kidney for tickets</label>
     <description>Surgically remove one of the prisoner's kidneys. The prisoner earns meal tickets in exchange. Only one kidney per prisoner can be sold.</description>
     <workerClass>PrisonersPayToEat2.RecipeWorker_OrganSale</workerClass>
+    <!-- 必须显式挂到 Human 上：ThingDef.AllRecipes 只收集 recipes 列表或 recipeUsers
+         里引用了它的配方。缺这一行，手术永远不会出现在任何 pawn 的手术列表里。 -->
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
     <jobString>harvesting kidney for tickets</jobString>
     <workAmount>2500</workAmount>
     <developmentalStageFilter>Child, Adult</developmentalStageFilter>
@@ -37,6 +42,10 @@
     <label>remove lung for tickets</label>
     <description>Surgically remove one of the prisoner's lungs. The prisoner earns meal tickets in exchange. Only one lung per prisoner can be sold.</description>
     <workerClass>PrisonersPayToEat2.RecipeWorker_OrganSale</workerClass>
+    <!-- 见上：没有 recipeUsers 就不会出现在手术列表里。 -->
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
     <jobString>harvesting lung for tickets</jobString>
     <workAmount>3000</workAmount>
     <developmentalStageFilter>Child, Adult</developmentalStageFilter>

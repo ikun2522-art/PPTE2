@@ -157,6 +157,16 @@
   <PPTE2_RansomRejected>You rejected {0}'s ransom request.</PPTE2_RansomRejected>
   <PPTE2_RansomNoLongerEligible>{0} no longer meets the ransom requirements; request voided.</PPTE2_RansomNoLongerEligible>
 
+  <!-- Prisoner-initiated organ sale -->
+  <PPTE2_OrganSaleTitle>Organ for tickets</PPTE2_OrganSaleTitle>
+  <PPTE2_OrganSaleRequestMsg>{0} is starving and offers to sell a {1} for {2}, awaiting your approval.</PPTE2_OrganSaleRequestMsg>
+  <PPTE2_OrganSaleRequestPending>{0} asks to sell a {1} for {2}. Approving schedules the surgery.</PPTE2_OrganSaleRequestPending>
+  <PPTE2_OrganSaleApprove>Approve</PPTE2_OrganSaleApprove>
+  <PPTE2_OrganSaleReject>Reject</PPTE2_OrganSaleReject>
+  <PPTE2_OrganSaleApproved>You approved {0}'s request; surgery to remove a {1} has been scheduled for {2}.</PPTE2_OrganSaleApproved>
+  <PPTE2_OrganSaleRejected>You rejected {0}'s organ-sale request.</PPTE2_OrganSaleRejected>
+  <PPTE2_OrganSaleNoLongerPossible>{0} can no longer undergo that surgery (organ already removed or condition changed); request voided.</PPTE2_OrganSaleNoLongerPossible>
+
   <!-- Built-in prisoner labour system (v2.3+) -->
   <PPTE2_TabPrisonWork>Prisoner work</PPTE2_TabPrisonWork>
   <PPTE2_EnableBuiltinLabor>Enable built-in prisoner labour (used when Prison Labor is not installed)</PPTE2_EnableBuiltinLabor>

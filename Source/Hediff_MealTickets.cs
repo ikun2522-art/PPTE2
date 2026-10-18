@@ -74,7 +74,8 @@ namespace PrisonersPayToEat2
         {
             get
             {
-                return pawn == null || pawn.Dead || !pawn.IsPrisonerOfColony;
+                return pawn == null || pawn.Dead
+                    || !PrisonersPayToEat2Manager.IsTicketSubject(pawn);
             }
         }
 

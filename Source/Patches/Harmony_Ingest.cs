@@ -158,7 +158,7 @@ namespace PrisonersPayToEat2
         {
             ticketCost = 0f;
             if (ingester == null || food == null) return false;
-            if (!ingester.IsPrisonerOfColony)
+            if (!PrisonersPayToEat2Manager.IsTicketSubject(ingester))
             {
                 // 顺带清理拦截提示的节流记录（释放/招募/越狱后不再需要）
                 lastBlockedMsgTick.Remove(ingester.thingIDNumber);

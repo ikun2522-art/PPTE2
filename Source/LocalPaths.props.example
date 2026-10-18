@@ -4,11 +4,13 @@
 
   Copy this file to "Directory.Build.props" next to it (it is git-ignored)
   and set the two dirs to your own machine:
-      RimWorldDir : your RimWorld install root (contains RimWorldWin64_Data\Managed)
-      HarmonyDir  : folder containing 0Harmony.dll (from the Harmony mod in the workshop)
-  Examples:
+      RimWorldDir : your RimWorld install root (contains Assembly-CSharp.dll
+                    and UnityStubs.dll directly, no Managed\ subfolder since 1.7)
+      HarmonyDir  : folder containing 0Harmony.dll (from the Harmony mod in the
+                    workshop, version subfolder matching your game version)
+  Examples (RimWorld 1.7, .NET 10 / Waylith engine):
       <RimWorldDir>C:\Program Files (x86)\Steam\steamapps\common\RimWorld</RimWorldDir>
-      <HarmonyDir>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\Current\Assemblies</HarmonyDir>
+      <HarmonyDir>C:\Program Files (x86)\Steam\steamapps\workshop\content\294100\2009463077\1.7\Assemblies</HarmonyDir>
 -->
 <Project>
   <PropertyGroup>

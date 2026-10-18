@@ -54,6 +54,9 @@ namespace PrisonersPayToEat2
         public bool organHarvestOverrideEnabled;
         public bool kidneyTaken;
         public bool lungLobeTaken;
+        public bool organSaleRequested;              // 囚犯请求卖器官换饭票，等待玩家批准
+        public string organSaleRequestedKey;         // 请求的是哪个器官（Kidney / LungLobe）
+        public int organSaleDeniedUntilTick = -1;    // 拒绝后的冷却到期时刻（TicksGame）；-1 = 无冷却
         public float ransomTicketOverride;    // ransom tickets needed; 0 = follow global setting
         public float ransomMinDaysOverride;   // minimum days imprisoned; 0 = follow global setting
         public bool ransomRequested;          // prisoner asked to buy freedom, awaiting player decision
@@ -79,6 +82,9 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref organHarvestOverrideEnabled, "organHarvestOverrideEnabled", false);
             Scribe_Values.Look(ref kidneyTaken, "kidneyTaken", false);
             Scribe_Values.Look(ref lungLobeTaken, "lungLobeTaken", false);
+            Scribe_Values.Look(ref organSaleRequested, "organSaleRequested", false);
+            Scribe_Values.Look(ref organSaleRequestedKey, "organSaleRequestedKey", null);
+            Scribe_Values.Look(ref organSaleDeniedUntilTick, "organSaleDeniedUntilTick", -1);
             Scribe_Values.Look(ref ransomTicketOverride, "ransomTicketOverride", 0f);
             Scribe_Values.Look(ref ransomMinDaysOverride, "ransomMinDaysOverride", 0f);
             Scribe_Values.Look(ref ransomRequested, "ransomRequested", false);
@@ -230,6 +236,38 @@ namespace PrisonersPayToEat2
         /// <summary>是否为儿童（用原版成人判定取反；成人年龄线可被 MOD 调整，跟随游戏定义）。</summary>
         public static bool IsChild(Pawn p)
             => p != null && p.ageTracker != null && !p.ageTracker.Adult;
+
+        /// <summary>是否有在押、存活的直接父母（生父母/养父母）。不分配内存，可高频调用。</summary>
+        public static bool HasImprisonedParent(Pawn child)
+        {
+            if (child?.relations == null) return false;
+            var direct = child.relations.DirectRelations;
+            for (int i = 0; i < direct.Count; i++)
+            {
+                var rel = direct[i];
+                if (rel == null || rel.def != PawnRelationDefOf.Parent) continue;
+                var parent = rel.otherPawn;
+                if (parent != null && !parent.Dead && parent.IsPrisonerOfColony) return true;
+            }
+            return false;
+        }
+
+        /// <summary>
+        /// 谁必须为殖民地的食物付费。
+        ///
+        /// 殖民地囚犯永远要付。例外是 Biotech 里囚犯生下的婴儿：原版从不给这种新生儿囚犯身份
+        /// （婴儿 life stage 是 claimable，连抓捕都不允许，且保留母亲原派系），所以不特殊处理的话
+        /// 婴儿会一直白吃殖民地食物。把这种婴儿算作付费主体后，现有的父母代付逻辑
+        /// （<see cref="ChildParentPayActive"/>）会自动从在押父母账上结算。
+        /// 已被收养的婴儿是自由殖民者，排除；奴隶也排除。
+        /// </summary>
+        public static bool IsTicketSubject(Pawn p)
+        {
+            if (p == null || p.Dead) return false;
+            if (p.IsPrisonerOfColony) return true;
+            if (!IsChild(p) || p.IsColonist || p.IsSlaveOfColony) return false;
+            return HasImprisonedParent(p);
+        }
 
         /// <summary>儿童的父母：本殖民地、在押、存活的直接父母（生父母/养父母都算，原版父母关系）。</summary>
         public List<Pawn> SupportingParents(Pawn child)
@@ -564,6 +602,106 @@ namespace PrisonersPayToEat2
                  : false;
         }
 
+        // ================= 囚犯主动卖器官（见 OrganSaleTicker） =================
+
+        /// <summary>器官在 UI/消息里的本地化名称（走原版 BodyPartDef 标签）。</summary>
+        public static string OrganLabel(string organKey)
+        {
+            string defName = organKey == "LungLobe" ? "Lung" : organKey;
+            var def = DefDatabase<BodyPartDef>.GetNamedSilentFail(defName);
+            return def != null ? def.LabelCap.ToString() : organKey;
+        }
+
+        /// <summary>
+        /// 该囚犯现在还能卖哪个器官（优先肾，其次肺）。返回 false 表示两个都卖过 / 不够安全 /
+        /// 已被关闭。只对殖民地囚犯开放，与手术列表的可用性判断保持一致。
+        /// </summary>
+        public bool CanSellOrgan(Pawn p, out string organKey)
+        {
+            organKey = null;
+            if (p == null || p.Dead || !p.IsPrisonerOfColony) return false;
+            if (!CanHarvestOrgans(p)) return false;
+            if (p.health?.hediffSet == null) return false;
+
+            foreach (string key in new[] { "Kidney", "LungLobe" })
+            {
+                if (IsOrganTaken(p, key)) continue;
+                string recipeDefName = key == "Kidney"
+                    ? OrganHarvestHelper.RecipeDefKidney
+                    : OrganHarvestHelper.RecipeDefLungLobe;
+                var recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(recipeDefName);
+                if (recipe?.Worker == null) continue;
+                if (!recipe.Worker.GetPartsToApplyOn(p, recipe).Any()) continue;
+                organKey = key;
+                return true;
+            }
+            return false;
+        }
+
+        /// <summary>囚犯提出卖器官换饭票（等待玩家在囚犯菜单里批准）。</summary>
+        public void RequestOrganSale(Pawn p, string organKey)
+        {
+            var d = DataFor(p);
+            if (d.organSaleRequested) return;
+            d.organSaleRequested = true;
+            d.organSaleRequestedKey = organKey;
+            Messages.Message("PPTE2_OrganSaleRequestMsg".Translate(
+                    p.LabelShortCap, OrganLabel(organKey), PPTEName.Ticket),
+                p, MessageTypeDefOf.NeutralEvent);
+        }
+
+        /// <summary>玩家拒绝：清掉请求并进入冷却。</summary>
+        public void RejectOrganSale(Pawn p)
+        {
+            var d = DataFor(p);
+            d.organSaleRequested = false;
+            d.organSaleRequestedKey = null;
+            d.organSaleDeniedUntilTick = Find.TickManager.TicksGame + OrganSaleTicker.DenyCooldownTicks;
+            Messages.Message("PPTE2_OrganSaleRejected".Translate(p.LabelShortCap),
+                p, MessageTypeDefOf.NeutralEvent);
+        }
+
+        /// <summary>
+        /// 玩家批准：给该囚犯挂上对应医疗账单（医生执行，手术成功才发饭票）。
+        /// 器官在这期间已经不可用（被摘/状态变化）时作废请求并返回 false。
+        /// </summary>
+        public bool TryApproveOrganSale(Pawn p)
+        {
+            if (p == null) return false;
+            var d = DataFor(p);
+            if (d == null || !d.organSaleRequested) return false;
+            string organKey = d.organSaleRequestedKey;
+            d.organSaleRequested = false;
+            d.organSaleRequestedKey = null;
+
+            string recipeDefName = organKey == "LungLobe"
+                ? OrganHarvestHelper.RecipeDefLungLobe
+                : OrganHarvestHelper.RecipeDefKidney;
+            var recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(recipeDefName);
+            if (recipe?.Worker == null || p.Dead || p.BillStack == null || p.health?.hediffSet == null)
+            {
+                Messages.Message("PPTE2_OrganSaleNoLongerPossible".Translate(p.LabelShortCap),
+                    p, MessageTypeDefOf.RejectInput);
+                return false;
+            }
+
+            var part = recipe.Worker.GetPartsToApplyOn(p, recipe).FirstOrDefault();
+            if (part == null)
+            {
+                Messages.Message("PPTE2_OrganSaleNoLongerPossible".Translate(p.LabelShortCap),
+                    p, MessageTypeDefOf.RejectInput);
+                return false;
+            }
+
+            var bill = new Bill_Medical(recipe, null);
+            p.BillStack.AddBill(bill);
+            bill.Part = part;
+            Messages.Message("PPTE2_OrganSaleApproved".Translate(
+                    p.LabelShortCap, OrganLabel(organKey), PPTEName.Ticket),
+                p, MessageTypeDefOf.PositiveEvent);
+            return true;
+        }
+
         // ================= Ransom (赎身) =================
 
         /// <summary>Tickets the prisoner must pay to buy freedom (per-prisoner override wins).</summary>
@@ -696,6 +834,7 @@ namespace PrisonersPayToEat2
             base.GameComponentTick();
             PrisonLaborWageTicker.Tick();
             RansomTicker.Tick();
+            OrganSaleTicker.Tick();
             PrisonerSocialTicker.Tick();
             EnsureTicketHediffs();
         }
@@ -747,23 +886,35 @@ namespace PrisonersPayToEat2
                     // 内置劳工系统：兜底补齐囚犯缺失的 tracker / 工作设置
                     // （捕获时的 SetGuestStatus 补丁是主路径，这里覆盖老存档与例外路径）
                     PrisonerWorkSystem.EnsurePrisonerSetup(pawn);
-                    var set = pawn.health?.hediffSet;
-                    if (set == null) continue;
-                    if (set.GetFirstHediffOfDef(ticketHediffDef) == null)
-                        pawn.health.AddHediff(HediffMaker.MakeHediff(ticketHediffDef, pawn));
+                    // 未生成的囚犯（容器 / 休眠舱 / 跨图转移中）不会出现在 AllPawnsSpawned 里，
+                    // 这里单独补 hediff，别让健康页余额消失
+                    EnsureTicketHediff(pawn);
                 }
 
-                // sweep spawned pawns for leftover ticket hediffs (no longer prisoners)
+                // sweep spawned pawns: attach the hediff to every ticket subject (prisoners and
+                // prisoner-born babies), remove leftovers from everyone else.
                 foreach (var pawn in map.mapPawns.AllPawnsSpawned)
                 {
                     if (pawn == null || pawn.Dead) continue;
-                    if (pawn.IsPrisonerOfColony) continue;
                     var set = pawn.health?.hediffSet;
                     if (set == null) continue;
-                    var hediff = set.GetFirstHediffOfDef(ticketHediffDef);
-                    if (hediff != null) pawn.health.RemoveHediff(hediff);
+                    if (!IsTicketSubject(pawn))
+                    {
+                        var stale = set.GetFirstHediffOfDef(ticketHediffDef);
+                        if (stale != null) pawn.health.RemoveHediff(stale);
+                        continue;
+                    }
+                    EnsureTicketHediff(pawn);
                 }
             }
+        }
+
+        private void EnsureTicketHediff(Pawn pawn)
+        {
+            var set = pawn?.health?.hediffSet;
+            if (set == null) return;
+            if (set.GetFirstHediffOfDef(ticketHediffDef) == null)
+                pawn.health.AddHediff(HediffMaker.MakeHediff(ticketHediffDef, pawn));
         }
     }
 }

@@ -65,9 +65,45 @@ namespace PrisonersPayToEat2
                 Find.WindowStack.Add(new Window_PrisonerConfig(_prisoner));
             list.Gap(38f);
 
+            DrawOrganSection(list, mgr, inRect);
             DrawRansomSection(list, mgr, inRect);
 
             list.End();
+        }
+
+        /// <summary>
+        /// 囚犯主动请求卖器官换饭票时的批准/拒绝区（请求由 OrganSaleTicker 发起）。
+        /// 没有待处理请求时不占位，避免菜单变长。
+        /// </summary>
+        private void DrawOrganSection(Listing_Standard list, PrisonersPayToEat2Manager mgr, Rect inRect)
+        {
+            var d = mgr.DataFor(_prisoner);
+            if (!d.organSaleRequested) return;
+
+            GUI.color = new Color(0.85f, 0.85f, 0.75f);
+            list.Label("PPTE2_OrganSaleTitle".Translate());
+            GUI.color = Color.white;
+            list.Gap(4f);
+
+            GUI.color = new Color(1f, 0.85f, 0.45f);
+            list.Label("PPTE2_OrganSaleRequestPending".Translate(
+                _prisoner.LabelShortCap,
+                PrisonersPayToEat2Manager.OrganLabel(d.organSaleRequestedKey),
+                PPTEName.Ticket));
+            GUI.color = Color.white;
+            list.Gap(6f);
+
+            float bw = (inRect.width - 8f) / 2f;
+            float by = list.CurHeight;
+            if (Widgets.ButtonText(new Rect(inRect.x, by, bw - 4f, 30f), "PPTE2_OrganSaleApprove".Translate()))
+            {
+                mgr.TryApproveOrganSale(_prisoner);
+            }
+            if (Widgets.ButtonText(new Rect(inRect.x + bw, by, bw - 4f, 30f), "PPTE2_OrganSaleReject".Translate()))
+            {
+                mgr.RejectOrganSale(_prisoner);
+            }
+            list.Gap(36f);
         }
 
         private void DrawRansomSection(Listing_Standard list, PrisonersPayToEat2Manager mgr, Rect inRect)

@@ -1,6 +1,6 @@
 # 囚犯付费吃饭2（Prisoners Pay To Eat 2）
 
-[![RimWorld 1.6](https://img.shields.io/badge/RimWorld-1.6-blue)](https://store.steampowered.com/app/294100/RimWorld/)
+[![RimWorld 1.7](https://img.shields.io/badge/RimWorld-1.7-blue)](https://store.steampowered.com/app/294100/RimWorld/)
 [![Steam Workshop](https://img.shields.io/badge/Steam-Workshop-1b2838?logo=steam)](https://steamcommunity.com/sharedfiles/filedetails/?id=3780939234)
 
 > ⚠️ 实验性版本（Exp）· Experimental build
@@ -113,6 +113,14 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 
 ## 🐛 更新日志 / Changelog
 
+### v2.4.0
+- 🚀 **适配 RimWorld 1.7**（新引擎 Waylith / .NET 10）。工程目标框架改为 `net10.0`，引擎引用从 `RimWorldWin64_Data\Managed\UnityEngine*.dll` 改为安装根目录下的 `Assembly-CSharp.dll` + `UnityStubs.dll`（1.7 把整个 UnityEngine 表面合并进 `UnityStubs`），产物输出到 `1.7/Assemblies/`。
+- 🐛 **修复：器官换饭的手术不出现在手术列表里**。两个 `RecipeDef` 没有 `recipeUsers`，而原版 `ThingDef.AllRecipes` 只收集 `recipes` 列表或 `recipeUsers` 里引用了它的配方 —— 于是手术永远不会出现在任何 pawn 身上。现已显式挂到 `Human`。
+- ✨ **新增：囚犯会主动请求卖器官换饭票**。快饿死时囚犯会提出卖一颗肾 / 一叶肺，玩家在「囚犯饭票」菜单里批准后自动挂上手术账单，手术成功才发饭票；拒绝后冷却 2 天。
+- 🐛 **修复：婴儿囚犯吃饭不扣饭票**。原版从不会给囚犯所生的新生儿囚犯身份（婴儿阶段是 `claimable`，连抓捕都不允许），所以旧代码的 `IsPrisonerOfColony` 判断直接把婴儿放过了。现在把「在押父母的非殖民地儿童」也算作付费主体，费用走已有的父母代付逻辑结算；已收养的婴儿和奴隶不受影响。
+- 🐛 **修复：划分劳作区后殖民者与机械体仍会进去工作**。原因有三个：代码显式放行了机械体；`PrisonerWorkSystem.Active` 为 false（装了 Prison Labor 或关掉内置劳工）时整块拦截被跳过；以及 29 个 WorkGiver（搬运/采矿/割除/建造/DoBill 等）只重写了 `JobOnThing` 而没重写 `HasJobOnThing`，旧补丁只补子类自己声明的 `HasJobOnThing`，这些工种整类漏掉。现在同时补 `HasJobOn*` 与 `JobOn*`（含基类声明），且不再受劳工系统开关影响。
+- 补丁参数改为按位置注入（`__0`/`__1`），避免不同 WorkGiver 的 override 参数名不一致导致补丁失败。
+
 ### v2.3.2
 - 🐛 **修复：与其他 MOD 共存时可能导致「地图无法生成 / 渲染报错」**。劳作区避让与 Dubs Bad Hygiene 兼容补丁原先在 Mod 构造函数里执行，会枚举并补丁其他 MOD 的类型，而触碰其他 MOD 的方法会触发对方的静态构造器 —— 此时 RimWorld 尚未加载 Defs，凡是在静态字段里解析 Def 的 MOD（如 RJW 的 `xxx` 类，约 110 个 Def）都会把查找结果缓存成 `null`，随后生成 Pawn 时抛 `NullReferenceException`，世界 / 地图生成与渲染一并崩溃。现改为在 Defs 加载完成后（`[StaticConstructorOnStartup]`）再应用这类补丁。
 - 🐛 修复：自带贴图类型缺少 `[StaticConstructorOnStartup]` 导致的启动警告（贴图须在主线程加载）。
@@ -127,7 +135,7 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 | [Harmony](https://github.com/pardeike/HarmonyRimWorld/releases/latest) | ✅ 必须 | 补丁框架 |
 | [Prison Labor](https://steamcommunity.com/sharedfiles/filedetails/?id=1899474310) | ⭕ 可选 | v2.3 起内置囚犯劳工系统；安装后由 Prison Labor 接管工作分配 |
 
-RimWorld **1.6** required.
+RimWorld **1.6 / 1.7** supported.
 
 ---
 
@@ -154,20 +162,24 @@ git clone https://github.com/ikun2522-art/PPTE2.git RimWorld/Mods/PrisonersPayTo
 
 ## 🔨 从源码构建 / Building from Source
 
-需要 .NET Framework 4.8（或支持其的 SDK）+ 本机 RimWorld 安装。
+需要 .NET 10 SDK（RimWorld 1.7 的 Assembly-CSharp 与 UnityStubs 都是 `net10.0`）+ 本机 RimWorld 安装。
 
 1. 复制 `Source/LocalPaths.props.example` 为 `Source/Directory.Build.props`（该文件已被 git 忽略）
 2. 在 `Directory.Build.props` 中填写你自己的路径：
    ```xml
    <RimWorldDir>你的RimWorld安装目录</RimWorldDir>
-   <HarmonyDir>包含 0Harmony.dll 的目录</HarmonyDir>
+   <HarmonyDir>包含 0Harmony.dll 的目录（1.7 版子目录）</HarmonyDir>
    ```
 3. 编译：
    ```bash
    cd Source
    dotnet build PrisonersPayToEat2.csproj -c Release
    ```
-4. DLL 与 PDB 自动复制到 `1.6/Assemblies/`
+4. DLL 与 PDB 自动复制到 `1.7/Assemblies/`
+
+> 1.7 起引擎不再使用 Unity 的 `RimWorldWin64_Data\Managed` 目录：`Assembly-CSharp.dll` 与
+> `UnityStubs.dll` 直接放在安装根目录，所有 `UnityEngine.*` 引用都被运行时重定向到
+> `UnityStubs.dll`。构建时只需引用这两个程序集。
 
 ---
 
@@ -180,7 +192,7 @@ PrisonersPayToEat2/
 ├── Patches/                   # XML 补丁（劳作区画笔、动机工作速度）
 ├── Languages/                 # 中英双语翻译
 ├── Source/                    # C# 源码
-└── 1.6/Assemblies/            # 编译产物 (dll + pdb)
+└── 1.7/Assemblies/            # 编译产物 (dll + pdb)
 ```
 
 ---

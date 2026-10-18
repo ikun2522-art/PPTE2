@@ -157,6 +157,16 @@
   <PPTE2_RansomRejected>你拒绝了 {0} 的赎身请求。</PPTE2_RansomRejected>
   <PPTE2_RansomNoLongerEligible>{0} 已不满足赎身条件，请求失效。</PPTE2_RansomNoLongerEligible>
 
+  <!-- 囚犯主动卖器官换饭票 -->
+  <PPTE2_OrganSaleTitle>器官换饭</PPTE2_OrganSaleTitle>
+  <PPTE2_OrganSaleRequestMsg>{0} 快饿死了，愿意卖掉自己的{1}换{2}，等待你的许可。</PPTE2_OrganSaleRequestMsg>
+  <PPTE2_OrganSaleRequestPending>{0} 请求卖掉{1}换取{2}。批准后将安排手术。</PPTE2_OrganSaleRequestPending>
+  <PPTE2_OrganSaleApprove>批准</PPTE2_OrganSaleApprove>
+  <PPTE2_OrganSaleReject>拒绝</PPTE2_OrganSaleReject>
+  <PPTE2_OrganSaleApproved>你批准了 {0} 的请求，已为其安排摘取{1}的手术（换取{2}）。</PPTE2_OrganSaleApproved>
+  <PPTE2_OrganSaleRejected>你拒绝了 {0} 的卖器官请求。</PPTE2_OrganSaleRejected>
+  <PPTE2_OrganSaleNoLongerPossible>{0} 已无法进行该手术（器官已摘除或状态改变），请求失效。</PPTE2_OrganSaleNoLongerPossible>
+
   <!-- 内置囚犯劳工系统（v2.3+） -->
   <PPTE2_TabPrisonWork>囚犯工作</PPTE2_TabPrisonWork>
   <PPTE2_EnableBuiltinLabor>启用内置囚犯劳工系统（未安装 Prison Labor 时生效）</PPTE2_EnableBuiltinLabor>
