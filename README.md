@@ -99,19 +99,53 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 - **Ransom also supports parent pay**: a child can request freedom once the combined available balance (including parents) meets the ransom cost; approving deducts from the family balance.
 - Global toggle (on by default) plus a per-prisoner allow/deny in the prisoner config window.
 
+### 📞 派系索要（通讯台）/ Faction Requests
+- 殖民者或奴隶**右键通讯台**，可为囚犯向其所属派系索要生活费：选择囚犯（按派系分组）、在按其市场价值计算的范围内自定索要金额，社交技能越高成功率越高
+- 成功后白银空投到通讯台附近，囚犯同时获得等额饭票（默认 1 白银 = 1 饭票，沿用汇率设置）
+- 把通讯台建在牢房里，没钱的囚犯会**自己走过去**向派系索要（可在设置中关闭）
+- Right-click a **comms console** (colonist/slave) to demand living expenses from a prisoner's faction: pick the prisoner (grouped by faction), choose an amount within a range based on their market value; higher Social skill means better odds.
+- On success silver is drop-podded near the console and the prisoner gets the same amount in tickets (default 1 silver = 1 ticket, following the exchange-rate setting).
+- Build a comms console inside the cell and broke prisoners will **walk over and ask their faction themselves** (toggleable).
+
+### 🎮 娱乐费与囚犯娱乐条 / Recreation Fees & Prisoner Recreation
+- 囚犯获得**与殖民者相同的「娱乐」需求条**（原版囚犯没有）：娱乐不足时他们会主动使用牢房里够得着的娱乐设施，心情随娱乐变化；可在设置中关闭（实现与 Prisoner Recreation 一致，两者同时安装不冲突）
+- 囚犯使用娱乐建筑**按次缴费**（默认 50 白银/次，可按建筑单独定价）；赊账关闭时付不起就不去娱乐
+- Prisoners get the **same recreation need bar as colonists** (vanilla prisoners have none): when low on recreation they actively use recreation facilities reachable from their cell, and their mood follows; can be disabled in settings (implemented like Prisoner Recreation; the two mods can coexist).
+- Prisoners **pay per use** of recreation buildings (default 50 silver per session, per-building pricing supported); with credit off, those who can't afford it simply skip recreation.
+
+### 🚿 卫生费（卫生与温控模组）/ Hygiene Fees (Dubs Bad Hygiene)
+- 安装 **Dubs Bad Hygiene** 后，囚犯上厕所、洗澡按消耗的水电缴费（水默认 0.2 饭票/升、电 0.05 饭票/Wd，均可调，可整体关闭）
+- 付不起就禁用：囚犯会一直憋尿到憋不住、或忍着不洗；牢房够得着河的话仍能去河里**免费洗**
+- With **Dubs Bad Hygiene** installed, prisoners pay for the water and power they use in toilets and showers (defaults: 0.2 tickets per liter, 0.05 tickets per Wd; all adjustable or fully toggleable).
+- Those who can't pay hold it in until they burst, or skip bathing; if a river is reachable from the cell they can still **wash for free**.
+
+### 🆓 免付费 / Fee Exemptions
+- 「配置囚犯」窗口可按类别给单个囚犯设置免费（食物/娱乐/卫生，三态：跟随全局 / 免费 / 收费）
+- 设置里可一键全免某类费用；指定食物免费在「食物价格」页勾选（尸体、营养膏等任意食物都行）
+- The prisoner config window can exempt individual prisoners per category (food / recreation / hygiene; three states: follow global / free / charged).
+- Settings can make a whole category free for everyone; specific foods are exempted on the "Food prices" tab (anything works, even corpses or nutrient paste).
+
 ### ⚙️ 其他 / Extras
 - **自定义饭票名称**（如改成"代币""劳动券"）
-- 设置页五个标签页：通用设置 / 按工种饭票 / 食物价格（带搜索）/ 囚犯社会 / 囚犯工作
+- 设置页七个标签页：通用设置 / 按工种饭票 / 食物价格（带搜索）/ 囚犯社会 / 囚犯工作 / 派系索要 / 娱乐与卫生
 - 越狱 / 精神崩溃期间跳过饭票检查（可关闭）
 - 中英双语
 - Custom ticket name (e.g. "token", "labor voucher").
-- Settings tabs: General / Work-type wages / Food prices (searchable) / Prisoner social / Prisoner work.
+- Settings tabs: General / Work-type wages / Food prices (searchable) / Prisoner social / Prisoner work / Faction requests / Recreation & hygiene.
 - Ticket check skipped during prison breaks / mental breaks (toggleable).
 - Bilingual UI (简体中文 / English).
 
 ---
 
 ## 🐛 更新日志 / Changelog
+
+### v2.4.1
+- 🐛 **修复：卸载 MOD 后读档会毁掉整张地图**。囚犯劳作区（自定义 `Area` 子类）原先被直接写进地图的 `areaManager` 存档节点，而原版读档对"找不到的 Area 类"没有容错 —— areas 列表会留下 null 并让 `UpdateAllAreasLinks` 抛空引用，整条 areaManager 读成 null，家区/屋顶/警报等每帧报错。现在保存时不再把劳作区写进存档（格子改存到 MapComponent，卸载时原版会安静丢弃），读档时重建并恢复格子；旧档里已有的旧节点也会被兜住（清掉缺失类区域、保住地图）。同时修复：卸载后存档里若留有"进行中"的本 MOD 工作（如囚犯正在索要饭票），该小人会因缺失 JobDef 永久僵住 —— 现在读档时会安全清掉这种任务。
+- ⚠️ 注意：**老存档必须先由 v2.4.1 加载并保存一次**，劳作区才会从存档里消失，之后才能安全卸载 MOD。
+- ✨ **囚犯娱乐条重做**：囚犯直接获得原版「娱乐」需求（实现与创意工坊 Prisoner Recreation 一致，但可在设置中开关；两者同时安装不冲突）。娱乐不足时囚犯会主动使用牢房里够得着的娱乐设施，心情随娱乐变化；娱乐收费（按次/按建筑定价）现在真正生效。原先自定义的娱乐需求条已移除（它只减不增，从未实际生效）。
+- 🐛 Fix: **uninstalling the mod corrupted maps on load**. The prisoner labor area (a custom `Area` subclass) was written into the map's `areaManager` save node, and vanilla has no fallback for a missing Area class — the areas list ended up with a null entry, `UpdateAllAreasLinks` threw, and the whole areaManager came back null (home area/roof/alerts error-spam every frame). The labor area is no longer saved to the map (its cells live in a MapComponent that vanilla silently drops when the mod is gone) and is rebuilt on load; old saves containing the legacy node are repaired too. Also fixed: a saved in-progress mod job (e.g. a prisoner mid phone-call) with a missing JobDef used to freeze that pawn forever after uninstalling — such jobs are now cleared safely on load.
+- ⚠️ Note: **load and re-save old saves with v2.4.1 first** before uninstalling the mod, so the labor area gets written out of the save.
+- ✨ **Prisoner recreation reworked**: prisoners now get the vanilla recreation need (same approach as Prisoner Recreation, but toggleable in settings; the two mods coexist). Prisoners with low recreation actively use recreation facilities reachable from their cell, and mood follows; recreation fees (per use / per building) now actually apply. The old custom recreation bar was removed (it could only ever fall, never rise).
 
 ### v2.4.0
 - 🚀 **适配 RimWorld 1.7**（新引擎 Waylith / .NET 10）。工程目标框架改为 `net10.0`，引擎引用从 `RimWorldWin64_Data\Managed\UnityEngine*.dll` 改为安装根目录下的 `Assembly-CSharp.dll` + `UnityStubs.dll`（1.7 把整个 UnityEngine 表面合并进 `UnityStubs`），产物输出到 `1.7/Assemblies/`。

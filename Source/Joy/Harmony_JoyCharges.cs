@@ -54,14 +54,13 @@ namespace PrisonersPayToEat2
             return silver * s.silverToTicketRate;
         }
 
-        /// <summary>娱乐 tick：充能自定义娱乐条 + 累计计费时长（建筑娱乐才计费）。</summary>
+        /// <summary>娱乐 tick：累计计费时长（建筑娱乐才计费）。娱乐条本身的充能由原版
+        /// JoyTickCheckEnd 完成——v2.4.1 起囚犯直接持有原版 Joy 需求（见
+        /// <see cref="PrisonerJoyNeedControl"/>），不再用自定义娱乐条。</summary>
         public static void Accumulate(Pawn pawn, int delta, Building joySource)
         {
             var s = PrisonersPayToEat2Mod.Settings;
             if (s == null) return;
-
-            if (s.enablePrisonerJoyNeed && pawn.IsPrisonerOfColony)
-                pawn.needs?.TryGetNeed<Need_PrisonerJoy>()?.NotifyJoyTick(delta, 1f);
 
             if (!FeesApply(pawn) || delta <= 0) return;
 
@@ -145,9 +144,65 @@ namespace PrisonersPayToEat2
         }
     }
 
+    /// <summary>
+    /// "囚犯娱乐条"的实现：直接把原版 Joy 需求定义的 neverOnPrisoner/colonistsOnly 翻成 false
+    /// （与创意工坊 Prisoner Recreation 的 XML 补丁完全等效，但可在本 MOD 设置里开关）。
+    ///
+    /// 为什么翻转 def 而不是补丁 Pawn_NeedsTracker.ShouldHaveNeed：原版那个方法里还有智力、
+    /// 发育阶段、hediff/基因/特性禁用、意识形态等一系列其他门禁，翻转 def 让它们照常生效，
+    /// 只有"囚犯身份"这一条被放开。翻转 def 也正是 Prisoner Recreation 的做法，行为一致。
+    ///
+    /// 注意：需求只在 AddOrRemoveNeedsAsAppropriate 时增删（pawn 生成/复活/基因变化等），
+    /// 所以切换开关后现有囚犯要经 <see cref="SyncPrisoner"/> 刷新（管理器每 120 tick 的
+    /// 巡检会带上，见 PrisonersPayToEat2Manager.EnsureTicketHediffs）。
+    /// </summary>
+    public static class PrisonerJoyNeedControl
+    {
+        private static NeedDef joyDef;
+        private static bool applied;
+        private static bool appliedValue;
+
+        private static NeedDef JoyDef
+        {
+            get
+            {
+                // 只在拿到 def 后才缓存（defs 未加载完时 GetNamedSilentFail 返回 null，不能缓存）
+                if (joyDef == null)
+                    joyDef = DefDatabase<NeedDef>.GetNamedSilentFail("Joy");
+                return joyDef;
+            }
+        }
+
+        /// <summary>按当前设置翻转/还原原版 Joy def。Defs 加载完成后调用（PPTELateInit 与设置页）。</summary>
+        public static void Apply(bool enabled)
+        {
+            // 装了 Prisoner Recreation 时不抢它的改动：它的 XML 补丁语义相同，直接沿用
+            if (ModsConfig.IsActive("BerryRagepyre.PrisonerRecreation")) return;
+            var def = JoyDef;
+            if (def == null) return;
+            if (applied && appliedValue == enabled) return;
+            applied = true;
+            appliedValue = enabled;
+            def.neverOnPrisoner = !enabled;
+            def.colonistsOnly = !enabled;
+        }
+
+        /// <summary>让某个囚犯的需求列表与开关同步（有无 Joy 需求不一致时重算一次）。</summary>
+        public static void SyncPrisoner(Pawn pawn)
+        {
+            var needs = pawn?.needs;
+            if (needs == null) return;
+            var s = PrisonersPayToEat2Mod.Settings;
+            var def = JoyDef;
+            if (s == null || def == null) return;
+            bool has = needs.TryGetNeed(def) != null;
+            if (has != s.enablePrisonerJoyNeed) needs.AddOrRemoveNeedsAsAppropriate();
+        }
+    }
+
     public static class Harmony_JoyCharges
     {
-        /// <summary>囚犯娱乐 tick：娱乐条充能 + 累计计费时长。</summary>
+        /// <summary>囚犯娱乐 tick：累计计费时长（娱乐条充能已由原版处理）。</summary>
         [HarmonyPatch(typeof(JoyUtility), nameof(JoyUtility.JoyTickCheckEnd))]
         public static class Patch_JoyTickCheckEnd
         {

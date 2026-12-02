@@ -886,6 +886,8 @@ namespace PrisonersPayToEat2
                     // 内置劳工系统：兜底补齐囚犯缺失的 tracker / 工作设置
                     // （捕获时的 SetGuestStatus 补丁是主路径，这里覆盖老存档与例外路径）
                     PrisonerWorkSystem.EnsurePrisonerSetup(pawn);
+                    // 囚犯娱乐条（原版 Joy 需求）：与设置开关保持一致，开关切换后补建/移除
+                    PrisonerJoyNeedControl.SyncPrisoner(pawn);
                     // 未生成的囚犯（容器 / 休眠舱 / 跨图转移中）不会出现在 AllPawnsSpawned 里，
                     // 这里单独补 hediff，别让健康页余额消失
                     EnsureTicketHediff(pawn);
@@ -915,6 +917,18 @@ namespace PrisonersPayToEat2
             if (set == null) return;
             if (set.GetFirstHediffOfDef(ticketHediffDef) == null)
                 pawn.health.AddHediff(HediffMaker.MakeHediff(ticketHediffDef, pawn));
+        }
+
+        /// <summary>设置页切换"囚犯娱乐条"后调用：立刻同步所有在押囚犯的 Joy 需求（巡检也会兜底）。</summary>
+        public void SyncAllPrisonerJoyNeeds()
+        {
+            foreach (var map in Find.Maps)
+            {
+                if (map == null) continue;
+                var prisoners = map.mapPawns.PrisonersOfColony;
+                for (int i = 0; i < prisoners.Count; i++)
+                    PrisonerJoyNeedControl.SyncPrisoner(prisoners[i]);
+            }
         }
     }
 }

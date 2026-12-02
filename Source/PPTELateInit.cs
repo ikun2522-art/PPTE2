@@ -23,6 +23,10 @@ namespace PrisonersPayToEat2
             var harmony = new Harmony(PrisonersPayToEat2Mod.HarmonyId + ".lateinit");
             LaborAreaColonistBlock.Apply(harmony);
             HygieneBridge.Apply(harmony);
+            // 囚犯娱乐条：按设置翻转原版 Joy def 的 neverOnPrisoner/colonistsOnly。
+            // 必须在 Defs 加载完之后（这里）做，且会和其他 MOD 的同类 XML 补丁共存
+            // （装了 Prisoner Recreation 时直接沿用它的改动，见 PrisonerJoyNeedControl）。
+            PrisonerJoyNeedControl.Apply(PrisonersPayToEat2Mod.Settings?.enablePrisonerJoyNeed ?? true);
             Log.Message("[PrisonersPayToEat2] deferred compat patches applied (post-defs).");
         }
     }

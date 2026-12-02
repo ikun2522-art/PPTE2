@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using HarmonyLib;
 using RimWorld;
@@ -8,13 +9,21 @@ using Verse.AI;
 namespace PrisonersPayToEat2
 {
     /// <summary>
-    /// 囚犯劳作区的两块补丁：
+    /// 囚犯劳作区的补丁，共三件事：
     ///
     /// 1. AreaManager 注册（PatchAll 自动应用）：新地图 AddStartingAreas 与老存档
     ///    ExposeData(PostLoadInit) 各补一次 Area_PrisonerLabor（照 vanilla Biotech
     ///    PollutionClear 的补区模式）。
     ///
-    /// 2. 殖民者避让（手动 Apply，必须在 Defs 加载之后调用 —— 见 <see cref="PPTELateInit"/>，
+    /// 2. 存档安全（v2.4.1）：自定义 Area 子类绝不能写进 map/areaManager 的存档节点。
+    ///    原版读档对"找不到的 Area 类"零容错 —— ScribeExtractor 只会给 Thing/Hediff/Ability/Thought
+    ///    找替代类型，Area 退化成抽象基类后抛异常，结果往 areas 里塞一个 null，紧接着
+    ///    UpdateAllAreasLinks() 解引用 null → 整条 areaManager 读档失败变成 null，
+    ///    地图永久损坏（详见 <see cref="MapComponent_PrisonerLaborArea"/> 的注释）。
+    ///    所以保存时把本区域从 AllAreas 里临时摘掉，格子另存进 MapComponent；
+    ///    另加一个 Finalizer 兜住"存档里已经有旧版区域节点"的情况。
+    ///
+    /// 3. 殖民者避让（手动 Apply，必须在 Defs 加载之后调用 —— 见 <see cref="PPTELateInit"/>，
     ///    切勿移回 Mod 构造函数）：劳作区语义是"禁止殖民者在此工作"。
     ///    HasJobOnThing/HasJobOnCell 是虚方法且各 WorkGiver 大量 override，补丁基类拦不到
     ///    override，所以在启动时枚举 WorkGiver_Scanner 的全部子类，给每个自己声明的
@@ -28,13 +37,115 @@ namespace PrisonersPayToEat2
         public static void Postfix(AreaManager __instance) => LaborAreaColonistBlock.EnsureArea(__instance);
     }
 
+    /// <summary>
+    /// 区域读档/存档的唯一入口补丁。
+    ///  - Saving：临时摘掉 Area_PrisonerLabor，使存档里不再出现
+    ///    <c>Class="PrisonersPayToEat2.Area_PrisonerLabor"</c>；写完（含异常）必定放回原位置。
+    ///  - PostLoadInit：补建区域并从 <see cref="MapComponent_PrisonerLaborArea"/> 恢复格子。
+    ///  - Finalizer：如果 areas 里出现 null（缺失区域类），清掉并补回链接、吞掉异常，
+    ///    避免整条 areaManager 被读成 null。
+    /// </summary>
     [HarmonyPatch(typeof(AreaManager), nameof(AreaManager.ExposeData))]
     public static class Patch_AreaManager_ExposeData
     {
-        [HarmonyPostfix]
-        public static void Postfix(AreaManager __instance)
+        private static readonly AccessTools.FieldRef<AreaManager, List<Area>> AreasRef =
+            AccessTools.FieldRefAccess<AreaManager, List<Area>>("areas");
+
+        /// <summary>摘掉时的原位置（index &lt; 0 = 没摘）。</summary>
+        public struct StripState
         {
-            if (Scribe.mode == LoadSaveMode.PostLoadInit) LaborAreaColonistBlock.EnsureArea(__instance);
+            public Area area;
+            public int index;
+        }
+
+        [HarmonyPrefix]
+        public static void Prefix(AreaManager __instance, out StripState __state)
+        {
+            __state = default;
+            if (Scribe.mode != LoadSaveMode.Saving || __instance == null) return;
+            var areas = AreasRef(__instance);
+            if (areas == null) return;
+            for (int i = areas.Count - 1; i >= 0; i--)
+            {
+                if (!(areas[i] is Area_PrisonerLabor labor)) continue;
+                __state.area = labor;
+                __state.index = i;
+                areas.RemoveAt(i);
+            }
+        }
+
+        [HarmonyPostfix]
+        public static void Postfix(AreaManager __instance, StripState __state) => Finish(__instance, __state);
+
+        [HarmonyFinalizer]
+        public static Exception Finalizer(AreaManager __instance, StripState __state, Exception __exception)
+        {
+            if (__exception != null && __instance != null)
+            {
+                var areas = AreasRef(__instance);
+                if (areas != null)
+                {
+                    int removed = areas.RemoveAll(a => a == null);
+                    if (removed > 0)
+                    {
+                        // 原版那句 UpdateAllAreasLinks() 没能执行（异常就抛在它身上），这里补上
+                        for (int i = 0; i < areas.Count; i++)
+                            areas[i].areaManager = __instance;
+                        Log.Warning($"[PPTE2] dropped {removed} area(s) whose class no longer exists (a mod was removed). Map kept intact.");
+                        __exception = null;
+                    }
+                }
+            }
+            Finish(__instance, __state);
+            return __exception;
+        }
+
+        private static void Finish(AreaManager mgr, StripState state)
+        {
+            if (mgr == null) return;
+
+            // 放回保存时摘掉的区域
+            if (state.area != null)
+            {
+                var areas = AreasRef(mgr);
+                if (areas != null)
+                {
+                    bool present = false;
+                    for (int i = 0; i < areas.Count; i++)
+                        if (ReferenceEquals(areas[i], state.area)) { present = true; break; }
+                    if (!present)
+                    {
+                        int index = state.index < 0 ? areas.Count : Math.Min(state.index, areas.Count);
+                        areas.Insert(index, state.area);
+                    }
+                }
+            }
+
+            // 读档后补建区域（老存档 / 卸载后重装都走这里）
+            if (Scribe.mode == LoadSaveMode.PostLoadInit) LaborAreaColonistBlock.EnsureArea(mgr);
+        }
+    }
+
+    /// <summary>
+    /// 保存地图前，把劳作区当前格子抄进 <see cref="MapComponent_PrisonerLaborArea"/>。
+    /// 必须是 Prefix：Map.ExposeData 内部的 ExposeComponents() 早于 areaManager 的序列化，
+    /// 而 GameComponent 更早（ExposeSmallComponents 在 maps 之前），都来不及写。
+    /// </summary>
+    [HarmonyPatch(typeof(Map), nameof(Map.ExposeData))]
+    public static class Patch_Map_ExposeDataSnapshot
+    {
+        [HarmonyPrefix]
+        public static void Prefix(Map __instance)
+        {
+            if (Scribe.mode != LoadSaveMode.Saving || __instance == null) return;
+            var comp = __instance.GetComponent<MapComponent_PrisonerLaborArea>();
+            if (comp == null) return;
+            comp.cells.Clear();
+            var area = __instance.areaManager?.Get<Area_PrisonerLabor>();
+            if (area == null) return;
+            var indices = __instance.cellIndices;
+            foreach (var c in area.ActiveCells)
+                comp.cells.Add(indices.CellToIndex(c));
         }
     }
 
@@ -43,8 +154,22 @@ namespace PrisonersPayToEat2
         public static void EnsureArea(AreaManager mgr)
         {
             if (mgr == null) return;
-            if (mgr.Get<Area_PrisonerLabor>() != null) return;
-            mgr.AllAreas.Add(new Area_PrisonerLabor(mgr));
+            var area = mgr.Get<Area_PrisonerLabor>();
+            if (area != null) return; // 旧版存档里区域节点仍在，格子已经随区域一起读出来了
+            area = new Area_PrisonerLabor(mgr);
+            mgr.AllAreas.Add(area);
+
+            // 新版存档：区域本体不落盘，格子从 MapComponent 恢复
+            var comp = mgr.map?.GetComponent<MapComponent_PrisonerLaborArea>();
+            if (comp == null || comp.cells.Count == 0) return;
+            var indices = mgr.map.cellIndices;
+            int limit = indices.NumGridCells;
+            for (int i = 0; i < comp.cells.Count; i++)
+            {
+                int index = comp.cells[i];
+                if (index < 0 || index >= limit) continue;
+                area[index] = true;
+            }
         }
 
         /// <summary>
@@ -140,7 +265,7 @@ namespace PrisonersPayToEat2
             if (pawn.Faction != Faction.OfPlayer || pawn.IsPrisonerOfColony) return false;
             var map = pawn.MapHeld;
             if (map == null) return false;
-            var area = map.areaManager.Get<Area_PrisonerLabor>();
+            var area = map.areaManager?.Get<Area_PrisonerLabor>();
             return area != null && area[c];
         }
     }

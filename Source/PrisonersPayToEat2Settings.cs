@@ -429,7 +429,14 @@ namespace PrisonersPayToEat2
             var leftView = new Rect(0f, 0f, colW - 16f, 560f + JoyBuildingCount() * 30f);
             Widgets.BeginScrollView(left, ref _joyHygieneScroll, leftView);
             float ly = 4f;
+            bool prevJoyNeed = enablePrisonerJoyNeed;
             DrawCheckboxRow(0f, ref ly, "PPTE2_EnablePrisonerJoyNeed".Translate(), ref enablePrisonerJoyNeed);
+            if (enablePrisonerJoyNeed != prevJoyNeed)
+            {
+                // 翻转原版 Joy def 的囚犯门禁，并让现有囚犯立刻增删需求
+                PrisonerJoyNeedControl.Apply(enablePrisonerJoyNeed);
+                PrisonersPayToEat2Manager.Current?.SyncAllPrisonerJoyNeeds();
+            }
             DrawCheckboxRow(0f, ref ly, "PPTE2_EnableJoyFees".Translate(), ref enableJoyFees);
             DrawSliderRow(0f, ref ly, colW - 20f, "PPTE2_JoyFeePerUse".Translate(joyFeePerUse.ToString("0.##")),
                 ref joyFeePerUse, 0f, 200f);
