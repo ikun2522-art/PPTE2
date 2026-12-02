@@ -40,6 +40,11 @@ namespace PrisonersPayToEat2
             var room = pawn.GetRoom();
             if (room == null) return null;
 
+            // v2.4.3：CanReach 不看活动区限制，但囚犯的实际寻路遵守活动区——通讯台在活动区外
+            // 时旧实现会陷入"派发→寻路失败→无冷却→立即再派发"的死循环。这里要求通讯台
+            // 至少有一个相邻可站格落在囚犯活动区内，寻路才真的走得到。
+            var allowedArea = pawn.playerSettings?.EffectiveAreaRestrictionInPawnCurrentMap;
+
             Building_CommsConsole best = null;
             float bestDist = float.MaxValue;
             foreach (var thing in room.ContainedThings(ThingDefOf.CommsConsole))
@@ -47,6 +52,7 @@ namespace PrisonersPayToEat2
                 if (!(thing is Building_CommsConsole console)) continue;
                 if (!console.CanUseCommsNow) continue;
                 if (console.IsForbidden(pawn)) continue;
+                if (allowedArea != null && !AreaAllowsReach(allowedArea, console)) continue;
                 if (!pawn.CanReach(console, PathEndMode.Touch, Danger.Deadly)) continue;
                 float dist = (console.Position - pawn.Position).LengthHorizontalSquared;
                 if (dist >= bestDist) continue;
@@ -57,6 +63,19 @@ namespace PrisonersPayToEat2
 
             // 自动模式：不带 targetB/count，JobDriver 结算时取范围上限、以囚犯本人为打电话者
             return JobMaker.MakeJob(jobDef, best);
+        }
+
+        /// <summary>通讯台的相邻可站格（PathEndMode.Touch 的目标格集合）是否有任一在活动区内。
+        /// 排除建筑自身占位格（踩不上去的格子不算可达）。</summary>
+        private static bool AreaAllowsReach(Area area, Building_CommsConsole console)
+        {
+            var occupied = console.OccupiedRect();
+            foreach (var c in occupied.ExpandedBy(1).Cells)
+            {
+                if (occupied.Contains(c)) continue; // 建筑占位格不可站
+                if (area[c]) return true;
+            }
+            return false;
         }
     }
 }

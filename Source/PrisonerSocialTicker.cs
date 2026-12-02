@@ -64,6 +64,9 @@ namespace PrisonersPayToEat2
                     // 未生成在地图上的囚犯（被装进容器/休眠舱/跨图转移中）pawn.Map 为 null，
                     // 后面的 PickTarget 会在 map.mapPawns 上抛空引用
                     if (!pawn.Spawned || pawn.MapHeld == null) continue;
+                    // v2.4.3：越狱中的囚犯不参与任何社会行为——越狱不是 mental state，
+                    // 旧实现会把越狱者从 lord job 里拽出来互殴（吃饭收费路径早就排了，这里漏了）
+                    if (Harmony_Ingest.InPrisonBreak(pawn)) continue;
 
                     TryBeg(pawn, mgr, now);
                     TryLoan(pawn, mgr, now);
@@ -94,6 +97,8 @@ namespace PrisonersPayToEat2
             {
                 var other = prisoners[i];
                 if (other == null || other == self || other.Dead || other.Downed || other.InMentalState) continue;
+                // v2.4.3：未生成的目标（休眠舱等）没有 Spawned，且越狱中的囚犯不该被拽出来互动
+                if (!other.Spawned || Harmony_Ingest.InPrisonBreak(other)) continue;
                 float s = score(other);
                 if (s > bestScore)
                 {
@@ -219,12 +224,16 @@ namespace PrisonersPayToEat2
             if (mgr.AvailableBalance(robber) >= s.loanTriggerBalance) return; // 有钱不抢（儿童可算上父母代付）
             if (robber.needs?.food == null || robber.needs.food.CurLevel >= s.robberyHungerThreshold) return; // 不够饿不抢
             if (robber.needs?.mood != null && robber.needs.mood.CurLevel > 0.35f) return; // 心情好不抢（低频）
+            // v2.4.3：卧榻（养伤/休息）中的囚犯不该主动发起抢劫——InterruptForced 会把人从床上拽起来
+            if (robber.InBed()) return;
             data.lastRobAttemptTick = now;
 
             // 目标：有票 + 格斗弱 + 无暴力（更好欺负）优先
             // 分数 = 余额加成 - 格斗等级 + 无暴力加成 + 随机
+            // v2.4.3：躺在医疗床上等待治疗的受害者排除在外（抢劫会把伤员强行拽下床）
             var victim = PickTarget(robber, robber.Map, other =>
                 mgr.Balance(other) <= 0.01f ? float.NegativeInfinity
+                : other.InBed() && HealthAIUtility.ShouldBeTendedNowByPlayer(other) ? float.NegativeInfinity
                 : mgr.Balance(other) * 0.2f
                   - (other.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 5f)
                   + (other.WorkTagIsDisabled(WorkTags.Violent) ? 15f : 0f)
@@ -257,9 +266,20 @@ namespace PrisonersPayToEat2
             for (int i = fights.Count - 1; i >= 0; i--)
             {
                 var f = fights[i];
-                var robber = PrisonersPayToEat2Manager.FindPawnById(f.robberId);
-                var victim = PrisonersPayToEat2Manager.FindPawnById(f.victimId);
+                // v2.4.3：允许命中死者——打架中一方被打死时 FindPawnById（只找活人）返回 null，
+                // 旧实现直接移除不结算，"打死白打"。尸体/世界死者能找到，正常分胜负结算。
+                var robber = PrisonersPayToEat2Manager.FindPawnByIdAllowDead(f.robberId);
+                var victim = PrisonersPayToEat2Manager.FindPawnByIdAllowDead(f.victimId);
                 if (robber == null || victim == null)
+                {
+                    fights.RemoveAt(i);
+                    continue;
+                }
+                // v2.4.3：打架进行中一方可能已赎身/招募/释放（不再是囚犯）——按旧身份结算会
+                // 给前囚犯转账/刷囚犯间心情，逻辑错乱。任一方失效即取消，不结算。
+                // （死者仍保留囚犯身份，不受此影响——打死照常结算。）
+                if ((!robber.IsPrisonerOfColony && !robber.Dead)
+                    || (!victim.IsPrisonerOfColony && !victim.Dead))
                 {
                     fights.RemoveAt(i);
                     continue;

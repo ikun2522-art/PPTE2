@@ -18,7 +18,7 @@
     <appliedOnFixedBodyParts>
       <li>Kidney</li>
     </appliedOnFixedBodyParts>
-    <surgerySuccessChanceFactor>1</surgerySuccessChanceFactor>
+    <surgerySuccessChanceFactor>2</surgerySuccessChanceFactor>
     <ingredients>
       <li>
         <filter>
@@ -52,7 +52,7 @@
     <appliedOnFixedBodyParts>
       <li>Lung</li>
     </appliedOnFixedBodyParts>
-    <surgerySuccessChanceFactor>1</surgerySuccessChanceFactor>
+    <surgerySuccessChanceFactor>2</surgerySuccessChanceFactor>
     <ingredients>
       <li>
         <filter>

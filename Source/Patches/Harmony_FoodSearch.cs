@@ -42,6 +42,13 @@ namespace PrisonersPayToEat2
         {
             if (!__result || foodSource == null || _researching) return;
             Pawn eater = __1;
+            if (eater == null || !eater.Spawned) return;
+            // v2.4.3：躺着的自我搜索（getter == eater 且卧姿）只可能是原版
+            // ThinkNode_ConditionalMustKeepLyingDown 的"有食物就醒来吃饭"探测——否决它会让
+            // 饿极的破产囚犯永远不醒，直接睡过整个饥饿过程直到饿死。躺着的探测一律放行；
+            // 醒来后站着的那次搜索才会真正执行否决（那时玩家能收到节流消息）。
+            // 注意不影响狱警喂饭路径：那边 getter 是狱警，eater 才是囚犯（躺不躺都照否决）。
+            if (eater == __0 && eater.GetPosture().Laying()) return;
             if (!ShouldBlock(eater, foodDef, foodSource, out _)) return;
 
             Pawn getter = __0;
@@ -55,6 +62,19 @@ namespace PrisonersPayToEat2
             {
                 for (int i = 0; i < MaxResearchAttempts; i++)
                 {
+                    // v2.4.3：库存里的食物不检查禁止标记（重搜永远原地踏步，旧实现只能整体否决，
+                    // 囚犯守着地图上买得起的食物饿死）。买不起的库存食物先丢到地上——落地后
+                    // 就能被临时禁止，重搜自然落到次优选。
+                    // 有意设计：即使最终仍整体否决，丢出来的食物也不收回库存——收回会导致下个
+                    // 思考周期重复"丢出→否决"的搬运循环；让它留在地上（可正常被搬走/吃完）。
+                    if (curSource.ParentHolder is Pawn_InventoryTracker inv && inv.pawn == eater)
+                    {
+                        if (!inv.innerContainer.TryDrop(curSource, eater.Position, eater.Map,
+                                ThingPlaceMode.Near, out Thing dropped) || dropped == null)
+                            break; // 丢不出来（理论上不会发生）：放弃重搜，走整体否决
+                        curSource = dropped;
+                        curDef = dropped.def;
+                    }
                     // 买不起当前候选 → 临时禁止它再重搜，让搜索落到次优选（通常更便宜）
                     var comp = curSource.TryGetComp<CompForbiddable>();
                     if (comp == null) break; // 营养膏机等无法禁止的来源：无法排除，只能否决
@@ -73,7 +93,7 @@ namespace PrisonersPayToEat2
                     }
                     finally { _researching = false; }
 
-                    // 没有更多候选，或搜出同一个（库存里的食物不检查禁止标记，会原地踏步）→ 放弃
+                    // 没有更多候选，或搜出同一个 → 放弃
                     if (!found || nextSource == null || nextSource == curSource) break;
                     curSource = nextSource;
                     curDef = nextDef;
@@ -112,8 +132,9 @@ namespace PrisonersPayToEat2
         /// <see cref="Harmony_Ingest.ShouldCharge"/> (riot/prison-break skip, ingestible check)
         /// so the two layers agree on who is chargeable.
         /// cost 输出按实际会吃掉的份数估算的餐费（生食/肉干一次会吃多份）。
+        /// internal：v2.4.3 起 Patch_BestFoodSourceOnMap（营养膏机缺料回退路径）也复用它。
         /// </summary>
-        private static bool ShouldBlock(Pawn eater, ThingDef foodDef, Thing foodSource, out float cost)
+        internal static bool ShouldBlock(Pawn eater, ThingDef foodDef, Thing foodSource, out float cost)
         {
             cost = 0f;
             if (eater == null || !PrisonersPayToEat2Manager.IsTicketSubject(eater)) return false;
@@ -149,6 +170,39 @@ namespace PrisonersPayToEat2
             cost = MarketPriceHelper.TicketCost(def, eater) * CountUnits.Estimate(eater, foodSource);
             float available = PrisonersPayToEat2Manager.Current?.AvailableBalance(eater) ?? 0f;
             return available < cost;
+        }
+    }
+
+    /// <summary>
+    /// v2.4.3：营养膏机缺料时原版 JobGiver_GetFood 会改用 <see cref="FoodUtility.BestFoodSourceOnMap"/>
+    /// 重新选食物（这条路径不经过 TryFindBestFoodSourceFor 的外层结果，主补丁拦不到）。
+    /// 不补的话：囚犯买得起营养膏 → 膏机缺料 → 回退选中买不起的餐 → 走过去空嚼 →
+    /// 被 Ingested 前缀拦下 → 工作结束 → 下个思考周期重复，形成走路空转循环。
+    ///
+    /// 注意：TryFindBestFoodSourceFor 内部也会调用本方法（带 allowDispenserFull: true），
+    /// 本补丁绝不能否决那次内部调用——否则外层搜索会在主补丁的"排除重搜"逻辑生效前
+    /// 就被掏空结果，等于把 v2.4.2 的便宜食物回退功能弄没了。只有 JobGiver_GetFood 的
+    /// 回退调用会把两种膏机都排除（allowDispenserFull/Empty 均 false），用它做路径识别。
+    /// （否决后 job 为 null，囚犯原地等待，不消耗任何东西。）
+    /// </summary>
+    [HarmonyPatch(typeof(FoodUtility), nameof(FoodUtility.BestFoodSourceOnMap))]
+    public static class Patch_BestFoodSourceOnMap
+    {
+        [HarmonyPostfix]
+        public static void Postfix(Pawn getter, Pawn eater, ref Thing __result, ref ThingDef foodDef,
+            bool __8, bool __9) // __8=allowDispenserFull, __9=allowDispenserEmpty（按位置注入）
+        {
+            if (__result == null) return;
+            // 只拦 JobGiver_GetFood 的膏机缺料回退（两种膏机都被排除）；主搜索的内部调用
+            // (allowDispenserFull: true) 以及其他搜索用途一律放行
+            if (__8 || __9) return;
+            if (eater == null || !eater.Spawned) return;
+            // 躺着（睡醒探测等）不否决，理由同主补丁
+            if (eater.GetPosture().Laying()) return;
+            if (!Harmony_FoodSearch.ShouldBlock(eater, foodDef, __result, out float cost)) return;
+            Harmony_Ingest.NotifyBlocked(eater, cost,
+                PrisonersPayToEat2Manager.Current?.AvailableBalance(eater) ?? 0f);
+            __result = null;
         }
     }
 }

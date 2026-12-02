@@ -52,18 +52,43 @@ namespace PrisonersPayToEat2
             if (!(thing is Pawn p)) return true;
             if (!p.IsPrisonerOfColony) return false; // 只对殖民地囚犯开放
             if (!PrisonersPayToEat2Manager.Current?.CanHarvestOrgans(p) ?? true) return false;
+            // v2.4.3：该器官已卖过的囚犯不再在健康页显示"可用"（旧实现只在 GetPartsToApplyOn
+            // 里挡下单，UI 上配方仍亮着，误导玩家）。
+            string organKey = OrganKey;
+            if (organKey != null && PrisonersPayToEat2Manager.Current.IsOrganTaken(p, organKey)) return false;
             return true;
         }
 
         public override void ApplyOnPawn(Pawn pawn, BodyPartRecord part, Pawn billDoer, List<Thing> ingredients, Bill bill)
         {
             base.ApplyOnPawn(pawn, part, billDoer, ingredients, bill);
-            if (pawn.Dead) return; // surgery failed or patient died: no payout
+            if (pawn == null || pawn.Dead) return; // surgery failed or patient died: no payout
             if (!pawn.IsPrisonerOfColony) return; // 兜底：非囚犯不发饭票（正常入口已被 GetPartsToApplyOn 挡住）
-            if (part == null || !pawn.health.hediffSet.GetNotMissingParts().Contains(part))
+            // v2.4.3：只在手术真正成功时付款。CheckSurgeryFail 命中（失败）时基类提前返回、
+            // DamagePart 不会执行——但灾难性失败（SurgeryOutcomeBase 里 0.45 权重、65 点
+            // Cut/Scratch/Stab/Crush 伤害）照样能把 15 HP 的肾打掉。旧代码把"部位缺失"当成功，
+            // 失败摧毁器官也照发饭票并永久标记"已卖"（凭空铸币 + 断送囚犯后续售卖）。
+            // 成功摘除走 DamagePart（DamageDefOf.SurgicalCut，99999 伤害），缺失部位 hediff 的
+            // lastInjury 必是 SurgicalCut；失败伤害永远不用这个 def，可可靠区分。
+            if (WasSurgicallyRemoved(pawn, part))
+                OrganHarvestHelper.OnOrganRemoved(pawn, OrganKey);
+        }
+
+        /// <summary>该部位是否刚被本台手术摘除（区别于被手术失败的随机伤害打掉）。</summary>
+        private static bool WasSurgicallyRemoved(Pawn pawn, BodyPartRecord part)
+        {
+            if (part == null || pawn?.health?.hediffSet == null) return false;
+            var hediffs = pawn.health.hediffSet.hediffs;
+            for (int i = 0; i < hediffs.Count; i++)
             {
-                OrganHarvestHelper.OnOrganRemoved(pawn, OrganKey); // part successfully removed
+                // 缺失部位 hediff 的 lastInjury 是"造成移除的伤害对应的 injury HediffDef"：
+                // 成功摘除（DamagePart → DamageDefOf.SurgicalCut）→ HediffDefOf.SurgicalCut；
+                // 失败伤害用的是 Cut/Scratch/Stab/Crush（GiveRandomSurgeryInjuries），永不命中。
+                if (hediffs[i] is Hediff_MissingPart mp && mp.Part == part
+                    && mp.lastInjury == HediffDefOf.SurgicalCut)
+                    return true;
             }
+            return false;
         }
 
         private static bool IsOurTarget(BodyPartRecord part, string organKey)

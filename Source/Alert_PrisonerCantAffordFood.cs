@@ -55,7 +55,10 @@ namespace PrisonersPayToEat2
                     if (p.needs?.food == null || p.needs.food.CurCategory < HungerCategory.Hungry) continue;
                     if (s.ignoreDuringRiot && (p.MentalStateDef != null || Harmony_Ingest.InPrisonBreak(p))) continue;
                     if (mgr.IsExempt(p, FeeCategory.Food)) continue; // 该囚犯吃饭免费，饿不着
-                    float cheapest = cheapestBaseCost * mgr.EffectiveFoodMultiplier(p);
+                    // v2.4.3：阈值加 MinTicketCost 下限——实际每餐收费被钳到最低 0.01，
+                    // 个人倍率为 0 的囚犯余额 0 时照样买不起，旧实现阈值变 0 就永远不报警。
+                    float cheapest = Mathf.Max(cheapestBaseCost * mgr.EffectiveFoodMultiplier(p),
+                        MarketPriceHelper.MinTicketCost);
                     if (mgr.AvailableBalance(p) < cheapest)
                         culprits.Add(p);
                 }

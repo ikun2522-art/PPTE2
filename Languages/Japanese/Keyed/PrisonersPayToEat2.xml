@@ -236,6 +236,7 @@
   <PPTE2_EnablePrisonerJoyNeed>囚人の娯楽ニーズバーを有効化</PPTE2_EnablePrisonerJoyNeed>
   <PPTE2_EnableJoyFees>囚人の娯楽施設利用を有料化</PPTE2_EnableJoyFees>
   <PPTE2_JoyFeePerUse>デフォルト娯楽料金（シルバー/回）：{0}</PPTE2_JoyFeePerUse>
+  <PPTE2_ClearAllJoyFees>全ての上書きを消去</PPTE2_ClearAllJoyFees>
   <PPTE2_CustomJoyFeesTitle>建物ごとの個別料金（シルバー/回、空欄でデフォルト）</PPTE2_CustomJoyFeesTitle>
   <PPTE2_JoyHint>囚人は娯楽施設の利用ごとに料金を支払います：娯楽がゲーム内1時間貯まるごとに1回分、中断時は実際の利用時間に比例して請求されます。料金は「シルバー×レート」で{0}に換算されます。散歩や瞑想など施設を使わない娯楽は無料です。ツケ払いが有効な時は払えなくても借金になり、無効な時は払えなければ娯楽に行きません。娯楽ニーズバーは表示と料金計算のみに使われ、気分には影響しません。</PPTE2_JoyHint>
   <PPTE2_JoyOnCredit>{0} は娯楽で {1} {2}の借金をしました。</PPTE2_JoyOnCredit>

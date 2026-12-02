@@ -15,6 +15,9 @@ namespace PrisonersPayToEat2
         {
             var mgr = PrisonersPayToEat2Manager.Current;
             if (mgr == null || pawn == null) return;
+            // v2.4.3：行刷新有最多 30 tick 滞后，死亡囚犯的复选框在滞后窗口内仍可点——
+            // 对死 pawn 写 workSetting 无意义，直接不画
+            if (pawn.Dead) return;
             bool enabled = PrisonerWorkSystem.IsWorkEnabled(pawn);
             var cr = new Rect(rect.x + (rect.width - 24f) / 2f, rect.y + (rect.height - 24f) / 2f, 24f, 24f);
             bool cur = enabled;

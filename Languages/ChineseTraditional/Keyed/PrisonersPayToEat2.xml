@@ -236,6 +236,7 @@
   <PPTE2_EnablePrisonerJoyNeed>啟用囚犯娛樂需求條</PPTE2_EnablePrisonerJoyNeed>
   <PPTE2_EnableJoyFees>囚犯使用娛樂建築收費</PPTE2_EnableJoyFees>
   <PPTE2_JoyFeePerUse>預設娛樂費（白銀/次）：{0}</PPTE2_JoyFeePerUse>
+  <PPTE2_ClearAllJoyFees>清空全部覆寫</PPTE2_ClearAllJoyFees>
   <PPTE2_CustomJoyFeesTitle>按建築單獨定價（白銀/次，留空用預設）</PPTE2_CustomJoyFeesTitle>
   <PPTE2_JoyHint>囚犯使用娛樂建築時按次繳費：每累計娛樂滿 1 個遊戲小時計一次，被打斷按實際時長比例收費；費用按「白銀×匯率」折算為{0}。散步、冥想等不用建築的娛樂免費。賒帳開啟時付不起會欠帳；賒帳關閉時付不起就不去娛樂。娛樂需求條只用於展示與計費，不影響心情。</PPTE2_JoyHint>
   <PPTE2_JoyOnCredit>{0} 娛樂時欠下 {1} {2}。</PPTE2_JoyOnCredit>

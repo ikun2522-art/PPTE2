@@ -27,6 +27,11 @@ namespace PrisonersPayToEat2
 
         public override Vector2 InitialSize => new Vector2(720f, 540f);
 
+        // v2.4.3：冷却标签翻译缓存（旧实现每行每帧 Translate() 查一次字典）
+        private static string _cooldownTag;
+        private static string CooldownTag =>
+            _cooldownTag ?? (_cooldownTag = "PPTE2_RequestOnCooldownTag".Translate());
+
         public Dialog_RequestTickets(Building_CommsConsole console, Pawn caller)
         {
             _console = console;
@@ -90,7 +95,7 @@ namespace PrisonersPayToEat2
                     var r = new Rect(12f, y, viewRect.width - 12f, rowH);
                     if (_selected == p) Widgets.DrawBoxSolid(r, new Color(1f, 0.85f, 0.45f, 0.25f));
                     string label = p.LabelShortCap;
-                    if (FactionRequestSystem.OnCooldown(p)) label += "PPTE2_RequestOnCooldownTag".Translate();
+                    if (FactionRequestSystem.OnCooldown(p)) label += CooldownTag;
                     if (Widgets.ButtonInvisible(r, true))
                     {
                         Select(p);
@@ -104,6 +109,11 @@ namespace PrisonersPayToEat2
             Widgets.DrawLineVertical(listW + 8f, top, inRect.height - top);
 
             // ============ 右列：选中囚犯详情 ============
+            // v2.4.3：窗口开着时游戏照常运行，选中的囚犯可能被释放/死亡——及时清掉选中态，
+            // 防止对着前囚犯的快照结算。
+            if (_selected != null && (_selected.Dead || !_selected.IsPrisonerOfColony))
+                _selected = null;
+
             float dy = detailRect.y;
             float dw = detailRect.width;
             if (_selected == null)
@@ -163,7 +173,14 @@ namespace PrisonersPayToEat2
         private void Confirm()
         {
             var jobDef = FactionRequestSystem.RequestJobDef;
+            // v2.4.3：窗口无 forcePause，打开期间世界照常运行——确认时 caller 可能已死亡/倒地，
+            // 通讯台可能被拆，目标可能已释放/死亡/被别人先索要走，全部重校验，不满足就关窗。
             if (jobDef == null || _caller == null || _selected == null) { Close(); return; }
+            if (_caller.Dead || _caller.Downed || !_caller.Spawned) { Close(); return; }
+            if (_console == null || _console.Destroyed || !_console.CanUseCommsNow) { Close(); return; }
+            if (_selected.Dead || !_selected.IsPrisonerOfColony
+                || !FactionRequestSystem.FactionEligible(_selected)
+                || FactionRequestSystem.OnCooldown(_selected)) { Close(); return; }
             var job = JobMaker.MakeJob(jobDef, _console, _selected);
             job.count = Mathf.RoundToInt(_amount);
             job.playerForced = true;

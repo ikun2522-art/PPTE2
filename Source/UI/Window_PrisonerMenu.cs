@@ -37,6 +37,7 @@ namespace PrisonersPayToEat2
             Text.Font = GameFont.Small;
             list.Gap(2f);
             var mgr = PrisonersPayToEat2Manager.Current;
+            if (mgr == null) { list.End(); Close(); return; } // manager 不可用（理论上不会发生）
             float balance = mgr.Balance(_prisoner);
             list.Label("PPTE2_BalanceLabel".Translate(balance.ToString("0.##"), PPTEName.Ticket));
             float owed = mgr.OutstandingOwed(_prisoner);
@@ -145,6 +146,7 @@ namespace PrisonersPayToEat2
         private void DrawRansomSection(Listing_Standard list, PrisonersPayToEat2Manager mgr, Rect inRect)
         {
             var settings = PrisonersPayToEat2Mod.Settings;
+            if (settings == null) return;
             GUI.color = new Color(0.85f, 0.85f, 0.75f);
             list.Label("PPTE2_RansomTitle".Translate());
             GUI.color = Color.white;

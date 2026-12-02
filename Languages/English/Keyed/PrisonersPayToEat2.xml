@@ -236,6 +236,7 @@
   <PPTE2_EnablePrisonerJoyNeed>Enable prisoner recreation need</PPTE2_EnablePrisonerJoyNeed>
   <PPTE2_EnableJoyFees>Charge prisoners for using joy buildings</PPTE2_EnableJoyFees>
   <PPTE2_JoyFeePerUse>Default joy fee (silver per use): {0}</PPTE2_JoyFeePerUse>
+  <PPTE2_ClearAllJoyFees>Clear all overrides</PPTE2_ClearAllJoyFees>
   <PPTE2_CustomJoyFeesTitle>Per-building fees (silver per use, blank = default)</PPTE2_CustomJoyFeesTitle>
   <PPTE2_JoyHint>Prisoners pay when using joy buildings: one charge per full in-game hour of entertainment, prorated if interrupted; silver is converted to {0} at the exchange rate. Free-form joy without buildings (walking, meditation) is free. With meal credit enabled they can go into debt; without it, prisoners who cannot afford it simply skip entertainment. The recreation need is for display and billing only and does not affect mood.</PPTE2_JoyHint>
   <PPTE2_JoyOnCredit>{0} ran up {1} {2} of entertainment debt.</PPTE2_JoyOnCredit>

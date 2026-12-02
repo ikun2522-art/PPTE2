@@ -50,6 +50,11 @@ namespace PrisonersPayToEat2
         private static readonly Dictionary<int, int> lastBlockedMsgTick = new Dictionary<int, int>();
         private const int BlockedMsgIntervalTicks = 6000;
 
+        // v2.4.3：拿到了"使用时收费"patch 的 JobDriver 类型（FullName）。DBH 的某些 driver 不
+        // 重写 TryMakePreToilReservations（DeclaredOnly 挂不上收费 patch），但它们的 JobGiver
+        // 仍挂了"余额不足就拦截"——旧实现退化成"穷人被拦、富人免费"。这些类型在派发侧补收费。
+        private static readonly HashSet<string> chargedDriverTypes = new HashSet<string>();
+
         public static void ResetTransientState() => lastBlockedMsgTick.Clear();
 
         // ================= 安装补丁 =================
@@ -59,7 +64,8 @@ namespace PrisonersPayToEat2
             if (!Present) return;
             try
             {
-                int patched = 0;
+                int patched = 0, chargePatched = 0, blockPatched = 0;
+                chargedDriverTypes.Clear();
                 foreach (var asm in FindDbhAssemblies())
                 {
                     Type[] types;
@@ -78,14 +84,18 @@ namespace PrisonersPayToEat2
                             if (m != null && Patch(harmony, m,
                                     new HarmonyMethod(typeof(HygieneBridge), nameof(Prefix_DriverReserve)),
                                     new HarmonyMethod(typeof(HygieneBridge), nameof(Postfix_DriverReserve))))
+                            {
                                 patched++;
+                                chargePatched++;
+                                chargedDriverTypes.Add(t.FullName);
+                            }
                         }
                         else if (typeof(ThinkNode_JobGiver).IsAssignableFrom(t))
                         {
                             var m = DeclaredOnly(t, "TryGiveJob");
                             if (m != null && Patch(harmony, m, null,
                                     new HarmonyMethod(typeof(HygieneBridge), nameof(Postfix_JobGiver))))
-                                patched++;
+                            { patched++; blockPatched++; }
                         }
                         else if (typeof(WorkGiver_Scanner).IsAssignableFrom(t))
                         {
@@ -93,13 +103,13 @@ namespace PrisonersPayToEat2
                             {
                                 if (Patch(harmony, m, null,
                                         new HarmonyMethod(typeof(HygieneBridge), nameof(Postfix_WorkGiver))))
-                                    patched++;
+                                { patched++; blockPatched++; }
                             }
                         }
                     }
                 }
                 if (PrisonersPayToEat2Mod.Settings?.logVerbose == true || patched == 0)
-                    Log.Message($"[PPTE2] Dubs Bad Hygiene detected; hygiene-fee patches applied to {patched} methods.");
+                    Log.Message($"[PPTE2] Dubs Bad Hygiene detected; hygiene-fee patches applied to {patched} methods (charge={chargePatched}, block={blockPatched}).");
                 if (patched == 0)
                     Log.Warning("[PPTE2] Dubs Bad Hygiene present but no toilet/shower job types were found by name scan; hygiene fees inactive. (DBH version may have renamed its classes.)");
             }
@@ -197,14 +207,22 @@ namespace PrisonersPayToEat2
                 ? new Usage { liters = ShowerWaterLiters, wd = ShowerPowerWd }
                 : new Usage { liters = ToiletWaterLiters, wd = ToiletPowerWd };
 
-            // 尽力反射读取 DBH 组件上的真实用量字段/属性（名字含 water/litre 或 power/wd）
+            // 尽力反射读取 DBH 组件上的真实用量字段/属性（名字含 water/litre 或 power/wd）。
+            // v2.4.3：旧实现采纳"第一个名字含关键字的数值"，会把蓄水容量(WaterCapacity)、
+            // 发电功率(CompPowerTrader.PowerOutput) 误读成单次用量，收费可偏一个数量级，
+            // 且误读结果按 defName 永久缓存。现在：跳过电力组件；先找"每次使用"语义的字段名，
+            // 再退到排除容量/上限/输出类名字的宽泛匹配；读取来源写入 verbose 日志。
+            string waterSource = null, powerSource = null;
             try
             {
                 foreach (var comp in building.AllComps)
                 {
                     if (comp == null) continue;
-                    float? water = TryReadNumber(comp, "water", "litre", "liter");
-                    float? power = TryReadNumber(comp, "power", "electric", "wd");
+                    // CompPowerTrader 的 PowerOutput 是持续功率而非每次用量，且该组件与
+                    // 用水无关——整个跳过
+                    if (comp is CompPowerTrader) continue;
+                    float? water = TryReadNumber(comp, true, out waterSource);
+                    float? power = TryReadNumber(comp, false, out powerSource);
                     if (water.HasValue && water.Value > 0f) u.liters = water.Value;
                     if (power.HasValue && power.Value > 0f) u.wd = power.Value;
                 }
@@ -213,12 +231,35 @@ namespace PrisonersPayToEat2
 
             usageCache[key] = u;
             if (PrisonersPayToEat2Mod.Settings?.logVerbose == true)
-                Log.Message($"[PPTE2] Hygiene usage for {key}: {u.liters}L + {u.wd}Wd per use");
+                Log.Message($"[PPTE2] Hygiene usage for {key}: {u.liters}L + {u.wd}Wd per use (water: {waterSource ?? "default"}, power: {powerSource ?? "default"})");
             return u;
         }
 
-        /// <summary>在 comp 及其 props 上找第一个名字含任一关键字的 float/int 数值。</summary>
-        private static float? TryReadNumber(ThingComp comp, params string[] keywords)
+        // "每次使用"语义的优先关键字；宽泛匹配时排除容量/上限/库存/输出类字段名
+        private static readonly string[] PerUseKeywords = { "peruse", "consumption", "usage", "usecharge" };
+        private static readonly string[] ExcludedKeywords = { "capacity", "max", "total", "stored", "tank", "output" };
+
+        /// <summary>
+        /// 在 comp 及其 props 上找用量数值：water=true 找水量（water/litre/liter），否则找电量
+        /// （power/electric/wd）。两趟匹配：先"每次使用"语义的字段名，再排除容量类名字的宽泛匹配。
+        /// outSource 记录命中位置（类型.字段名），便于排查误读。
+        /// </summary>
+        private static float? TryReadNumber(ThingComp comp, bool water, out string outSource)
+        {
+            outSource = null;
+            string[] kindKeywords = water
+                ? new[] { "water", "litre", "liter" }
+                : new[] { "power", "electric", "wd" };
+            // 第一趟：必须同时含种类关键字和"每次使用"关键字
+            float? v = TryReadNumberPass(comp, kindKeywords, PerUseKeywords, requireAll: true, ref outSource);
+            if (v.HasValue) return v;
+            // 第二趟：含种类关键字且不含容量/上限类关键字
+            v = TryReadNumberPass(comp, kindKeywords, ExcludedKeywords, requireAll: false, ref outSource);
+            return v;
+        }
+
+        private static float? TryReadNumberPass(ThingComp comp, string[] kindKeywords, string[] secondKeywords,
+            bool requireAll, ref string outSource)
         {
             foreach (var host in new object[] { comp, comp.props })
             {
@@ -227,26 +268,40 @@ namespace PrisonersPayToEat2
                 foreach (var f in t.GetFields(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
                 {
                     if (f.FieldType != typeof(float) && f.FieldType != typeof(int)) continue;
-                    if (!NameMatches(f.Name, keywords)) continue;
+                    if (!NameMatchesSecondPass(f.Name, kindKeywords, secondKeywords, requireAll)) continue;
+                    outSource = $"{t.Name}.{f.Name}";
                     return Convert.ToSingle(f.GetValue(host));
                 }
                 foreach (var p in t.GetProperties(BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance))
                 {
                     if (p.PropertyType != typeof(float) && p.PropertyType != typeof(int)) continue;
                     if (!p.CanRead || p.GetIndexParameters().Length > 0) continue;
-                    if (!NameMatches(p.Name, keywords)) continue;
+                    if (!NameMatchesSecondPass(p.Name, kindKeywords, secondKeywords, requireAll)) continue;
+                    outSource = $"{t.Name}.{p.Name}";
                     return Convert.ToSingle(p.GetValue(host, null));
                 }
             }
             return null;
         }
 
-        private static bool NameMatches(string name, string[] keywords)
+        /// <summary>
+        /// requireAll=true：名字须同时含种类关键字与任一第二组关键字（"每次使用"语义）；
+        /// requireAll=false：名字含种类关键字且不含第二组任何关键字（排除容量/上限类）。
+        /// </summary>
+        private static bool NameMatchesSecondPass(string name, string[] kindKeywords, string[] secondKeywords, bool requireAll)
         {
             string n = name.ToLowerInvariant();
-            foreach (var k in keywords)
-                if (n.Contains(k)) return true;
-            return false;
+            bool hasKind = false;
+            foreach (var k in kindKeywords)
+                if (n.Contains(k)) { hasKind = true; break; }
+            if (!hasKind) return false;
+            foreach (var k in secondKeywords)
+            {
+                bool has = n.Contains(k);
+                if (requireAll && has) return true;
+                if (!requireAll && has) return false;
+            }
+            return !requireAll;
         }
 
         private static void Charge(Pawn pawn, Job job, string contextName)
@@ -321,7 +376,11 @@ namespace PrisonersPayToEat2
             {
                 if (__result == null) return;
                 if (ShouldBlock(pawn, __result, __result.def?.defName))
+                {
                     __result = null;
+                    return;
+                }
+                ChargeAtDispatchFallback(pawn, __result);
             }
             catch (Exception e) { if (PrisonersPayToEat2Mod.Settings?.logVerbose == true) Log.Warning($"[PPTE2] hygiene jobgiver error: {e.Message}"); }
         }
@@ -332,9 +391,28 @@ namespace PrisonersPayToEat2
             {
                 if (__result == null) return;
                 if (ShouldBlock(pawn, __result, t?.def?.defName))
+                {
                     __result = null;
+                    return;
+                }
+                ChargeAtDispatchFallback(pawn, __result);
             }
             catch (Exception e) { if (PrisonersPayToEat2Mod.Settings?.logVerbose == true) Log.Warning($"[PPTE2] hygiene workgiver error: {e.Message}"); }
+        }
+
+        /// <summary>
+        /// v2.4.3：对称性回退。job 的 driver 类型没有"使用时收费"的 patch（DBH 未在该类型上
+        /// 重写 TryMakePreToilReservations）时，在派发成功处直接收费——否则系统退化成
+        /// "余额不足被拦、余额充足免费"的不对称状态。派发即收费对"派发了但没走到设施"的
+        /// 情况会多收一次，可接受（收费远早于使用的替代方案是在所有卫生 driver 基类上动刀，
+        /// 风险更大）。
+        /// </summary>
+        private static void ChargeAtDispatchFallback(Pawn pawn, Job job)
+        {
+            var dc = job?.def?.driverClass;
+            if (dc == null || chargedDriverTypes.Contains(dc.FullName)) return;
+            if (!IsHygieneLike(dc.Name)) return;
+            Charge(pawn, job, dc.Name);
         }
     }
 }

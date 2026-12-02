@@ -15,8 +15,9 @@ namespace PrisonersPayToEat2
     /// </summary>
     public static class OrganSaleTicker
     {
-        private const int CheckStride = 500;          // 每 0.2 天检查一次
-        private const int AskInterval = 2500;         // 满足条件后每 1 天最多提一次
+        // 1 游戏天 = 60000 tick。v2.4.3 修正注释（旧注释换算错误）：
+        private const int CheckStride = 500;          // 每 500 tick 扫一次（= 1/120 天）
+        private const int AskInterval = 2500;         // 满足条件后最多每 2500 tick 提一次（= 1/24 天）
         private const float AskChance = 0.5f;
         public const int DenyCooldownTicks = 120000;  // 2 天
 

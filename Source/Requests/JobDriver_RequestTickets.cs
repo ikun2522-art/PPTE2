@@ -17,6 +17,9 @@ namespace PrisonersPayToEat2
     {
         private const int TalkDurationTicks = 1400; // 约 0.56 个游戏小时
 
+        // v2.4.3：结算是否已执行（失败退避用——job 未走到结算就结束时写短冷却）
+        private bool resolved;
+
         private Building_CommsConsole Console => job.targetA.Thing as Building_CommsConsole;
 
         public override bool TryMakePreToilReservations(bool errorOnFailed)
@@ -28,6 +31,16 @@ namespace PrisonersPayToEat2
         {
             this.FailOnDestroyedOrNull(TargetIndex.A);
             this.FailOn(() => Console == null || !Console.CanUseCommsNow);
+            // v2.4.3：通话 1400 tick 期间目标可能死亡/被释放——旧实现只在结算时兜底
+            // （尸体 as Pawn 得 null 后静默退化成 caller 本人，整次白做），这里直接让 job 失败。
+            // 手动模式看 targetB（仍是存活在押囚犯）；自动模式看 pawn 本人（被释放/招募即失败）。
+            this.FailOn(() => job.targetB.IsValid
+                ? !(job.targetB.Thing is Pawn tp && !tp.Dead && tp.IsPrisonerOfColony)
+                : !pawn.IsPrisonerOfColony);
+            // v2.4.3：自动模式失败（寻路不通/被打断）时写短退避冷却，防"派发-失败"死循环。
+            // 冷却正常由 FactionRequestSystem.Resolve 设置，失败路径走不到那里。
+            if (!job.targetB.IsValid)
+                AddFinishAction(_ => { if (!resolved) FactionRequestSystem.SetFailBackoff(pawn); });
 
             yield return Toils_Goto.GotoThing(TargetIndex.A, PathEndMode.Touch);
 
@@ -53,10 +66,13 @@ namespace PrisonersPayToEat2
 
                 // 手动：targetB 为囚犯；自动：pawn 本人就是囚犯
                 var prisoner = job.targetB.Thing as Pawn ?? pawn;
+                // v2.4.3：结算前再验一次身份——通话期间囚犯被释放/招募后不再该收到派系饭票
+                if (prisoner == null || !prisoner.IsPrisonerOfColony) return;
                 if (!FactionRequestSystem.FactionEligible(prisoner)) return;
                 // 已处于冷却（例如窗口打开后另一人先索要走）则不再结算
                 if (FactionRequestSystem.OnCooldown(prisoner)) return;
 
+                resolved = true;
                 int amount = job.count;
                 if (amount <= 0)
                 {

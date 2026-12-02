@@ -13,12 +13,18 @@ namespace PrisonersPayToEat2
         private readonly Pawn _prisoner;
         private PrisonerTicketData _data;
 
+        // v2.4.3：覆盖数值输入的持久缓冲。旧实现每帧从数据重建 buffer，键入"0."时
+        // TryParse 得 0 → 写回 0 → 下帧 buffer 变回 ""，小数点永远输不进去。
+        // 现在 buffer 独立持有，只在解析出有效正数（或清空）时才写回数据。
+        private string _bufTicket;
+        private string _bufDays;
+
         public override Vector2 InitialSize => new Vector2(440f, 700f);
 
         public Window_PrisonerConfig(Pawn prisoner)
         {
             _prisoner = prisoner;
-            _data = PrisonersPayToEat2Manager.Current.DataFor(prisoner);
+            _data = PrisonersPayToEat2Manager.Current?.DataFor(prisoner);
             doCloseX = true;
             forcePause = true;
             absorbInputAroundWindow = true;
@@ -50,6 +56,7 @@ namespace PrisonersPayToEat2
 
         public override void DoWindowContents(Rect inRect)
         {
+            if (_data == null) { Close(); return; } // manager 不可用（理论上不会发生）
             // v2.3.1 起内容变多，包一层滚动视图；后续所有绘制都落在虚拟内容区 view 上
             var view = new Rect(0f, 0f, inRect.width - 20f, 1180f);
             Widgets.BeginScrollView(inRect, ref _scroll, view);
@@ -177,37 +184,47 @@ namespace PrisonersPayToEat2
             list.Label("PPTE2_RansomOverrideTitle".Translate());
             list.Gap(4f);
 
-            // ransom ticket override (0 = follow global)
-            string bufTicket = _data.ransomTicketOverride > 0f ? _data.ransomTicketOverride.ToString("0.##") : "";
+            // ransom ticket override (0 = follow global)；持久 buffer，见字段声明
+            if (_bufTicket == null)
+                _bufTicket = _data.ransomTicketOverride > 0f ? _data.ransomTicketOverride.ToString("0.##") : "";
             float oy = list.CurHeight;
             Widgets.Label(new Rect(inRect.x, oy + 2f, 230f, 24f), "PPTE2_RansomTicketOverrideLabel".Translate());
-            string newBufTicket = Widgets.TextField(new Rect(inRect.x + 240f, oy, 110f, 26f), bufTicket);
-            if (newBufTicket != bufTicket)
+            string newBufTicket = Widgets.TextField(new Rect(inRect.x + 240f, oy, 110f, 26f), _bufTicket);
+            if (newBufTicket != _bufTicket)
             {
-                if (float.TryParse(newBufTicket, out float res) && res > 0f) _data.ransomTicketOverride = res;
-                else _data.ransomTicketOverride = 0f;
+                _bufTicket = newBufTicket;
+                if (string.IsNullOrWhiteSpace(newBufTicket)) _data.ransomTicketOverride = 0f;
+                // 中间态（"0."、"1."）解析不出有效正数就只留在 buffer，不写数据
+                else if (float.TryParse(newBufTicket, out float res) && !float.IsNaN(res) && !float.IsInfinity(res) && res > 0f)
+                    _data.ransomTicketOverride = res;
             }
             list.Gap(32f);
 
-            // ransom minimum days override (0 = follow global)
-            string bufDays = _data.ransomMinDaysOverride > 0f ? _data.ransomMinDaysOverride.ToString("0.#") : "";
+            // ransom minimum days override (0 = follow global)；同上
+            if (_bufDays == null)
+                _bufDays = _data.ransomMinDaysOverride > 0f ? _data.ransomMinDaysOverride.ToString("0.#") : "";
             float oy2 = list.CurHeight;
             Widgets.Label(new Rect(inRect.x, oy2 + 2f, 230f, 24f), "PPTE2_RansomMinDaysOverrideLabel".Translate());
-            string newBufDays = Widgets.TextField(new Rect(inRect.x + 240f, oy2, 110f, 26f), bufDays);
-            if (newBufDays != bufDays)
+            string newBufDays = Widgets.TextField(new Rect(inRect.x + 240f, oy2, 110f, 26f), _bufDays);
+            if (newBufDays != _bufDays)
             {
-                if (float.TryParse(newBufDays, out float res) && res > 0f) _data.ransomMinDaysOverride = res;
-                else _data.ransomMinDaysOverride = 0f;
+                _bufDays = newBufDays;
+                if (string.IsNullOrWhiteSpace(newBufDays)) _data.ransomMinDaysOverride = 0f;
+                else if (float.TryParse(newBufDays, out float res) && !float.IsNaN(res) && !float.IsInfinity(res) && res > 0f)
+                    _data.ransomMinDaysOverride = res;
             }
             list.Gap(32f);
 
             // effective values currently in use
             var mgr = PrisonersPayToEat2Manager.Current;
-            GUI.color = new Color(0.7f, 0.7f, 0.65f);
-            list.Label("PPTE2_RansomEffective".Translate(
-                mgr.EffectiveRansomCost(_prisoner).ToString("0.##"),
-                mgr.EffectiveRansomMinDays(_prisoner).ToString("0.#")));
-            GUI.color = Color.white;
+            if (mgr != null)
+            {
+                GUI.color = new Color(0.7f, 0.7f, 0.65f);
+                list.Label("PPTE2_RansomEffective".Translate(
+                    mgr.EffectiveRansomCost(_prisoner).ToString("0.##"),
+                    mgr.EffectiveRansomMinDays(_prisoner).ToString("0.#")));
+                GUI.color = Color.white;
+            }
 
             list.End();
             Widgets.EndScrollView();

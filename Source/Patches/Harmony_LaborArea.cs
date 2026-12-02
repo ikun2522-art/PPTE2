@@ -210,10 +210,17 @@ namespace PrisonersPayToEat2
 
         private static int PatchIfDeclared(Harmony harmony, Type type, string name, HarmonyMethod postfix)
         {
-            MethodInfo m = type.GetMethod(name,
-                BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
-            if (m == null) return 0;
-            try { harmony.Patch(m, postfix: postfix); return 1; }
+            // v2.4.3：GetMethod 也放进 try——其他 MOD 的 WorkGiver 若声明了同名不同签名的新
+            // 重载（非 override），GetMethod 会抛 AmbiguousMatchException；在 try 外的话
+            // PPTELateInit 静态构造整体崩溃，后续所有兼容补丁（劳作区/卫生/娱乐条）全失效。
+            try
+            {
+                var m = type.GetMethod(name,
+                    BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly);
+                if (m == null) return 0;
+                harmony.Patch(m, postfix: postfix);
+                return 1;
+            }
             catch (Exception ex)
             {
                 Log.Warning($"[PPTE2] labor-area patch on {type.Name}.{name} failed: {ex.Message}");

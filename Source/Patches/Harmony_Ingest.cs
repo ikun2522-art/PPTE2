@@ -106,7 +106,10 @@ namespace PrisonersPayToEat2
             if (mgr == null) return;
 
             int units;
-            if (__instance.Destroyed) units = Mathf.Max(1, evt.stackBefore);          // 整叠 / 整个被吃光
+            // v2.4.3：销毁 ≠ 整叠吃光——ingestible 的 outcomeDoers 可能在只吃 1 份时销毁整叠
+            // （旧实现按 stackBefore 整叠计费会多收）。销毁时用估算份数封顶（估算与原版取份数
+            // 算法一致），差值可得时仍以差值为准。
+            if (__instance.Destroyed) units = Mathf.Min(evt.stackBefore, Mathf.Max(1, evt.units));
             else if (evt.stackBefore > __instance.stackCount) units = evt.stackBefore - __instance.stackCount;
             else units = evt.units;                                                  // 堆叠未变（尸体等）
 

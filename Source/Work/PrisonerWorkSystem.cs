@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using RimWorld;
 using Verse;
+using Verse.AI;
 
 namespace PrisonersPayToEat2
 {
@@ -165,6 +166,33 @@ namespace PrisonersPayToEat2
                         int cur = ws.GetPriority(wt);
                         if (allowed && cur == 0) ws.SetPriority(wt, Pawn_WorkSettings.DefaultPriority);
                         else if (!allowed && cur > 0) ws.SetPriority(wt, 0);
+                    }
+                }
+            }
+        }
+        /// <summary>
+        /// v2.4.3：内置劳工系统从开→关时对称还原囚犯工作状态：正在干活的立即停下
+        /// （ThinkNode gate 已拦新活，这里清当前 job），所有工种优先级清零
+        /// （逆操作 = ApplyDefaultPriorities/OnAllowedTypesChanged 置 3）。
+        /// outfits/drugs/timetable tracker 保留（无害，重开时还要用）。
+        /// </summary>
+        public static void OnBuiltinLaborDisabled()
+        {
+            if (Verse.Current.Game == null) return;
+            foreach (var map in Find.Maps)
+            {
+                if (map == null) continue;
+                foreach (var pawn in map.mapPawns.PrisonersOfColony)
+                {
+                    if (pawn == null || pawn.Dead || !pawn.Spawned) continue;
+                    if (pawn.CurJob?.workGiverDef != null)
+                        pawn.jobs?.EndCurrentJob(JobCondition.InterruptForced);
+                    var ws = pawn.workSettings;
+                    if (ws == null || !ws.EverWork) continue;
+                    foreach (var wt in DefDatabase<WorkTypeDef>.AllDefsListForReading)
+                    {
+                        if (pawn.WorkTypeIsDisabled(wt)) continue;
+                        if (ws.GetPriority(wt) > 0) ws.SetPriority(wt, 0);
                     }
                 }
             }

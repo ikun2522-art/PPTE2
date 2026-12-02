@@ -48,13 +48,18 @@ namespace PrisonersPayToEat2
 
             if (!accept) return;
 
-            if (!float.TryParse(_buffer ?? "", out float nf) || nf <= 0f)
+            // v2.4.3：float.TryParse("NaN") 会成功且 NaN <= 0 为 false，必须显式排除——
+            // NaN 余额的所有比较恒为 false（永远买不起饭）、会传染贷方、且随存档持久化。
+            // "1e999" 在 .NET（CoreCLR）下解析为 +Infinity 同理。上限防手滑天文数字。
+            if (!float.TryParse(_buffer ?? "", out float nf)
+                || float.IsNaN(nf) || float.IsInfinity(nf) || nf <= 0f || nf > 1_000_000f)
             {
                 Messages.Message("PPTE2_InvalidNumber".Translate(), MessageTypeDefOf.RejectInput, false);
                 return;
             }
 
             var mgr = PrisonersPayToEat2Manager.Current;
+            if (mgr == null) return;
             float signed = _give ? +nf : -nf;
             float before = mgr.Balance(_prisoner);
             mgr.AddTickets(_prisoner, signed);

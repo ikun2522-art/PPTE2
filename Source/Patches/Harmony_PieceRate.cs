@@ -99,9 +99,10 @@ namespace PrisonersPayToEat2
             }
 
             [HarmonyPostfix]
-            static void Postfix(Pawn_CarryTracker __instance, ThingPlaceMode mode)
+            static void Postfix(Pawn_CarryTracker __instance, ThingPlaceMode mode, bool __result)
             {
-                if (mode != ThingPlaceMode.Direct) return;
+                // v2.4.3：放置失败（目标格被占/容器满等，返回 false）不计件——旧实现失败也发钱
+                if (!__result || mode != ThingPlaceMode.Direct) return;
                 var pawn = __instance?.pawn;
                 if (pawn == null) return;
                 var wt = PrisonLaborBridge.CurrentWorkTypeDef(pawn);

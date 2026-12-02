@@ -40,6 +40,25 @@ namespace PrisonersPayToEat2
             return Mathf.Max(0, d.requestCooldownUntilTick - Find.TickManager.TicksGame);
         }
 
+        /// <summary>
+        /// v2.4.3：自动索要工作失败（寻路不通/被打断/通讯台失效）时的短退避冷却。
+        /// 正常冷却只在 Resolve 里设置；job 失败走不到 Resolve，不写退避就会
+        /// 下个思考周期立刻重新派发，形成"派发-失败"死循环。手动模式不写退避
+        /// （玩家主动发起，失败重试由玩家自己决定）。
+        /// </summary>
+        public const int FailBackoffTicks = 2500; // 1 游戏小时
+
+        /// <summary>给自动索要的囚犯写一段短失败退避冷却（不影响玩家手动发起）。
+        /// v2.4.3 修正：取较大值——手动索要刚结算过（冷却 1 天）时，失败退避不能把冷却缩短。</summary>
+        public static void SetFailBackoff(Pawn prisoner)
+        {
+            var mgr = PrisonersPayToEat2Manager.Current;
+            if (mgr == null || prisoner == null) return;
+            var d = mgr.DataFor(prisoner);
+            d.requestCooldownUntilTick = Mathf.Max(d.requestCooldownUntilTick,
+                Find.TickManager.TicksGame + FailBackoffTicks);
+        }
+
         /// <summary>可索要白银范围：[市场价值×min系数, 市场价值×max系数]，下限至少 1。</summary>
         public static void SilverRange(Pawn prisoner, out float min, out float max)
         {

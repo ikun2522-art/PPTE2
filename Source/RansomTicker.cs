@@ -14,10 +14,11 @@ namespace PrisonersPayToEat2
     /// </summary>
     public static class RansomTicker
     {
-        private const int CheckStride = 250;          // light touch every 0.1 day
-        private const int AskInterval = 1500;         // eligible prisoners may ask every 0.6 day
-        private const float AskChance = 0.5f;         // ...with this chance per check
-        private const int PruneInterval = 60000;      // once a day
+        // 1 游戏天 = 60000 tick。v2.4.3 修正注释（旧注释的天数换算全是错的）：
+        private const int CheckStride = 250;          // 每 250 tick 扫一次（= 1/240 天）
+        private const int AskInterval = 1500;         // 符合条件的囚犯最多每 1500 tick 问一次（= 1/40 天）
+        private const float AskChance = 0.5f;         // ...每次扫描按此概率决定要不要开口
+        private const int PruneInterval = 60000;      // 每 60000 tick（= 1 天）清理一次
 
         /// <summary>Cooldown (ticks) after a rejected request before the prisoner may ask again.</summary>
         public const int DenyCooldownTicks = 120000;  // 2 days
@@ -40,6 +41,7 @@ namespace PrisonersPayToEat2
             foreach (var map in game.Maps)
             {
                 if (map == null) continue;
+                // PrisonersOfColony 含未生成（休眠舱/容器/被背负）的地图持有囚犯
                 var prisoners = map.mapPawns.PrisonersOfColony;
                 for (int i = 0; i < prisoners.Count; i++)
                 {
@@ -66,8 +68,19 @@ namespace PrisonersPayToEat2
                 }
             }
 
-            // forget imprisonment start for pawns that are no longer prisoners
-            if (pruneNow) mgr.PrunePrisonStartTicks(live);
+            // v2.4.3：跨图转移中（飞行运输舱/商队）的在押囚犯不在任何地图的 PrisonersOfColony
+            // 里——不把世界层的在押囚犯并进 live，他们的服刑起点会被每日清理误删，回到地面后
+            // 时钟从零重计（也会被用来反复绕开最低服刑期）。
+            if (pruneNow)
+            {
+                var world = Find.WorldPawns;
+                if (world != null)
+                {
+                    foreach (var p in world.AllPawnsAlive)
+                        if (p != null && p.IsPrisonerOfColony) live.Add(p.thingIDNumber);
+                }
+                mgr.PrunePrisonStartTicks(live);
+            }
         }
     }
 }

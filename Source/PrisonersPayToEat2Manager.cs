@@ -139,6 +139,7 @@ namespace PrisonersPayToEat2
         // Meal-ticket health-status hediff maintenance (see EnsureTicketHediffs).
         private static HediffDef ticketHediffDef;
         private int lastHediffCheckTick = -1;
+        private int lastHediffSweepTick = -1; // v2.4.3：全图 spawned 扫描单独降频
 
         public PrisonersPayToEat2Manager() { }
         public PrisonersPayToEat2Manager(Game game) { }
@@ -161,9 +162,20 @@ namespace PrisonersPayToEat2
 
         public void AddTickets(Pawn p, float amount)
         {
-            if (amount == 0f) return;
+            // v2.4.3：null pawn（DataFor 会返回 null）与 NaN/Infinity 一律拒绝——
+            // float.TryParse("NaN") 解析成功且 NaN <= 0 为 false，UI 层可能漏进来；
+            // NaN 余额会让所有比较恒为 false（永远买不起饭），还会经 RepayLoans 传染贷方，
+            // 并随存档持久化无法自愈。
+            if (p == null || float.IsNaN(amount) || float.IsInfinity(amount) || amount == 0f) return;
             var d = DataFor(p);
             d.ticketBalance += amount;
+            // NaN 防御的最后一道：任何上游运算失误（乘除溢出）都不能把余额写坏
+            if (float.IsNaN(d.ticketBalance) || float.IsInfinity(d.ticketBalance))
+            {
+                Log.ErrorOnce($"[PPTE2] NaN/Infinity ticket balance for {p.LabelShortCap}; resetting to 0.", 88123654);
+                d.ticketBalance = 0f;
+                return;
+            }
             // 赊账开启时允许余额为负（欠款由之后工资/卖器官等收入自动优先偿还，
             // 因为收入只是加到余额上，负数先被填平）；关闭时保持旧行为：余额不低于 0。
             if (d.ticketBalance < 0f)
@@ -183,24 +195,35 @@ namespace PrisonersPayToEat2
         /// 之前是把正余额 100% 扣还，借方在还清前一分钱都留不住：赊账关时一边打工一边饿死，
         /// 赊账开时每顿饭都刷一次欠账心情减益，形成还款死循环。
         /// </summary>
+        // v2.4.3：还款扫描节流。工资逐 tick 发放（≥0.01 即结）会让 RepayLoans 高频触发
+        // FindPawnById 的全图+世界扫描，负债囚犯多时开销可观；同一借方每 1500 tick 最多扫一次。
+        private const int RepayScanIntervalTicks = 1500;
+        private readonly Dictionary<int, int> lastRepayScanTick = new Dictionary<int, int>();
+
         private void RepayLoans(Pawn borrower, PrisonerTicketData d)
         {
             if (loans.Count == 0) return;
+            int now = Find.TickManager.TicksGame;
+            if (lastRepayScanTick.TryGetValue(borrower.thingIDNumber, out int lastScan)
+                && now - lastScan < RepayScanIntervalTicks) return;
             float reserve = Mathf.Max(0f, PrisonersPayToEat2Mod.Settings.loanRepayKeepBalance);
             for (int i = loans.Count - 1; i >= 0; i--)
             {
                 var loan = loans[i];
                 if (loan.borrowerId != borrower.thingIDNumber) continue;
                 if (loan.owed <= 0f) { loans.RemoveAt(i); continue; }
+                lastRepayScanTick[borrower.thingIDNumber] = now; // 真要处理这笔借款才记节流
                 float repayable = d.ticketBalance - reserve;
                 if (repayable <= 0f) break; // 余额在保留线以下：先吃饭，暂停还贷
 
                 var lender = FindPawnById(loan.lenderId);
                 if (lender == null)
                 {
-                    // 贷方已不在场（死亡/被带走/离图）：债务直接作废。否则每笔收入都会从借方
-                    // 扣款却无人接收，饭票凭空蒸发，而且借方会被这笔债永久挡住赎身。
-                    // 贷方的心情减益由 PrisonerSocialTicker.SweepBadLoans 负责。
+                    // v2.4.3：FindPawnById 已覆盖未生成（休眠舱/容器/被背负）与世界层
+                    // （商队/运输舱）的存活 pawn，找不到基本等于真死/被移除——债务随之作废。
+                    // 不能挂起等贷方回来：贷方真死时这笔债会永久挡住借方赎身（CanRansom 检查
+                    // HasOutstandingLoans）。贷方"消失"的心情减益不适用（人都没了）；借方的
+                    // 借款负担思想在这里清掉。
                     loans.RemoveAt(i);
                     ClearLoanBurdenThought(borrower);
                     continue;
@@ -287,7 +310,18 @@ namespace PrisonersPayToEat2
         public List<Pawn> SupportingParents(Pawn child)
         {
             var result = new List<Pawn>();
-            if (child == null || child.relations == null) return result;
+            SupportingParentsNonAlloc(child, result);
+            return result;
+        }
+
+        /// <summary>
+        /// 无分配版本：把结果填进调用方提供的列表（Alert 等每帧路径用可复用列表避免 GC 压力）。
+        /// 返回父母数量。
+        /// </summary>
+        public int SupportingParentsNonAlloc(Pawn child, List<Pawn> outList)
+        {
+            outList?.Clear();
+            if (outList == null || child == null || child.relations == null) return 0;
             var direct = child.relations.DirectRelations;
             for (int i = 0; i < direct.Count; i++)
             {
@@ -296,18 +330,24 @@ namespace PrisonersPayToEat2
                 var parent = rel.otherPawn;
                 if (parent == null || parent.Dead) continue;
                 if (!parent.IsPrisonerOfColony) continue;
-                result.Add(parent);
+                outList.Add(parent);
             }
-            return result;
+            return outList.Count;
         }
 
         /// <summary>父母代付是否对该儿童生效（全局开关 × 每囚犯设置 × 至少一位在押父母）。</summary>
-        public bool ChildParentPayActive(Pawn child)
+        public bool ChildParentPayActive(Pawn child) => ChildParentPayActive(child, scratchParents);
+
+        // v2.4.3：热路径（食物搜索否决/警报刷新）每次调用都各分配一个 List，改用共享暂存列表。
+        // RimWorld 主线程单线程执行，且本列表仅在单个调用内短暂持有结果，无重入风险。
+        private readonly List<Pawn> scratchParents = new List<Pawn>(4);
+
+        private bool ChildParentPayActive(Pawn child, List<Pawn> scratch)
         {
             if (!IsChild(child)) return false;
             if (!PrisonersPayToEat2Mod.Settings.enableChildParentPay) return false;
             if (DataFor(child).childPaySetting == PPTE2SocialSetting.Deny) return false;
-            return SupportingParents(child).Count > 0;
+            return SupportingParentsNonAlloc(child, scratch) > 0;
         }
 
         /// <summary>父母的可用饭票合计（正余额之和；负余额的父母不参与代付）。</summary>
@@ -331,13 +371,17 @@ namespace PrisonersPayToEat2
         /// <summary>
         /// 可用余额：儿童自己的正余额 + 在押父母的正余额（父母代付生效时）；其余情况等于自己的余额。
         /// 用于"买不买得起饭"的判断与社会行为（乞讨/借款）的"穷不穷"触发。
+        /// v2.4.3：父母列表走共享暂存（SupportingParentsNonAlloc），不再每次调用分配两个 List。
         /// </summary>
         public float AvailableBalance(Pawn p)
         {
             if (p == null) return 0f;
             float own = Mathf.Max(0f, Balance(p));
-            if (!ChildParentPayActive(p)) return own;
-            return own + ParentTotalBalance(p);
+            if (!ChildParentPayActive(p, scratchParents)) return own;
+            float total = own;
+            for (int i = 0; i < scratchParents.Count; i++)
+                total += Mathf.Max(0f, Balance(scratchParents[i]));
+            return total;
         }
 
         /// <summary>
@@ -585,17 +629,93 @@ namespace PrisonersPayToEat2
                 p, MessageTypeDefOf.NeutralEvent);
         }
 
-        /// <summary>按 thingIDNumber 在所有已生成地图的存活单位中找囚犯（借贷双方查找用）。</summary>
+        /// <summary>
+        /// 按 thingIDNumber 找存活的 pawn。v2.4.3 起覆盖三层：各图已生成 pawn、
+        /// 各图未生成但地图持有的 pawn（休眠舱/运输舱位/容器/被背负——AllPawns 含
+        /// AllPawnsSpawned 之外的这部分）、世界层存活 pawn（商队/飞行中的运输舱）。
+        /// 旧实现只扫 AllPawnsSpawned，会把"暂时不可见"误判成"消失"：躺休眠舱的贷方
+        /// 债权被作废、运输途中的借方被记坏账。找不到 ≈ 死亡/被世界 GC 移除。
+        /// </summary>
         public static Pawn FindPawnById(int id)
         {
             if (id <= 0) return null;
             foreach (var map in Find.Maps)
             {
                 if (map == null) continue;
-                foreach (var p in map.mapPawns.AllPawnsSpawned)
+                var all = map.mapPawns.AllPawns;
+                for (int i = 0; i < all.Count; i++)
+                {
+                    var p = all[i];
+                    if (p != null && p.thingIDNumber == id) return p;
+                }
+            }
+            var world = Find.WorldPawns;
+            if (world != null)
+            {
+                foreach (var p in world.AllPawnsAlive)
                     if (p != null && p.thingIDNumber == id) return p;
             }
             return null;
+        }
+
+        /// <summary>
+        /// 同 <see cref="FindPawnById"/>，但允许命中已死亡的 pawn（查地图上的尸体与世界层死者）。
+        /// 抢劫打架结算用：受害者被打死时尸体还在图上，不给结算就等于"打死白打"。
+        /// 返回的 pawn 可能 Dead，调用方自行区分。
+        /// </summary>
+        public static Pawn FindPawnByIdAllowDead(int id)
+        {
+            var p = FindPawnById(id);
+            if (p != null) return p;
+            if (id <= 0) return null;
+            // 地图上的尸体（Corpse.InnerPawn）
+            foreach (var map in Find.Maps)
+            {
+                if (map == null) continue;
+                var corpses = map.listerThings.ThingsInGroup(ThingRequestGroup.Corpse);
+                for (int i = 0; i < corpses.Count; i++)
+                {
+                    if (corpses[i] is Corpse c && c.InnerPawn != null && c.InnerPawn.thingIDNumber == id)
+                        return c.InnerPawn;
+                }
+            }
+            // 世界层死者（死在商队/运输途中等）
+            var world = Find.WorldPawns;
+            if (world != null)
+            {
+                foreach (var dead in world.AllPawnsDead)
+                    if (dead != null && dead.thingIDNumber == id) return dead;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// 每日清理 data 里"人已经彻底消失"的条目（死亡/被世界 GC 移除的过客囚犯），
+        /// 防止长线存档里该表只增不删。有未决请求（卖器官/赎身/向玩家借款）或牵扯未清
+        /// 借款（无论借方还是贷方）的条目保留——它们的余额/状态还有意义。
+        /// 注意：被释放但还活着的 pawn 仍能被 FindPawnById 找到，条目保留（再被捕时
+        /// 余额延续旧值，符合直觉）。
+        /// </summary>
+        public void PruneTicketData()
+        {
+            if (data.Count == 0) return;
+            var stale = new List<int>();
+            foreach (var kv in data)
+            {
+                var d = kv.Value;
+                if (d == null) { stale.Add(kv.Key); continue; }
+                if (d.organSaleRequested || d.ransomRequested || d.playerLoanRequested) continue;
+                if (FindPawnById(kv.Key) != null) continue;
+                bool inLoans = false;
+                for (int i = 0; i < loans.Count; i++)
+                {
+                    var loan = loans[i];
+                    if (loan != null && (loan.borrowerId == kv.Key || loan.lenderId == kv.Key))
+                    { inLoans = true; break; }
+                }
+                if (!inLoans) stale.Add(kv.Key);
+            }
+            foreach (int id in stale) data.Remove(id);
         }
 
         // 社会行为思想的延迟缓存（defs 加载完成后才可取）
@@ -797,6 +917,11 @@ namespace PrisonersPayToEat2
             d.ransomRequested = false;
             d.ransomDeniedUntilTick = -1;
             d.playerLoanRequested = false; // 上一段关押期间遗留的待批借款请求一并作废
+            // v2.4.3：待批准的卖器官请求同样属于"上一段关押"的会话状态；不清掉的话，
+            // 囚犯带着旧请求被释放、再次被捕后请求直接复活（期间该器官可能早已被摘走）。
+            d.organSaleRequested = false;
+            d.organSaleRequestedKey = null;
+            d.organSaleDeniedUntilTick = -1;
         }
 
         /// <summary>The prisoner asks to buy freedom; the player must approve before release.</summary>
@@ -876,6 +1001,9 @@ namespace PrisonersPayToEat2
             OrganSaleTicker.Tick();
             PrisonerSocialTicker.Tick();
             EnsureTicketHediffs();
+            // v2.4.3：每日清理 data 里人已彻底消失（死亡/被世界 GC）的条目，防长线存档膨胀。
+            // 独立于此处的各 ticker 开关（赎身关闭时也要清）。
+            if (Find.TickManager.TicksGame % 60000 == 0) PruneTicketData();
         }
 
         // 读档 / 开新档时清空进程级缓存。这些表以 thingIDNumber 为键（读档后编号会复用），
@@ -888,6 +1016,7 @@ namespace PrisonersPayToEat2
         private void ResetTransientState()
         {
             researchContrib.Clear();
+            lastRepayScanTick.Clear();
             PrisonerSocialTicker.ResetTransientState();
             PrisonLaborWageTicker.ResetTransientState();
             Harmony_Ingest.ResetTransientState();
@@ -932,8 +1061,11 @@ namespace PrisonersPayToEat2
                     EnsureTicketHediff(pawn);
                 }
 
-                // sweep spawned pawns: attach the hediff to every ticket subject (prisoners and
-                // prisoner-born babies), remove leftovers from everyone else.
+                // v2.4.3：全图 spawned 扫描（给囚犯所生的婴儿补 hediff、给不再是付费主体的人
+                // 摘除残留 hediff）从每 120 tick 降到每 600 tick——这两类事件都极罕见，
+                // 而旧实现每 2 秒就对每张图的全部 spawned pawn 做一次 IsTicketSubject 检查，
+                // 大地图袭击期（500+ pawn）是持续的可测开销。
+                if (now - lastHediffSweepTick < 600) continue;
                 foreach (var pawn in map.mapPawns.AllPawnsSpawned)
                 {
                     if (pawn == null || pawn.Dead) continue;
@@ -948,6 +1080,8 @@ namespace PrisonersPayToEat2
                     EnsureTicketHediff(pawn);
                 }
             }
+            // 所有图都扫完一轮才记时间（任一图执行了全量扫描即视为本周期已完成）
+            if (now - lastHediffSweepTick >= 600) lastHediffSweepTick = now;
         }
 
         private void EnsureTicketHediff(Pawn pawn)

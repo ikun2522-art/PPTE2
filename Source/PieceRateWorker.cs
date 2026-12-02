@@ -169,6 +169,11 @@ namespace PrisonersPayToEat2
             if (mgr == null) return;
             var proj = Find.ResearchManager?.GetProject();
             if (proj == null) return;
+            // v2.4.3：研究同一时刻只有一个当前项目。玩家中途切换项目时，旧项目的贡献表
+            // （含 Pawn 强引用）会驻留到读档或该项目最终完成才清——发现表里不是当前项目，
+            // 直接整体清掉重来。
+            if (mgr.researchContrib.Count > 0 && !mgr.researchContrib.ContainsKey(proj))
+                mgr.researchContrib.Clear();
             if (!mgr.researchContrib.TryGetValue(proj, out var dict))
             {
                 dict = new Dictionary<Pawn, float>();

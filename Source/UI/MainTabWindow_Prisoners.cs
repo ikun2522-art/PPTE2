@@ -119,15 +119,19 @@ namespace PrisonersPayToEat2
                 TimeAssignmentSelector.DrawTimeAssignmentSelectorGrid(new Rect(rect.x, rect.y + TabBarH, 191f, 65f));
         }
 
+        // v2.4.3：子标签翻译缓存（旧实现每帧分配 string[4] + 4 次 Translate 字典查找）
+        // Translate() 返回 TaggedString，缓存为其实际类型避免每帧转换
+        private static TaggedString[] _tabLabels;
+
         private void DrawTabBar(Rect rect)
         {
-            string[] labels =
+            TaggedString[] labels = _tabLabels ?? (_tabLabels = new TaggedString[]
             {
                 "PPTE2_SubTabOverview".Translate(),
                 "PPTE2_SubTabWork".Translate(),
                 "PPTE2_SubTabSchedule".Translate(),
                 "PPTE2_SubTabAssign".Translate()
-            };
+            });
             float tabW = 160f;
             Color gold = new Color(1f, 0.85f, 0.45f);
             for (int i = 0; i < labels.Length; i++)

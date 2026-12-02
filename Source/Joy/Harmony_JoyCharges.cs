@@ -238,6 +238,23 @@ namespace PrisonersPayToEat2
         [HarmonyPatch(typeof(JobGiver_GetJoy), "TryGiveJob")]
         public static class Patch_JobGiverGetJoy
         {
+            // v2.4.3：门禁与计费必须同标准。计费只在 JobDriver 给 JoyTickCheckEnd 传了
+            // joySource（建筑）时发生；以下原版娱乐 JobDef 的 driver 都会传（已对照反编译逐一
+            // 确认）。王座冥想(Meditate)、坐椅社交(SocialRelax)、散步、望远(Skygaze) 等
+            // targetA 可能是建筑但 driver 不传 joySource——永远免费，绝不能拦。
+            // 未列出的（MOD 新增）娱乐 job 默认放行：即使它实际收费，ChargeOnce 也只会
+            // 按实有余额部分收取，不会透支——宁可少拦，不能误拦免费娱乐。
+            private static readonly HashSet<string> ChargeableJoyJobs = new HashSet<string>
+            {
+                "Play_GameOfUr", "Play_Chess", "Play_Poker",          // JobDriver_SitFacingBuilding
+                "Play_Billiards",                                     // JobDriver_PlayBilliards
+                "Play_MusicalInstrument",                             // JobDriver_PlayMusicalInstrument
+                "Play_Horseshoes", "Play_Hoopstone",                  // JobDriver_WatchBuilding 子类
+                "WatchTelevision", "UseTelescope",                    // JobDriver_WatchBuilding 子类
+                "ViewArt",                                            // JobDriver_ViewArt
+                "VisitGrave",                                         // JobDriver_VisitGrave（Grave 也是 Building）
+            };
+
             [HarmonyPostfix]
             public static void Postfix(Pawn pawn, ref Job __result)
             {
@@ -246,6 +263,9 @@ namespace PrisonersPayToEat2
                 if (s == null || !s.enableJoyFees || s.allowMealDebt) return;
                 if (!PrisonerJoyCharge.FeesApply(pawn)) return;
 
+                // 只有"实际会被计费"的娱乐（白名单 driver + targetA 是建筑）才拦；
+                // 其余（散步/冥想/社交等）本来免费，放行
+                if (__result.def == null || !ChargeableJoyJobs.Contains(__result.def.defName)) return;
                 string defName = (__result.targetA.Thing as Building)?.def?.defName;
                 float cost = defName == null ? 0f : PrisonerJoyCharge.FeeFor(defName);
                 if (cost < 0.009f) return; // 无建筑娱乐免费，不拦

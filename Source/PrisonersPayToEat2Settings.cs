@@ -270,6 +270,8 @@ namespace PrisonersPayToEat2
                 bool prev = enableBuiltinPrisonLabor;
                 DrawCheckboxRow(0f, ref ly, "PPTE2_EnableBuiltinLabor".Translate(), ref enableBuiltinPrisonLabor);
                 if (enableBuiltinPrisonLabor && !prev) PrisonerWorkSystem.OnAllowedTypesChanged();
+                // v2.4.3：关闭时对称还原——囚犯停下当前工作、工种优先级清零
+                else if (!enableBuiltinPrisonLabor && prev) PrisonerWorkSystem.OnBuiltinLaborDisabled();
                 DrawCheckboxRow(0f, ref ly, "PPTE2_PrisonerWorkDefaultOn".Translate(), ref prisonerWorkDefaultOn);
                 DrawCheckboxRow(0f, ref ly, "PPTE2_EnableMotivation".Translate(), ref enableMotivation);
                 if (enableMotivation)
@@ -446,7 +448,7 @@ namespace PrisonersPayToEat2
                 ref joyFeePerUse, 0f, 200f);
             ly += 6f;
             Widgets.Label(new Rect(0f, ly + 2f, colW - 60f, 24f), "PPTE2_CustomJoyFeesTitle".Translate());
-            if (Widgets.ButtonText(new Rect(colW - 90f, ly, 86f, 26f), "PPTE2_ClearAllFoodPrices".Translate()))
+            if (Widgets.ButtonText(new Rect(colW - 90f, ly, 86f, 26f), "PPTE2_ClearAllJoyFees".Translate()))
                 customJoyFees.Clear();
             ly += 32f;
 
