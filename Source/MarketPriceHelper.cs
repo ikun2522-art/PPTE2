@@ -67,5 +67,26 @@ namespace PrisonersPayToEat2
             float formulaCost = perItem * ticketPerSilver * s.foodPriceMultiplier * personalMultiplier;
             return UnityEngine.Mathf.Max(formulaCost, MinTicketCost);
         }
+        /// <summary>
+        /// 全图最便宜收费食物的理论单价（个人倍率 = 1；免费清单中的食物不参与）。
+        /// 返回 0 表示没有任何收费食物（全免费）。挨饿警报用它判断"是否连最便宜的都买不起"。
+        /// </summary>
+        public static float CheapestChargeableBaseCost()
+        {
+            var s = PrisonersPayToEat2Mod.Settings;
+            float best = float.MaxValue;
+            foreach (var def in DefDatabase<ThingDef>.AllDefsListForReading)
+            {
+                if (def == null || def.ingestible == null) continue;
+                if (!def.IsNutritionGivingIngestible) continue;
+                if (s.freeFoodItems != null && s.freeFoodItems.Contains(def.defName)) continue; // 对所有人免费
+                float cost = (s.customFoodPrices != null && s.customFoodPrices.TryGetValue(def.defName, out float custom))
+                    ? custom
+                    : FoodMarketValue(def) * s.silverToTicketRate * s.foodPriceMultiplier;
+                cost = UnityEngine.Mathf.Max(cost, MinTicketCost);
+                if (cost < best) best = cost;
+            }
+            return best == float.MaxValue ? 0f : best;
+        }
     }
 }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_Robbed.label>強盗被害</PPTE2_Robbed.label>
+  <PPTE2_Robbed.stages.0.label>強盗被害</PPTE2_Robbed.stages.0.label>
+  <PPTE2_Robbed.stages.0.description>強盗に遭い、貯めた食券を奪われた上に痛めつけられた。</PPTE2_Robbed.stages.0.description>
+  <PPTE2_RobberyFailed.label>喧嘩に敗北</PPTE2_RobberyFailed.label>
+  <PPTE2_RobberyFailed.stages.0.label>喧嘩に敗北</PPTE2_RobberyFailed.stages.0.label>
+  <PPTE2_RobberyFailed.stages.0.description>強盗しようとして負けてしまい、ただボコボコにされただけだった。</PPTE2_RobberyFailed.stages.0.description>
+  <PPTE2_Begged.label>物乞いされた</PPTE2_Begged.label>
+  <PPTE2_Begged.stages.0.label>物乞いされた</PPTE2_Begged.stages.0.label>
+  <PPTE2_Begged.stages.0.description>食券をねだられた。施す側に回るなんて屈辱だ。</PPTE2_Begged.stages.0.description>
+  <PPTE2_BeggingFailed.label>物乞い失敗</PPTE2_BeggingFailed.label>
+  <PPTE2_BeggingFailed.stages.0.label>物乞い失敗</PPTE2_BeggingFailed.stages.0.label>
+  <PPTE2_BeggingFailed.stages.0.description>食券をねだって断られた。情けない。</PPTE2_BeggingFailed.stages.0.description>
+  <PPTE2_LoanDefaulted.label>貸し倒れ</PPTE2_LoanDefaulted.label>
+  <PPTE2_LoanDefaulted.stages.0.label>貸し倒れ</PPTE2_LoanDefaulted.stages.0.label>
+  <PPTE2_LoanDefaulted.stages.0.description>貸した食券が戻ってこない。全くの損失だ。</PPTE2_LoanDefaulted.stages.0.description>
+  <PPTE2_LoanRepaid.label>借金完済</PPTE2_LoanRepaid.label>
+  <PPTE2_LoanRepaid.stages.0.label>借金完済</PPTE2_LoanRepaid.stages.0.label>
+  <PPTE2_LoanRepaid.stages.0.description>食券を借りていた相手が完済した。約束を守る者には報いがある。</PPTE2_LoanRepaid.stages.0.description>
+  <PPTE2_MealDebt.label>ツケの重圧</PPTE2_MealDebt.label>
+  <PPTE2_MealDebt.stages.0.label>ツケの重圧</PPTE2_MealDebt.stages.0.label>
+  <PPTE2_MealDebt.stages.0.description>食事をツケにしてしまい、借りた食券が心に重くのしかかる。</PPTE2_MealDebt.stages.0.description>
+  <PPTE2_LoanTaken.label>借金の重荷</PPTE2_LoanTaken.label>
+  <PPTE2_LoanTaken.stages.0.label>借金の重荷</PPTE2_LoanTaken.stages.0.label>
+  <PPTE2_LoanTaken.stages.0.description>他の囚人に借金がある。心が重い。</PPTE2_LoanTaken.stages.0.description>
+  <PPTE2_BeggingSucceeded.label>施しを受けた</PPTE2_BeggingSucceeded.label>
+  <PPTE2_BeggingSucceeded.stages.0.label>施しを受けた</PPTE2_BeggingSucceeded.stages.0.label>
+  <PPTE2_BeggingSucceeded.stages.0.description>誰かが気の毒がって食券をくれた。まだ情けがある者もいる。</PPTE2_BeggingSucceeded.stages.0.description>
+  <PPTE2_RobberySucceeded.label>強盗成功</PPTE2_RobberySucceeded.label>
+  <PPTE2_RobberySucceeded.stages.0.label>強盗成功</PPTE2_RobberySucceeded.stages.0.label>
+  <PPTE2_RobberySucceeded.stages.0.description>喧嘩に勝って食券も奪えた。割のいい稼ぎだ。</PPTE2_RobberySucceeded.stages.0.description>
+  <PPTE2_RobberyDefended.label>強盗を撃退</PPTE2_RobberyDefended.label>
+  <PPTE2_RobberyDefended.stages.0.label>強盗を撃退</PPTE2_RobberyDefended.stages.0.label>
+  <PPTE2_RobberyDefended.stages.0.description>強盗を退治してやった。もう二度と近寄ってこないだろう。</PPTE2_RobberyDefended.stages.0.description>
+  <PPTE2_LoanRefused.label>借金を断られた</PPTE2_LoanRefused.label>
+  <PPTE2_LoanRefused.stages.0.label>借金を断られた</PPTE2_LoanRefused.stages.0.label>
+  <PPTE2_LoanRefused.stages.0.description>食券を借りようとして断られた。囚人同士の情けもないものだ。</PPTE2_LoanRefused.stages.0.description>
+</LanguageData>

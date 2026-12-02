@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 設定 -->
+  <PPTE2_SettingsCategory>囚人食事有料化2</PPTE2_SettingsCategory>
+  <PPTE2_TabGeneral>一般設定</PPTE2_TabGeneral>
+  <PPTE2_TabWorkWages>作業種別ごとの食券</PPTE2_TabWorkWages>
+  <PPTE2_TabFoodPrices>食べ物の価格</PPTE2_TabFoodPrices>
+  <PPTE2_SectionGeneral>一般設定</PPTE2_SectionGeneral>
+  <PPTE2_SectionFoodPrices>食べ物の価格カスタマイズ</PPTE2_SectionFoodPrices>
+  <PPTE2_Search>検索</PPTE2_Search>
+  <PPTE2_ResetSearch>リセット</PPTE2_ResetSearch>
+  <PPTE2_ClearAllFoodPrices>全ての上書きを消去</PPTE2_ClearAllFoodPrices>
+  <PPTE2_HdrFoodName>食べ物</PPTE2_HdrFoodName>
+  <PPTE2_HdrBaseMarketValue>基本市場価格</PPTE2_HdrBaseMarketValue>
+  <PPTE2_HdrCustomPrice>価格（食券）</PPTE2_HdrCustomPrice>
+  <PPTE2_EnableOrganHarvest>臓器売買を有効化</PPTE2_EnableOrganHarvest>
+  <PPTE2_FoodMul>グローバル食料価格倍率：{0}</PPTE2_FoodMul>
+  <PPTE2_WageMul>グローバル給与倍率：{0}</PPTE2_WageMul>
+  <PPTE2_DefaultWagePerHour>デフォルトの時間給（食券）：{0}</PPTE2_DefaultWagePerHour>
+  <PPTE2_SectionWorkTypeWages>作業種別ごとの時間給（食券）設定</PPTE2_SectionWorkTypeWages>
+  <PPTE2_WorkTypeWagesHint>空欄の場合はデフォルト値を使用します。作業種別の許可は Prison Labor 側で制御されます。出来高払いは完了量で計算：作業台はバッチごと、採掘は鉱脈ごと、建築は建物ごと、栽培/伐採/播種は株ごと、運搬は回数ごと、清掃は汚れごと、研究は技術ごと（複数人の場合は貢献度で分配）、その他の作業種別（他MOD追加を含む）は作業完了1回ごとに計算されます。</PPTE2_WorkTypeWagesHint>
+  <PPTE2_ResetWorkTypeWages>全てリセット</PPTE2_ResetWorkTypeWages>
+  <PPTE2_FillWorkTypeWages>デフォルトを入力</PPTE2_FillWorkTypeWages>
+  <PPTE2_EnablePieceRate>出来高払いを有効化</PPTE2_EnablePieceRate>
+  <PPTE2_HdrWorkType>作業種別</PPTE2_HdrWorkType>
+  <PPTE2_HdrMode>計算方式</PPTE2_HdrMode>
+  <PPTE2_HdrHourlyWage>時間給</PPTE2_HdrHourlyWage>
+  <PPTE2_HdrPieceWage>出来高単価</PPTE2_HdrPieceWage>
+  <PPTE2_ModePerHour>時間給</PPTE2_ModePerHour>
+  <PPTE2_ModePerItem>出来高</PPTE2_ModePerItem>
+  <PPTE2_WageModeLabel>給与計算方式：</PPTE2_WageModeLabel>
+  <PPTE2_WageModeFollow>グローバルに従う</PPTE2_WageModeFollow>
+  <PPTE2_SilverRate>シルバー1枚あたりの食券交換数：{0}</PPTE2_SilverRate>
+  <PPTE2_StartingTickets>新しい囚人の初期食券数：{0}</PPTE2_StartingTickets>
+  <PPTE2_IgnoreRiot>精神崩壊 / 脱獄中は食券チェックをスキップ</PPTE2_IgnoreRiot>
+  <PPTE2_AllowMealDebt>食事のツケ払いを許可（残高がマイナスになっても食べられる。給与などの収入が優先的に返済に回ります）</PPTE2_AllowMealDebt>
+  <PPTE2_TabSocial>囚人の社会行動</PPTE2_TabSocial>
+  <PPTE2_EnableLoans>借金を有効化</PPTE2_EnableLoans>
+  <PPTE2_EnableRobbery>強盗を有効化</PPTE2_EnableRobbery>
+  <PPTE2_EnableBegging>物乞いを有効化</PPTE2_EnableBegging>
+  <PPTE2_AllowPlayerLoans>囚人がプレイヤーに借金できるようにする（1件ずつ承認）</PPTE2_AllowPlayerLoans>
+  <PPTE2_BadDebtPenalty>貸し倒れ時に貸し手の気分が悪化</PPTE2_BadDebtPenalty>
+  <PPTE2_LoanTriggerBalance>借金トリガー残高（これを下回ると借りる/乞う/奪う）：{0}</PPTE2_LoanTriggerBalance>
+  <PPTE2_LoanCooldown>借金クールダウン（日）：{0}</PPTE2_LoanCooldown>
+  <PPTE2_MaxLoanAmount>1回の借金上限：{0}</PPTE2_MaxLoanAmount>
+  <PPTE2_LoanInterestBase>基準利率（好感度 0）：{0}</PPTE2_LoanInterestBase>
+  <PPTE2_LoanInterestPerOpinion>好感度1点ごとの利率低下（%）：{0}</PPTE2_LoanInterestPerOpinion>
+  <PPTE2_LoanInterestMin>最低利率：{0}</PPTE2_LoanInterestMin>
+  <PPTE2_LoanInterestMax>最高利率：{0}</PPTE2_LoanInterestMax>
+  <PPTE2_LoanRepayKeepBalance>返済の手元資金（借り手の残高がこれを下回ると返済を一時停止し、食事代を残します）：{0}</PPTE2_LoanRepayKeepBalance>
+  <PPTE2_RobberyCooldown>強盗クールダウン（日）：{0}</PPTE2_RobberyCooldown>
+  <PPTE2_RobberyHungerThreshold>強盗の飢餓しきい値（食料レベルがこれを下回ると強盗を検討）：{0}</PPTE2_RobberyHungerThreshold>
+  <PPTE2_RobberyTakePercent>強奪割合：{0}</PPTE2_RobberyTakePercent>
+  <PPTE2_BeggingCooldown>物乞いクールダウン（日）：{0}</PPTE2_BeggingCooldown>
+  <PPTE2_BeggingAmountMin>物乞いの最小枚数：{0}</PPTE2_BeggingAmountMin>
+  <PPTE2_BeggingAmountMax>物乞いの最大枚数：{0}</PPTE2_BeggingAmountMax>
+  <PPTE2_BeggingChanceBase>物乞いの基本成功率：{0}</PPTE2_BeggingChanceBase>
+  <PPTE2_BeggingChancePerOpinion>好感度1点ごとの成功率ボーナス（%）：{0}</PPTE2_BeggingChancePerOpinion>
+  <PPTE2_SocialHint>囚人は食事代が払えない時、自分の状態に応じてこれらの行動を自発的に起こします。強盗は実際の近接戦闘であり、死者が出ることもあります！各囚人ごとの許可/禁止は「囚人の設定」ウィンドウで行えます。</PPTE2_SocialHint>
+  <PPTE2_VerboseLog>詳細ログ</PPTE2_VerboseLog>
+  <PPTE2_TicketDefaultName>食券</PPTE2_TicketDefaultName>
+  <PPTE2_TicketDefaultUnit>枚</PPTE2_TicketDefaultUnit>
+  <PPTE2_BalanceCardTitleFormat>{0}残高</PPTE2_BalanceCardTitleFormat>
+  <PPTE2_TicketNameLabel>食券の名前：</PPTE2_TicketNameLabel>
+  <PPTE2_TicketNamePreview>現在の食券名：{0}</PPTE2_TicketNamePreview>
+  <PPTE2_EnableRansom>囚人の身請けを有効化</PPTE2_EnableRansom>
+  <PPTE2_RansomTicketCost>身請けに必要な食券：{0}</PPTE2_RansomTicketCost>
+  <PPTE2_RansomMinDays>最低収監日数：{0}</PPTE2_RansomMinDays>
+  <PPTE2_RansomHint>囚人が十分な食券を貯め、かつ十分な期間収監されると、一定確率で身請けを申し出ます。プレイヤーの承認後に自動で釈放され、対応する食券が差し引かれます。「囚人の設定」ウィンドウで囚人ごとに個別設定も可能です。</PPTE2_RansomHint>
+  <PPTE2_EnableChildParentPay>子供の囚人が親の食券を使えるようにする</PPTE2_EnableChildParentPay>
+  <PPTE2_ChildPayModeLabel>子供の支払い方式：</PPTE2_ChildPayModeLabel>
+  <PPTE2_ChildPayModeOwnFirst>自分優先</PPTE2_ChildPayModeOwnFirst>
+  <PPTE2_ChildPayModeParentFirst>親優先</PPTE2_ChildPayModeParentFirst>
+  <PPTE2_ChildPayModeMerged>共有財布</PPTE2_ChildPayModeMerged>
+  <PPTE2_ChildPayHint>子供の囚人が食事する際、収監中の親が代わりに支払えます（Biotech の子供が必要）。「自分優先 / 親優先」は支払い順序を決め、「共有財布」は家族を1つの口座として扱い合計残高を表示します。「囚人の設定」ウィンドウで子供ごとに許可/禁止できます。</PPTE2_ChildPayHint>
+
+  <!-- 選択時 / Gizmo -->
+  <PPTE2_GizmoMenu>囚人の食券</PPTE2_GizmoMenu>
+  <PPTE2_GizmoMenuDesc>この囚人の食券（配給/没収）、個人設定、身請けを管理します。</PPTE2_GizmoMenuDesc>
+
+  <!-- Dialog_GiveTickets -->
+  <PPTE2_GiveDialogTitle>{0}を配給</PPTE2_GiveDialogTitle>
+  <PPTE2_TakeDialogTitle>{0}を没収</PPTE2_TakeDialogTitle>
+  <PPTE2_CurrentBalance>現在の残高：{0}</PPTE2_CurrentBalance>
+  <PPTE2_InvalidNumber>0より大きい数値を入力してください（小数可）。</PPTE2_InvalidNumber>
+  <PPTE2_GaveTickets>{0} に {1} 枚の{2}を配給しました。</PPTE2_GaveTickets>
+  <PPTE2_TookTickets>{0} から {1} 枚の{2}を没収しました。</PPTE2_TookTickets>
+
+  <!-- Window_PrisonerConfig -->
+  <PPTE2_BalanceLabel>{1}残高：{0}</PPTE2_BalanceLabel>
+  <PPTE2_FoodMulLabel>個人食料価格倍率：{0}</PPTE2_FoodMulLabel>
+  <PPTE2_WageMulLabel>個人給与倍率：{0}</PPTE2_WageMulLabel>
+  <PPTE2_OverrideOrganHarvest>グローバル臓器売買設定を上書き</PPTE2_OverrideOrganHarvest>
+  <PPTE2_AllowOrganHarvest>この囚人の臓器売却を許可</PPTE2_AllowOrganHarvest>
+  <PPTE2_GlobalSetting>現在はグローバル設定を使用：{0}</PPTE2_GlobalSetting>
+  <PPTE2_Enabled>有効</PPTE2_Enabled>
+  <PPTE2_Disabled>無効</PPTE2_Disabled>
+  <PPTE2_ResetDefaults>デフォルトに戻す</PPTE2_ResetDefaults>
+  <PPTE2_SocialSettingsTitle>囚人の社会行動</PPTE2_SocialSettingsTitle>
+  <PPTE2_FeatureLoan>借金</PPTE2_FeatureLoan>
+  <PPTE2_FeatureRobbery>強盗</PPTE2_FeatureRobbery>
+  <PPTE2_FeatureBegging>物乞い</PPTE2_FeatureBegging>
+  <PPTE2_SocialFollow>グローバルに従う</PPTE2_SocialFollow>
+  <PPTE2_SocialAllow>許可</PPTE2_SocialAllow>
+  <PPTE2_SocialDeny>禁止</PPTE2_SocialDeny>
+  <PPTE2_ChildPayTitle>親の肩代わり（子供のみ）</PPTE2_ChildPayTitle>
+  <PPTE2_FeatureChildPay>親の肩代わり</PPTE2_FeatureChildPay>
+  <PPTE2_RansomOverrideTitle>身請け設定（0 = グローバルに従う）</PPTE2_RansomOverrideTitle>
+  <PPTE2_RansomTicketOverrideLabel>身請けに必要な食券：</PPTE2_RansomTicketOverrideLabel>
+  <PPTE2_RansomMinDaysOverrideLabel>最低収監日数：</PPTE2_RansomMinDaysOverrideLabel>
+  <PPTE2_RansomEffective>現在有効：{0} 枚の食券 / {1} 日</PPTE2_RansomEffective>
+
+  <!-- Window_PrisonerMenu -->
+  <PPTE2_MenuGive>食券を配給</PPTE2_MenuGive>
+  <PPTE2_MenuTake>食券を没収</PPTE2_MenuTake>
+  <PPTE2_MenuConfig>囚人の設定</PPTE2_MenuConfig>
+  <PPTE2_RansomTitle>身請け</PPTE2_RansomTitle>
+  <PPTE2_RansomDisabledGlobal>身請け機能は無効化されています（MOD設定で有効化できます）。</PPTE2_RansomDisabledGlobal>
+  <PPTE2_RansomNeedTickets>身請けに必要：{0} 枚（現在 {1} 枚）</PPTE2_RansomNeedTickets>
+  <PPTE2_RansomNeedTime>最低収監：{0} 日（収監済み {1} 日）</PPTE2_RansomNeedTime>
+  <PPTE2_RansomRequestPending>{0} が {1} 枚の{2}での身請けを求めています。許可しますか？</PPTE2_RansomRequestPending>
+  <PPTE2_RansomApprove>身請けを許可</PPTE2_RansomApprove>
+  <PPTE2_RansomReject>リクエストを拒否</PPTE2_RansomReject>
+  <PPTE2_RansomEligibleWait>身請け条件を満たしています。囚人からの申し出を待っています…</PPTE2_RansomEligibleWait>
+  <PPTE2_RansomNotEligible>まだ身請け条件を満たしていません。</PPTE2_RansomNotEligible>
+  <PPTE2_RansomCooldown>リクエストが拒否されました。再申し出まであと {0} 日。</PPTE2_RansomCooldown>
+
+  <!-- 健康状態（Hediff） -->
+  <PPTE2_HediffLabel>{1}：{0}</PPTE2_HediffLabel>
+  <PPTE2_HediffLabel_Debt>{1}借金：{0} {2}</PPTE2_HediffLabel_Debt>
+  <PPTE2_HediffTip_Balance>{1}残高：{0} {2}</PPTE2_HediffTip_Balance>
+  <PPTE2_HediffTip_Debt>{0} {2}{1}の借金があります。給与などの収入が優先的に返済に回ります。</PPTE2_HediffTip_Debt>
+  <PPTE2_HediffTip_ParentSupport>親が肩代わり可能：{0} 枚の{1}（{2}）</PPTE2_HediffTip_ParentSupport>
+  <PPTE2_HediffTip_MergedPool>家族の共有食券：{0} 枚の{1}</PPTE2_HediffTip_MergedPool>
+
+  <!-- メッセージ -->
+  <PPTE2_MealOnCredit>{0} は{1}をツケで食べ、{2} 枚の{3}の借金をしました。給与などの収入が優先的に返済に回ります。</PPTE2_MealOnCredit>
+  <PPTE2_NoTicketsBlocked>{0} は{2}が {1} 枚不足しているため（所持 {3} 枚）食事できませんでした。</PPTE2_NoTicketsBlocked>
+  <PPTE2_MoteDebt>借金 +{0}</PPTE2_MoteDebt>
+  <PPTE2_AlertPrisonerNoFood>囚人が食事代を払えません</PPTE2_AlertPrisonerNoFood>
+  <PPTE2_AlertPrisonerNoFoodDesc>以下の囚人は飢えていますが、残高では最も安い食べ物すら買えません（ツケ払いは無効です）。食券を配給するか、収入源を用意するか、MOD設定でツケ払いを有効にしてください。</PPTE2_AlertPrisonerNoFoodDesc>
+  <PPTE2_LoanMade>{0} は {1} から {2} 枚の{3}を借りました（利率 {4}%）。</PPTE2_LoanMade>
+  <PPTE2_LoanRefusedMsg>{1} は {0} への貸し付けを断りました。</PPTE2_LoanRefusedMsg>
+  <PPTE2_LoanRepaidMsg>{0} は {1} から借りた {2} 枚の{3}を完済しました。</PPTE2_LoanRepaidMsg>
+  <PPTE2_LoanDefaultedMsg>{0} の借金が貸し倒れとなり、{1} は {2} 枚の{3}を失いました。</PPTE2_LoanDefaultedMsg>
+  <PPTE2_PlayerLoanTitle>借金のリクエスト</PPTE2_PlayerLoanTitle>
+  <PPTE2_PlayerLoanBody>{0} はあなたから {1} 枚の{2}を借りたがっています。</PPTE2_PlayerLoanBody>
+  <PPTE2_PlayerLoanRequestMsg>{0} はあなたから {1} 枚の{2}を借りたがっています——その囚人の「囚人の食券」メニューで承認または拒否してください。</PPTE2_PlayerLoanRequestMsg>
+  <PPTE2_PlayerLoanApprove>貸す</PPTE2_PlayerLoanApprove>
+  <PPTE2_PlayerLoanReject>拒否</PPTE2_PlayerLoanReject>
+  <PPTE2_PlayerLoanApproved>{0} に {1} 枚の{2}を貸しました。</PPTE2_PlayerLoanApproved>
+  <PPTE2_PlayerLoanRejected>{0} の借金リクエストを拒否しました。</PPTE2_PlayerLoanRejected>
+  <PPTE2_BegSuccess>{0} は {1} に {2} 枚の{3}を恵んでもらいました。</PPTE2_BegSuccess>
+  <PPTE2_RobberySuccessMsg>{0} は {1} を倒し、{2} 枚の{3}を奪いました！</PPTE2_RobberySuccessMsg>
+  <PPTE2_RobberyFailedMsg>{0} は {1} への強盗に失敗し、逆にボコボコにされました。</PPTE2_RobberyFailedMsg>
+  <PPTE2_OwesLabel>未返済の借金：{0} 枚の{1}</PPTE2_OwesLabel>
+  <PPTE2_ParentPayLine>親が肩代わり可能：{0} 枚の{1}</PPTE2_ParentPayLine>
+  <PPTE2_RansomHasDebt>未返済の借金があるため、身請けできません。</PPTE2_RansomHasDebt>
+  <PPTE2_OrganSold>{0} は{1}を1つ売り、{2} 枚の{3}を得ました。</PPTE2_OrganSold>
+  <PPTE2_RansomRequestMsg>{0} が {1} 枚の{2}での身請けを申し出ています。許可待ちです。</PPTE2_RansomRequestMsg>
+  <PPTE2_RansomApproved>{0} は {1} 枚の{2}で身請けに成功し、釈放されました！</PPTE2_RansomApproved>
+  <PPTE2_RansomRejected>{0} の身請けリクエストを拒否しました。</PPTE2_RansomRejected>
+  <PPTE2_RansomNoLongerEligible>{0} は身請け条件を満たさなくなったため、リクエストは無効になりました。</PPTE2_RansomNoLongerEligible>
+
+  <!-- 囚人からの臓器売却リクエスト -->
+  <PPTE2_OrganSaleTitle>臓器で食事代</PPTE2_OrganSaleTitle>
+  <PPTE2_OrganSaleRequestMsg>{0} は餓死寸前で、自分の{1}を売って{2}に換えたがっています。許可待ちです。</PPTE2_OrganSaleRequestMsg>
+  <PPTE2_OrganSaleRequestPending>{0} が{1}を売って{2}に換えるリクエストを出しています。承認すると手術が手配されます。</PPTE2_OrganSaleRequestPending>
+  <PPTE2_OrganSaleApprove>承認</PPTE2_OrganSaleApprove>
+  <PPTE2_OrganSaleReject>拒否</PPTE2_OrganSaleReject>
+  <PPTE2_OrganSaleApproved>{0} のリクエストを承認し、{1}の摘出手術を手配しました（{2}と引き換え）。</PPTE2_OrganSaleApproved>
+  <PPTE2_OrganSaleRejected>{0} の臓器売却リクエストを拒否しました。</PPTE2_OrganSaleRejected>
+  <PPTE2_OrganSaleNoLongerPossible>{0} はその手術を受けられなくなりました（臓器が摘出済みか状態が変化）。リクエストは無効になりました。</PPTE2_OrganSaleNoLongerPossible>
+
+  <!-- 内蔵囚人労働システム（v2.3+） -->
+  <PPTE2_TabPrisonWork>囚人の仕事</PPTE2_TabPrisonWork>
+  <PPTE2_EnableBuiltinLabor>内蔵囚人労働システムを有効化（Prison Labor 未導入時に有効）</PPTE2_EnableBuiltinLabor>
+  <PPTE2_BuiltinLaborDisabledByPL>Prison Labor が検出されました：内蔵労働システムは停止し、囚人の作業割り当ては Prison Labor が管理します。食券の給与計算には影響しません。</PPTE2_BuiltinLaborDisabledByPL>
+  <PPTE2_PrisonerWorkDefaultOn>新しい囚人をデフォルトで強制労働させる</PPTE2_PrisonerWorkDefaultOn>
+  <PPTE2_EnableMotivation>やる気システムを有効化（監視なし/飢餓時にやる気が低下し、低すぎると怠業します）</PPTE2_EnableMotivation>
+  <PPTE2_MotivationThreshold>怠業しきい値（やる気がこれを下回ると作業を拒否）：{0}</PPTE2_MotivationThreshold>
+  <PPTE2_AllowedWorkTypesTitle>囚人に許可する作業種別：</PPTE2_AllowedWorkTypesTitle>
+  <PPTE2_PrisonWorkHint>ヒント：看守、医者、動物調教、消火、狩猟などのセンシティブ/暴力系の作業種別は囚人には開放されません。他MODが追加した作業種別はここで有効化できますが、「囚人」タブの作業表の列としては表示されません（優先度はデフォルトで通常）。変更は全収監囚人に即時反映されます。</PPTE2_PrisonWorkHint>
+  <PPTE2_SubTabOverview>概要</PPTE2_SubTabOverview>
+  <PPTE2_SubTabWork>仕事</PPTE2_SubTabWork>
+  <PPTE2_SubTabSchedule>スケジュール</PPTE2_SubTabSchedule>
+  <PPTE2_SubTabAssign>割り当て</PPTE2_SubTabAssign>
+  <PPTE2_PrisonTabDisabledPL>Prison Labor が導入されているため、内蔵労働システムは停止しています。\n囚人の仕事は Prison Labor が管理します。</PPTE2_PrisonTabDisabledPL>
+  <PPTE2_PrisonTabDisabledSetting>内蔵労働システムはMOD設定で無効化されています。</PPTE2_PrisonTabDisabledSetting>
+  <PPTE2_ColWorkToggleTip>この囚人を強制的に働かせて食券を稼がせます（グローバル設定を上書き）。</PPTE2_ColWorkToggleTip>
+  <PPTE2_ColMotivationTip>やる気：{0}。やる気が {1} を下回るとこの囚人は作業を拒否します。</PPTE2_ColMotivationTip>
+  <PPTE2_ColBalanceTip>{0}残高。クリックでこの囚人の食券メニューを開きます。</PPTE2_ColBalanceTip>
+  <PPTE2_StatusIdle>待機中</PPTE2_StatusIdle>
+  <PPTE2_BillPrisonersOnly>囚人のみ</PPTE2_BillPrisonersOnly>
+  <PPTE2_BillColonistsOnly>入植者と奴隷のみ</PPTE2_BillColonistsOnly>
+  <PPTE2_LaborArea>囚人作業エリア</PPTE2_LaborArea>
+  <PPTE2_LaborAreaExpand>囚人作業エリアを設定</PPTE2_LaborAreaExpand>
+  <PPTE2_LaborAreaExpandDesc>囚人作業エリアを指定します。入植者はこのエリア内で作業せず、囚人に仕事を残します。</PPTE2_LaborAreaExpandDesc>
+  <PPTE2_LaborAreaClear>囚人作業エリアを解除</PPTE2_LaborAreaClear>
+  <PPTE2_LaborAreaClearDesc>囚人作業エリアを解除します。</PPTE2_LaborAreaClearDesc>
+  <PPTE2_MotivationTip>監視なしや飢餓でやる気が低下し、監視・満腹・給与で上昇します。やる気が {0} を下回ると囚人は作業を拒否します。</PPTE2_MotivationTip>
+  <PPTE2_MotivationStatPart>囚人のやる気 {0}</PPTE2_MotivationStatPart>
+  <PPTE2_WorkSettingsTitle>仕事</PPTE2_WorkSettingsTitle>
+  <PPTE2_FeatureWork>強制労働</PPTE2_FeatureWork>
+
+  <!-- v2.3.1: 派閥への要求 -->
+  <PPTE2_TabRequest>派閥への要求</PPTE2_TabRequest>
+  <PPTE2_EnableFactionRequest>派閥への要求を有効化（通信コンソール）</PPTE2_EnableFactionRequest>
+  <PPTE2_EnableCellAutoRequest>牢屋内の食事代のない囚人が自動で派閥に要求</PPTE2_EnableCellAutoRequest>
+  <PPTE2_RequestSilverMinFactor>要求範囲の下限（×囚人の価値）：{0}</PPTE2_RequestSilverMinFactor>
+  <PPTE2_RequestSilverMaxFactor>要求範囲の上限（×囚人の価値）：{0}</PPTE2_RequestSilverMaxFactor>
+  <PPTE2_RequestBaseChance>基本成功率：{0}</PPTE2_RequestBaseChance>
+  <PPTE2_RequestChancePerSocial>社交スキル1ごとのボーナス：+{0}%</PPTE2_RequestChancePerSocial>
+  <PPTE2_RequestChancePerValue>囚人の価値1万ごとのボーナス：+{0}%</PPTE2_RequestChancePerValue>
+  <PPTE2_RequestAmountPenalty>上限一杯まで要求した場合の成功率ペナルティ：-{0}</PPTE2_RequestAmountPenalty>
+  <PPTE2_RequestCooldownDays>囚人ごとの要求クールダウン（日）：{0}</PPTE2_RequestCooldownDays>
+  <PPTE2_RequestTriggerBalance>自動要求のトリガー残高：{0}</PPTE2_RequestTriggerBalance>
+  <PPTE2_RequestHint>入植者または奴隷が通信コンソールを右クリックすると、囚人の所属派閥に生活費を要求できます。成功するとシルバーがコンソール付近に投下され、囚人は同額の{0}を得ます（シルバー交換レートに従う）。要求範囲と成功率は囚人の市場価値に基づき、発信者の社交スキルで成功率が上がります。要求額が上限に近いほど成功率は下がります。成否に関わらず囚人ごとにクールダウンがあります。通信コンソールを牢房内に建てると、食事代のない囚人が自分から要求しに行きます。</PPTE2_RequestHint>
+  <PPTE2_RequestTicketsOption>囚人の食券を要求…</PPTE2_RequestTicketsOption>
+  <PPTE2_RequestDialogTitle>囚人の食券を要求</PPTE2_RequestDialogTitle>
+  <PPTE2_RequestSelectHint>左側で囚人を選択してください</PPTE2_RequestSelectHint>
+  <PPTE2_RequestValue>市場価値：{0} シルバー</PPTE2_RequestValue>
+  <PPTE2_RequestRange>要求可能範囲：{0} ~ {1} シルバー</PPTE2_RequestRange>
+  <PPTE2_RequestAmount>{0} シルバーを要求（{1} {2}に相当）</PPTE2_RequestAmount>
+  <PPTE2_RequestChance>成功率：{0}（社交レベル {1}）</PPTE2_RequestChance>
+  <PPTE2_RequestCooldown>クールダウン中：残り約 {0} 日</PPTE2_RequestCooldown>
+  <PPTE2_RequestConfirm>電話で要求</PPTE2_RequestConfirm>
+  <PPTE2_RequestOnCooldownTag>（クールダウン中）</PPTE2_RequestOnCooldownTag>
+  <PPTE2_RequestFailed>{0}の所属派閥（{1}）は {2} シルバーの要求を拒否しました。</PPTE2_RequestFailed>
+  <PPTE2_RequestSucceededLetter>派閥から生活費が届きました</PPTE2_RequestSucceededLetter>
+  <PPTE2_RequestSucceededText>{0}の所属派閥（{1}）が要求に応じ、{2} シルバーを投下しました。{0}は同時に {3} {4}を獲得しました。</PPTE2_RequestSucceededText>
+
+  <!-- v2.3.1: 娯楽 -->
+  <PPTE2_TabJoyHygiene>娯楽と衛生</PPTE2_TabJoyHygiene>
+  <PPTE2_EnablePrisonerJoyNeed>囚人の娯楽ニーズバーを有効化</PPTE2_EnablePrisonerJoyNeed>
+  <PPTE2_EnableJoyFees>囚人の娯楽施設利用を有料化</PPTE2_EnableJoyFees>
+  <PPTE2_JoyFeePerUse>デフォルト娯楽料金（シルバー/回）：{0}</PPTE2_JoyFeePerUse>
+  <PPTE2_CustomJoyFeesTitle>建物ごとの個別料金（シルバー/回、空欄でデフォルト）</PPTE2_CustomJoyFeesTitle>
+  <PPTE2_JoyHint>囚人は娯楽施設の利用ごとに料金を支払います：娯楽がゲーム内1時間貯まるごとに1回分、中断時は実際の利用時間に比例して請求されます。料金は「シルバー×レート」で{0}に換算されます。散歩や瞑想など施設を使わない娯楽は無料です。ツケ払いが有効な時は払えなくても借金になり、無効な時は払えなければ娯楽に行きません。娯楽ニーズバーは表示と料金計算のみに使われ、気分には影響しません。</PPTE2_JoyHint>
+  <PPTE2_JoyOnCredit>{0} は娯楽で {1} {2}の借金をしました。</PPTE2_JoyOnCredit>
+  <PPTE2_JoyBlocked>{0} は娯楽料金が払えず（{1} {2}必要、所持 {3}）、娯楽に行きませんでした。</PPTE2_JoyBlocked>
+
+  <!-- v2.3.1: 衛生 -->
+  <PPTE2_EnableHygieneFees>衛生料金を有効化（トイレ/シャワーを水道・電力消費で課金）</PPTE2_EnableHygieneFees>
+  <PPTE2_WaterPricePerLiter>水道料金：1リットルあたり {0} {1}</PPTE2_WaterPricePerLiter>
+  <PPTE2_PowerPricePerWd>電気料金：1Wdあたり {0} {1}</PPTE2_PowerPricePerWd>
+  <PPTE2_HygieneModMissing>衛生・温度管理MOD（Dubs Bad Hygiene）が検出されていないため、以下の設定は無効です。</PPTE2_HygieneModMissing>
+  <PPTE2_HygieneHint>衛生・温度管理MOD導入時のみ有効：囚人はトイレやシャワーの実際の水道・電力消費に応じて{0}を支払います。払えない囚人は使用禁止になり——我慢できなくなるまで尿意をこらえたり、入浴を諦めたりします。牢房の許可エリアから川に届く場合は、川で無料で洗えます。衛生料金はツケ払いの対象外です。</PPTE2_HygieneHint>
+  <PPTE2_HygieneBlocked>{0} は衛生料金が払えず（{1} {2}必要、所持 {3}）、我慢するしかありません。</PPTE2_HygieneBlocked>
+
+  <!-- v2.3.1: 料金免除 -->
+  <PPTE2_FeeExemptTitle>料金免除</PPTE2_FeeExemptTitle>
+  <PPTE2_FreeAllFood>どんな食べ物も無料</PPTE2_FreeAllFood>
+  <PPTE2_FreeJoyAll>全囚人の娯楽料金を免除</PPTE2_FreeJoyAll>
+  <PPTE2_FreeHygieneAll>全囚人の衛生料金を免除</PPTE2_FreeHygieneAll>
+  <PPTE2_FeeExemptHint>特定の食べ物を無料にするには：「食べ物の価格」タブで対象（死体や栄養ペーストを含む）の「無料」にチェックを入れます。囚人ごとに「囚人の設定」ウィンドウでカテゴリ別の無料/有料も設定できます。</PPTE2_FeeExemptHint>
+  <PPTE2_HdrFree>無料</PPTE2_HdrFree>
+  <PPTE2_FeeFood>食事代</PPTE2_FeeFood>
+  <PPTE2_FeeJoy>娯楽料金</PPTE2_FeeJoy>
+  <PPTE2_FeeHygiene>衛生料金</PPTE2_FeeHygiene>
+
+</LanguageData>

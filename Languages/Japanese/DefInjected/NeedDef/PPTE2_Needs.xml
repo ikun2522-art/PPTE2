@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_Motivation.label>やる気</PPTE2_Motivation.label>
+  <PPTE2_Motivation.description>囚人の作業意欲。監視されている・満腹・給与を受け取ると上昇し、監視なしや飢餓で低下します。やる気が低すぎる囚人は作業を拒否します。</PPTE2_Motivation.description>
+</LanguageData>

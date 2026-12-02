@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_Robbed.label>被搶劫</PPTE2_Robbed.label>
+  <PPTE2_Robbed.stages.0.label>被搶劫</PPTE2_Robbed.stages.0.label>
+  <PPTE2_Robbed.stages.0.description>我被搶劫了，存下的飯票被搶走，還挨了一頓打。</PPTE2_Robbed.stages.0.description>
+  <PPTE2_RobberyFailed.label>打架輸了</PPTE2_RobberyFailed.label>
+  <PPTE2_RobberyFailed.stages.0.label>打架輸了</PPTE2_RobberyFailed.stages.0.label>
+  <PPTE2_RobberyFailed.stages.0.description>我試著搶劫別人，結果打輸了，白挨一頓揍。</PPTE2_RobberyFailed.stages.0.description>
+  <PPTE2_Begged.label>被乞討</PPTE2_Begged.label>
+  <PPTE2_Begged.stages.0.label>被乞討</PPTE2_Begged.stages.0.label>
+  <PPTE2_Begged.stages.0.description>有人向我討飯票，被當成施捨對象可真丟臉。</PPTE2_Begged.stages.0.description>
+  <PPTE2_BeggingFailed.label>乞討被拒</PPTE2_BeggingFailed.label>
+  <PPTE2_BeggingFailed.stages.0.label>乞討被拒</PPTE2_BeggingFailed.stages.0.label>
+  <PPTE2_BeggingFailed.stages.0.description>我向別人討飯票被拒絕了，太丟人了。</PPTE2_BeggingFailed.stages.0.description>
+  <PPTE2_LoanDefaulted.label>借款壞帳</PPTE2_LoanDefaulted.label>
+  <PPTE2_LoanDefaulted.stages.0.label>借款壞帳</PPTE2_LoanDefaulted.stages.0.label>
+  <PPTE2_LoanDefaulted.stages.0.description>我借給別人的飯票要不回來了，血本無歸。</PPTE2_LoanDefaulted.stages.0.description>
+  <PPTE2_LoanRepaid.label>借款還清</PPTE2_LoanRepaid.label>
+  <PPTE2_LoanRepaid.stages.0.label>借款還清</PPTE2_LoanRepaid.stages.0.label>
+  <PPTE2_LoanRepaid.stages.0.description>借我飯票的人還清了債務，守信的人有好報。</PPTE2_LoanRepaid.stages.0.description>
+  <PPTE2_MealDebt.label>賒帳壓力</PPTE2_MealDebt.label>
+  <PPTE2_MealDebt.stages.0.label>賒帳壓力</PPTE2_MealDebt.stages.0.label>
+  <PPTE2_MealDebt.stages.0.description>我賒帳吃了飯，欠下的飯票像石頭一樣壓在心頭。</PPTE2_MealDebt.stages.0.description>
+  <PPTE2_LoanTaken.label>借款負擔</PPTE2_LoanTaken.label>
+  <PPTE2_LoanTaken.stages.0.label>借款負擔</PPTE2_LoanTaken.stages.0.label>
+  <PPTE2_LoanTaken.stages.0.description>我欠著別的囚犯的債，心裡沉甸甸的。</PPTE2_LoanTaken.stages.0.description>
+  <PPTE2_BeggingSucceeded.label>討到施捨</PPTE2_BeggingSucceeded.label>
+  <PPTE2_BeggingSucceeded.stages.0.label>討到施捨</PPTE2_BeggingSucceeded.stages.0.label>
+  <PPTE2_BeggingSucceeded.stages.0.description>有人可憐我，給了幾張飯票，總算還有人惦記。</PPTE2_BeggingSucceeded.stages.0.description>
+  <PPTE2_RobberySucceeded.label>搶劫得手</PPTE2_RobberySucceeded.label>
+  <PPTE2_RobberySucceeded.stages.0.label>搶劫得手</PPTE2_RobberySucceeded.stages.0.label>
+  <PPTE2_RobberySucceeded.stages.0.description>我打贏了架還搶到了飯票，這買賣划算。</PPTE2_RobberySucceeded.stages.0.description>
+  <PPTE2_RobberyDefended.label>打退搶劫者</PPTE2_RobberyDefended.label>
+  <PPTE2_RobberyDefended.stages.0.label>打退搶劫者</PPTE2_RobberyDefended.stages.0.label>
+  <PPTE2_RobberyDefended.stages.0.description>我打退了想搶劫我的傢伙，他不會再敢來了。</PPTE2_RobberyDefended.stages.0.description>
+  <PPTE2_LoanRefused.label>借款被拒</PPTE2_LoanRefused.label>
+  <PPTE2_LoanRefused.stages.0.label>借款被拒</PPTE2_LoanRefused.stages.0.label>
+  <PPTE2_LoanRefused.stages.0.description>我想借點飯票被拒絕了，人心不古。</PPTE2_LoanRefused.stages.0.description>
+</LanguageData>

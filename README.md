@@ -139,6 +139,22 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 
 ## 🐛 更新日志 / Changelog
 
+### v2.4.2
+- 🐛 **修复：囚犯宁可饿死也不吃便宜食物**。赊账关闭时，买不起「搜索首选食物」的囚犯会被直接否决整个搜索结果（比如首选是奢侈餐但买不起），而不会退而求其次去吃负担得起的便宜食物——搜索是确定性的，每次重试都命中同一份贵食物，囚犯就这样饿死在一堆米饭旁边。现在会先临时排除买不起的候选并重新搜索，自动落到负担得起的食物上；确实什么都买不起时才否决，并通过节流消息 + 新增的红色警报「囚犯吃不起饭」（点击跳转囚犯）通知玩家。顺带修复：吃饭免费豁免的囚犯在赊账关闭时反而一口都吃不上（搜索层漏查了豁免）。
+- ✨ **还款不再饿死借方**：借款自动还款新增「还款保留底金」（可在设置调整，默认 10）——借方收入只动用超出底金的部分还债。之前是 100% 扣押全部收入，借方在还清前一分钱留不住：赊账关时一边打工一边饿死，赊账开时每顿饭都刷欠账心情减益。
+- ✨ **贷方可以拒借**：贷方对借方好感为负时有概率拒绝出借（越讨厌越不肯借），被拒的借方心情小降，并回退到「向玩家借款」路径（若开启）。
+- ✨ **向玩家借款不再弹窗刷屏**：改为普通消息提示 + 在「囚犯饭票」菜单里逐笔批准/拒绝（与器官请求、赎身请求同一模式），不再有强制暂停弹窗。
+- 🐛 **借款/抢劫/乞讨冷却现在写入存档**，读档不再重置冷却。
+- ✨ 赊账吃饭的欠账消息改为每囚犯每 0.5 天最多一条（之前每顿饭一条，穷囚犯多了会刷屏）；欠款飘字从容易误读的红色「+X!」改为明确的「欠款 +X」。
+- 🌐 新增**繁体中文**与**日语**翻译（完整界面 + 全部注入文本）。
+- 🐛 Fix: **prisoners would rather starve than eat cheap food**. With meal credit off, a prisoner who couldn't afford the search's *first* pick (e.g. a lavish meal) had the whole search vetoed instead of falling back to affordable food — the search is deterministic, so every retry hit the same pricey meal and the prisoner starved next to a pile of rice. Unaffordable candidates are now temporarily excluded and the search re-runs, landing on food the prisoner can actually pay for; a veto only happens when literally nothing is affordable, and now comes with a throttled message plus a new **"Prisoners can't afford food" alert** (click to jump). Also fixed: prisoners exempt from food fees couldn't eat at all with credit off (the search layer skipped the exemption check).
+- ✨ **Loan repayment no longer starves the borrower**: auto-repayment now respects a configurable "repayment reserve" (default 10) — only income above the reserve goes to the lender. Previously 100% of income was seized, so a borrower could never keep food money: with credit off they starved while working; with credit on every meal re-applied the debt mood penalty.
+- ✨ **Lenders can refuse**: a lender with negative opinion of the borrower may turn the loan down (the more they dislike them, the likelier), giving the borrower a small mood penalty and falling back to the player-loan path (if enabled).
+- ✨ **Player loan requests no longer pause the game**: they're now a regular message plus an approve/reject section in the "Prisoner tickets" menu (same pattern as organ-sale and ransom requests).
+- 🐛 Loan/robbery/begging cooldowns are now **saved** (loading a save no longer resets them).
+- ✨ The meal-credit debt message is throttled to one per prisoner per half-day (was: one per meal); the debt mote now reads "debt +X" instead of the misleading red "+X!".
+- 🌐 New translations: **繁體中文** and **日本語** (full UI + all injected texts).
+
 ### v2.4.1
 - 🐛 **修复：卸载 MOD 后读档会毁掉整张地图**。囚犯劳作区（自定义 `Area` 子类）原先被直接写进地图的 `areaManager` 存档节点，而原版读档对"找不到的 Area 类"没有容错 —— areas 列表会留下 null 并让 `UpdateAllAreasLinks` 抛空引用，整条 areaManager 读成 null，家区/屋顶/警报等每帧报错。现在保存时不再把劳作区写进存档（格子改存到 MapComponent，卸载时原版会安静丢弃），读档时重建并恢复格子；旧档里已有的旧节点也会被兜住（清掉缺失类区域、保住地图）。同时修复：卸载后存档里若留有"进行中"的本 MOD 工作（如囚犯正在索要饭票），该小人会因缺失 JobDef 永久僵住 —— 现在读档时会安全清掉这种任务。
 - ⚠️ 注意：**老存档必须先由 v2.4.1 加载并保存一次**，劳作区才会从存档里消失，之后才能安全卸载 MOD。

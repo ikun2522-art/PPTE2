@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ColWorkToggle.label>仕事</PPTE2_ColWorkToggle.label>
+  <PPTE2_ColWorkToggle.headerTip>この囚人を強制的に働かせて食券を稼がせるかどうか。</PPTE2_ColWorkToggle.headerTip>
+  <PPTE2_ColMotivation.label>やる気</PPTE2_ColMotivation.label>
+  <PPTE2_ColMotivation.headerTip>囚人の作業意欲。監視なし・飢餓の囚人はやる気が低下し、低すぎると作業を拒否します。</PPTE2_ColMotivation.headerTip>
+  <PPTE2_ColBalance.label>残高</PPTE2_ColBalance.label>
+  <PPTE2_ColBalance.headerTip>食券残高。クリックで囚人メニューを開きます。</PPTE2_ColBalance.headerTip>
+  <PPTE2_ColWorkStatus.label>状態</PPTE2_ColWorkStatus.label>
+  <PPTE2_ColWorkStatus.headerTip>この囚人が現在していること。</PPTE2_ColWorkStatus.headerTip>
+  <PPTE2_ColPrisonerArea.label>許可エリア</PPTE2_ColPrisonerArea.label>
+  <PPTE2_ColPrisonerArea.headerTip>この囚人が活動・作業できる範囲を制限します。</PPTE2_ColPrisonerArea.headerTip>
+</LanguageData>

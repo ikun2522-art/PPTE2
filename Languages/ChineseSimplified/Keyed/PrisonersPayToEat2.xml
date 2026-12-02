@@ -48,6 +48,7 @@
   <PPTE2_LoanInterestPerOpinion>每点好感度降低利率（%）：{0}</PPTE2_LoanInterestPerOpinion>
   <PPTE2_LoanInterestMin>最低利率：{0}</PPTE2_LoanInterestMin>
   <PPTE2_LoanInterestMax>最高利率：{0}</PPTE2_LoanInterestMax>
+  <PPTE2_LoanRepayKeepBalance>还款保留底金（借方余额低于此值时暂停还贷，留出饭钱）：{0}</PPTE2_LoanRepayKeepBalance>
   <PPTE2_RobberyCooldown>抢劫冷却（天）：{0}</PPTE2_RobberyCooldown>
   <PPTE2_RobberyHungerThreshold>抢劫饥饿阈值（食物水平低于此值才考虑抢）：{0}</PPTE2_RobberyHungerThreshold>
   <PPTE2_RobberyTakePercent>抢夺比例：{0}</PPTE2_RobberyTakePercent>
@@ -136,11 +137,16 @@
   <!-- 消息 -->
   <PPTE2_MealOnCredit>{0} 赊账吃了{1}，欠 {2} 张{3}。工资等收入将优先还债。</PPTE2_MealOnCredit>
   <PPTE2_NoTicketsBlocked>{0} 因缺少 {1} 张{2}（仅有 {3} 张）未能进食。</PPTE2_NoTicketsBlocked>
+  <PPTE2_MoteDebt>欠款 +{0}</PPTE2_MoteDebt>
+  <PPTE2_AlertPrisonerNoFood>囚犯吃不起饭</PPTE2_AlertPrisonerNoFood>
+  <PPTE2_AlertPrisonerNoFoodDesc>以下囚犯已经饥饿，但余额连最便宜的食物也买不起（赊账已关闭）。给他们发放饭票、安排收入来源，或在 MOD 设置中开启赊账。</PPTE2_AlertPrisonerNoFoodDesc>
   <PPTE2_LoanMade>{0} 向 {1} 借了 {2} 张{3}（利率 {4}%）。</PPTE2_LoanMade>
+  <PPTE2_LoanRefusedMsg>{1} 拒绝借钱给 {0}。</PPTE2_LoanRefusedMsg>
   <PPTE2_LoanRepaidMsg>{0} 还清了向 {1} 借的 {2} 张{3}。</PPTE2_LoanRepaidMsg>
   <PPTE2_LoanDefaultedMsg>{0} 的借款成了坏账，{1} 损失 {2} 张{3}。</PPTE2_LoanDefaultedMsg>
   <PPTE2_PlayerLoanTitle>借款请求</PPTE2_PlayerLoanTitle>
   <PPTE2_PlayerLoanBody>{0} 想向你借 {1} 张{2}。</PPTE2_PlayerLoanBody>
+  <PPTE2_PlayerLoanRequestMsg>{0} 想向你借 {1} 张{2}——在该囚犯的「囚犯饭票」菜单中批准或拒绝。</PPTE2_PlayerLoanRequestMsg>
   <PPTE2_PlayerLoanApprove>借出</PPTE2_PlayerLoanApprove>
   <PPTE2_PlayerLoanReject>拒绝</PPTE2_PlayerLoanReject>
   <PPTE2_PlayerLoanApproved>你借给 {0} {1} 张{2}。</PPTE2_PlayerLoanApproved>

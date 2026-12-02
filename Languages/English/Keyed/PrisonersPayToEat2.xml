@@ -48,6 +48,7 @@
   <PPTE2_LoanInterestPerOpinion>Interest reduction per opinion point (%): {0}</PPTE2_LoanInterestPerOpinion>
   <PPTE2_LoanInterestMin>Min interest: {0}</PPTE2_LoanInterestMin>
   <PPTE2_LoanInterestMax>Max interest: {0}</PPTE2_LoanInterestMax>
+  <PPTE2_LoanRepayKeepBalance>Repayment reserve (borrowers below this balance pause repayment, keeping meal money): {0}</PPTE2_LoanRepayKeepBalance>
   <PPTE2_RobberyCooldown>Robbery cooldown (days): {0}</PPTE2_RobberyCooldown>
   <PPTE2_RobberyHungerThreshold>Robbery hunger threshold (food below this): {0}</PPTE2_RobberyHungerThreshold>
   <PPTE2_RobberyTakePercent>Robbery take: {0}</PPTE2_RobberyTakePercent>
@@ -136,11 +137,16 @@
   <!-- Messages -->
   <PPTE2_MealOnCredit>{0} ate {1} on credit and now owes {2} {3}(s). Wages and other income will repay the debt first.</PPTE2_MealOnCredit>
   <PPTE2_NoTicketsBlocked>{0} couldn't eat: needs {1} {2}(s), only has {3}.</PPTE2_NoTicketsBlocked>
+  <PPTE2_MoteDebt>debt +{0}</PPTE2_MoteDebt>
+  <PPTE2_AlertPrisonerNoFood>Prisoners can't afford food</PPTE2_AlertPrisonerNoFood>
+  <PPTE2_AlertPrisonerNoFoodDesc>These prisoners are hungry but cannot afford even the cheapest food available (meal credit is disabled). Give them tickets, set up an income source, or enable meal credit in the mod settings.</PPTE2_AlertPrisonerNoFoodDesc>
   <PPTE2_LoanMade>{0} borrowed {2} {3}(s) from {1} (interest {4}%).</PPTE2_LoanMade>
+  <PPTE2_LoanRefusedMsg>{1} refused to lend {0} any tickets.</PPTE2_LoanRefusedMsg>
   <PPTE2_LoanRepaidMsg>{0} repaid the loan of {2} {3}(s) borrowed from {1}.</PPTE2_LoanRepaidMsg>
   <PPTE2_LoanDefaultedMsg>{0}'s loan went bad — {1} lost {2} {3}(s).</PPTE2_LoanDefaultedMsg>
   <PPTE2_PlayerLoanTitle>Loan request</PPTE2_PlayerLoanTitle>
   <PPTE2_PlayerLoanBody>{0} wants to borrow {1} {2}(s) from you.</PPTE2_PlayerLoanBody>
+  <PPTE2_PlayerLoanRequestMsg>{0} wants to borrow {1} {2}(s) from you — approve or refuse in that prisoner's "Prisoner tickets" menu.</PPTE2_PlayerLoanRequestMsg>
   <PPTE2_PlayerLoanApprove>Lend</PPTE2_PlayerLoanApprove>
   <PPTE2_PlayerLoanReject>Reject</PPTE2_PlayerLoanReject>
   <PPTE2_PlayerLoanApproved>You lent {0} {1} {2}(s).</PPTE2_PlayerLoanApproved>

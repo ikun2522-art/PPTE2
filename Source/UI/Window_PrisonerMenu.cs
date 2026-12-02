@@ -66,9 +66,45 @@ namespace PrisonersPayToEat2
             list.Gap(38f);
 
             DrawOrganSection(list, mgr, inRect);
+            DrawPlayerLoanSection(list, mgr, inRect);
             DrawRansomSection(list, mgr, inRect);
 
             list.End();
+        }
+
+        /// <summary>
+        /// 囚犯请求向玩家借款时的批准/拒绝区（请求由 PrisonerSocialTicker 发起，
+        /// v2.4.2 起不再弹强制暂停窗口，改为在菜单里逐笔处理）。没有待处理请求时不占位。
+        /// </summary>
+        private void DrawPlayerLoanSection(Listing_Standard list, PrisonersPayToEat2Manager mgr, Rect inRect)
+        {
+            var d = mgr.DataFor(_prisoner);
+            if (!d.playerLoanRequested) return;
+
+            GUI.color = new Color(0.85f, 0.85f, 0.75f);
+            list.Label("PPTE2_PlayerLoanTitle".Translate());
+            GUI.color = Color.white;
+            list.Gap(4f);
+
+            GUI.color = new Color(1f, 0.85f, 0.45f);
+            list.Label("PPTE2_PlayerLoanBody".Translate(
+                _prisoner.LabelShortCap,
+                mgr.PlayerLoanAmountFor(_prisoner).ToString("0.##"),
+                PPTEName.Ticket));
+            GUI.color = Color.white;
+            list.Gap(6f);
+
+            float bw = (inRect.width - 8f) / 2f;
+            float by = list.CurHeight;
+            if (Widgets.ButtonText(new Rect(inRect.x, by, bw - 4f, 30f), "PPTE2_PlayerLoanApprove".Translate()))
+            {
+                mgr.ApprovePlayerLoan(_prisoner);
+            }
+            if (Widgets.ButtonText(new Rect(inRect.x + bw, by, bw - 4f, 30f), "PPTE2_PlayerLoanReject".Translate()))
+            {
+                mgr.RejectPlayerLoan(_prisoner);
+            }
+            list.Gap(36f);
         }
 
         /// <summary>

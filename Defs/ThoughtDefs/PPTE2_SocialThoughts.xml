@@ -168,4 +168,19 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- 借款被拒（v2.4.2：贷方对借方好感为负时可拒绝出借）：借方心情减益 -->
+  <ThoughtDef>
+    <defName>PPTE2_LoanRefused</defName>
+    <label>loan refused</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stages>
+      <li>
+        <label>loan refused</label>
+        <description>I asked to borrow some tickets and got turned down. So much for solidarity.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

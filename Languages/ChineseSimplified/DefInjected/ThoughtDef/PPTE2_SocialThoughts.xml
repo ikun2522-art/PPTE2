@@ -33,4 +33,7 @@
   <PPTE2_RobberyDefended.label>打退抢劫者</PPTE2_RobberyDefended.label>
   <PPTE2_RobberyDefended.stages.0.label>打退抢劫者</PPTE2_RobberyDefended.stages.0.label>
   <PPTE2_RobberyDefended.stages.0.description>我打退了想抢劫我的家伙，他不会再敢来了。</PPTE2_RobberyDefended.stages.0.description>
+  <PPTE2_LoanRefused.label>借款被拒</PPTE2_LoanRefused.label>
+  <PPTE2_LoanRefused.stages.0.label>借款被拒</PPTE2_LoanRefused.stages.0.label>
+  <PPTE2_LoanRefused.stages.0.description>我想借点饭票被拒绝了，人心不古。</PPTE2_LoanRefused.stages.0.description>
 </LanguageData>

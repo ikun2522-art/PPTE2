@@ -20,10 +20,8 @@ namespace PrisonersPayToEat2
         private const int FightTimeoutTicks = 30000;   // 打架最长 0.5 天，超时取消
         private const int BadLoanSweepInterval = 60000; // 每天清扫一次坏账
 
-        // 各行为的发起冷却（Transient，不存档；记录上次发起时的 TicksGame）
-        private static readonly Dictionary<int, int> lastLoanAttempt = new Dictionary<int, int>();
-        private static readonly Dictionary<int, int> lastRobAttempt = new Dictionary<int, int>();
-        private static readonly Dictionary<int, int> lastBegAttempt = new Dictionary<int, int>();
+        // 各行为的发起冷却已存档到 PrisonerTicketData（lastLoanAttemptTick 等，
+        // v2.4.2 起读档不再重置冷却），这里不再保留进程级冷却表。
 
         // 进行中的抢劫打架
         private class ActiveFight
@@ -36,15 +34,12 @@ namespace PrisonersPayToEat2
         private static readonly List<ActiveFight> fights = new List<ActiveFight>();
 
         /// <summary>
-        /// 清空进程级缓存状态。这些表以 thingIDNumber 为键且不随存档保存，而读档不会重载
-        /// 程序集，所以换存档时必须清掉：否则上一局的"进行中打架"会在新存档里被补结算，
-        /// 冷却/提示节流也会错误继承。
+        /// 清空进程级缓存状态。「进行中的打架」以 thingIDNumber 为键且不随存档保存，而读档不会
+        /// 重载程序集，所以换存档时必须清掉：否则上一局的打架会在新存档里被补结算。
+        /// （行为冷却已改存 PrisonerTicketData 随档保存，无需清理。）
         /// </summary>
         public static void ResetTransientState()
         {
-            lastLoanAttempt.Clear();
-            lastRobAttempt.Clear();
-            lastBegAttempt.Clear();
             fights.Clear();
         }
 
@@ -82,12 +77,11 @@ namespace PrisonersPayToEat2
 
         // ================= 通用 =================
 
-        private static bool CooldownReady(Dictionary<int, int> dict, int id, int now, float cooldownDays)
+        /// <summary>冷却是否到期（冷却存于 PrisonerTicketData 随档保存；lastTick &lt; 0 = 从未发起）。</summary>
+        private static bool CooldownReady(int lastTick, int now, float cooldownDays)
         {
-            return !dict.TryGetValue(id, out int last) || (now - last) >= (int)(cooldownDays * 60000f);
+            return lastTick < 0 || (now - lastTick) >= (int)(cooldownDays * 60000f);
         }
-
-        private static void Mark(Dictionary<int, int> dict, int id, int now) => dict[id] = now;
 
         /// <summary>选一个同地图的囚犯目标：按分数选最高的（分数越高越可能被选中）。</summary>
         private static Pawn PickTarget(Pawn self, Map map, System.Func<Pawn, float> score)
@@ -116,12 +110,13 @@ namespace PrisonersPayToEat2
         {
             var s = PrisonersPayToEat2Mod.Settings;
             if (!mgr.FeatureAllowed(beggar, SocialFeatureKind.Begging)) return;
-            if (!CooldownReady(lastBegAttempt, beggar.thingIDNumber, now, s.beggingCooldownDays)) return;
+            var data = mgr.DataFor(beggar);
+            if (!CooldownReady(data.lastBegAttemptTick, now, s.beggingCooldownDays)) return;
             if (mgr.AvailableBalance(beggar) >= s.loanTriggerBalance) return; // 不穷不讨（儿童可算上父母代付）
             // 需要有点"惨"：饿或心情差
             if (beggar.needs?.food != null && beggar.needs.food.CurLevel > 0.5f
                 && (beggar.needs.mood == null || beggar.needs.mood.CurLevel > 0.4f)) return;
-            Mark(lastBegAttempt, beggar.thingIDNumber, now);
+            data.lastBegAttemptTick = now;
 
             // 目标：偏向对我好感度高 + 有余额的囚犯
             var target = PickTarget(beggar, beggar.Map,
@@ -159,10 +154,11 @@ namespace PrisonersPayToEat2
         {
             var s = PrisonersPayToEat2Mod.Settings;
             if (!mgr.FeatureAllowed(borrower, SocialFeatureKind.Loan)) return;
-            if (!CooldownReady(lastLoanAttempt, borrower.thingIDNumber, now, s.loanCooldownDays)) return;
+            var data = mgr.DataFor(borrower);
+            if (!CooldownReady(data.lastLoanAttemptTick, now, s.loanCooldownDays)) return;
             if (mgr.AvailableBalance(borrower) >= s.loanTriggerBalance) return;
             if (mgr.HasOutstandingLoans(borrower)) return; // 已有借款不能再借，防止债务链
-            Mark(lastLoanAttempt, borrower.thingIDNumber, now);
+            data.lastLoanAttemptTick = now;
 
             // 找贷方：余额充裕（>=3 倍触发线）、对我好感度高者优先
             float lenderMin = s.loanTriggerBalance * 3f;
@@ -173,11 +169,29 @@ namespace PrisonersPayToEat2
                 return other.relations.OpinionOf(borrower) + Rand.Range(0f, 40f);
             });
 
+            // 贷方对借方好感为负时有概率拒绝出借（越讨厌越不肯借，利息再高也怕收不回），
+            // 拒绝后回退到"向玩家借款"路径（若开启）。
+            if (lender != null)
+            {
+                float opinionOfBorrower = lender.relations.OpinionOf(borrower);
+                if (opinionOfBorrower < 0f
+                    && Rand.Chance(Mathf.Clamp01(0.25f - opinionOfBorrower * 0.01f)))
+                {
+                    GainThought(borrower, "PPTE2_LoanRefused", lender);
+                    Messages.Message("PPTE2_LoanRefusedMsg".Translate(
+                            borrower.LabelShortCap, lender.LabelShortCap),
+                        borrower, MessageTypeDefOf.NeutralEvent);
+                    if (s.logVerbose)
+                        Log.Message($"[PPTE2] {lender.LabelShortCap} refused to lend to {borrower.LabelShortCap} (opinion={opinionOfBorrower:0}).");
+                    lender = null;
+                }
+            }
+
             if (lender == null)
             {
-                // 没有囚犯愿意借 → 向玩家借（开关开启时逐笔弹窗批准）
+                // 没有囚犯愿意借 → 向玩家借（开关开启时在「囚犯饭票」菜单里逐笔批准，不弹窗打断游戏）
                 if (s.allowPlayerLoans && !borrower.InMentalState)
-                    Find.WindowStack.Add(new Dialog_LoanRequest(borrower));
+                    mgr.RequestPlayerLoan(borrower);
                 return;
             }
 
@@ -200,11 +214,12 @@ namespace PrisonersPayToEat2
         {
             var s = PrisonersPayToEat2Mod.Settings;
             if (!mgr.FeatureAllowed(robber, SocialFeatureKind.Robbery)) return;
-            if (!CooldownReady(lastRobAttempt, robber.thingIDNumber, now, s.robberyCooldownDays)) return;
+            var data = mgr.DataFor(robber);
+            if (!CooldownReady(data.lastRobAttemptTick, now, s.robberyCooldownDays)) return;
             if (mgr.AvailableBalance(robber) >= s.loanTriggerBalance) return; // 有钱不抢（儿童可算上父母代付）
             if (robber.needs?.food == null || robber.needs.food.CurLevel >= s.robberyHungerThreshold) return; // 不够饿不抢
             if (robber.needs?.mood != null && robber.needs.mood.CurLevel > 0.35f) return; // 心情好不抢（低频）
-            Mark(lastRobAttempt, robber.thingIDNumber, now);
+            data.lastRobAttemptTick = now;
 
             // 目标：有票 + 格斗弱 + 无暴力（更好欺负）优先
             // 分数 = 余额加成 - 格斗等级 + 无暴力加成 + 随机

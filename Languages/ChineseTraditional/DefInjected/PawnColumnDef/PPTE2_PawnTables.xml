@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ColWorkToggle.label>工作</PPTE2_ColWorkToggle.label>
+  <PPTE2_ColWorkToggle.headerTip>是否強制該囚犯工作賺取飯票。</PPTE2_ColWorkToggle.headerTip>
+  <PPTE2_ColMotivation.label>動機</PPTE2_ColMotivation.label>
+  <PPTE2_ColMotivation.headerTip>囚犯的工作動機。無人看管、挨餓的囚犯動機下降；動機過低會拒絕工作。</PPTE2_ColMotivation.headerTip>
+  <PPTE2_ColBalance.label>餘額</PPTE2_ColBalance.label>
+  <PPTE2_ColBalance.headerTip>飯票餘額。點擊開啟囚犯選單。</PPTE2_ColBalance.headerTip>
+  <PPTE2_ColWorkStatus.label>狀態</PPTE2_ColWorkStatus.label>
+  <PPTE2_ColWorkStatus.headerTip>該囚犯目前正在做的事情。</PPTE2_ColWorkStatus.headerTip>
+  <PPTE2_ColPrisonerArea.label>活動區</PPTE2_ColPrisonerArea.label>
+  <PPTE2_ColPrisonerArea.headerTip>限制該囚犯可活動和工作的範圍。</PPTE2_ColPrisonerArea.headerTip>
+</LanguageData>

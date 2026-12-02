@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- 設定 -->
+  <PPTE2_SettingsCategory>囚犯付費吃飯2</PPTE2_SettingsCategory>
+  <PPTE2_TabGeneral>通用設定</PPTE2_TabGeneral>
+  <PPTE2_TabWorkWages>按工種飯票</PPTE2_TabWorkWages>
+  <PPTE2_TabFoodPrices>食物價格</PPTE2_TabFoodPrices>
+  <PPTE2_SectionGeneral>通用設定</PPTE2_SectionGeneral>
+  <PPTE2_SectionFoodPrices>自訂食物價格</PPTE2_SectionFoodPrices>
+  <PPTE2_Search>搜尋</PPTE2_Search>
+  <PPTE2_ResetSearch>重設</PPTE2_ResetSearch>
+  <PPTE2_ClearAllFoodPrices>清空全部覆寫</PPTE2_ClearAllFoodPrices>
+  <PPTE2_HdrFoodName>食物</PPTE2_HdrFoodName>
+  <PPTE2_HdrBaseMarketValue>基礎市價</PPTE2_HdrBaseMarketValue>
+  <PPTE2_HdrCustomPrice>價格（飯票）</PPTE2_HdrCustomPrice>
+  <PPTE2_EnableOrganHarvest>啟用器官販賣</PPTE2_EnableOrganHarvest>
+  <PPTE2_FoodMul>全域食物價格倍率：{0}</PPTE2_FoodMul>
+  <PPTE2_WageMul>全域工資倍率：{0}</PPTE2_WageMul>
+  <PPTE2_DefaultWagePerHour>預設每小時飯票：{0}</PPTE2_DefaultWagePerHour>
+  <PPTE2_SectionWorkTypeWages>按工種設定每小時飯票</PPTE2_SectionWorkTypeWages>
+  <PPTE2_WorkTypeWagesHint>留空使用預設值。工種是否允許由 Prison Labor 控制。按量按完成量計費：生產台按批次、採礦按礦脈、建造按建築、種植/砍伐/播種按株、搬運按次、清潔按塊、研究按科技（多人按貢獻分），其他工種（含其他 MOD 新增）按完成一次工作計費。</PPTE2_WorkTypeWagesHint>
+  <PPTE2_ResetWorkTypeWages>全部重設</PPTE2_ResetWorkTypeWages>
+  <PPTE2_FillWorkTypeWages>填入預設</PPTE2_FillWorkTypeWages>
+  <PPTE2_EnablePieceRate>啟用按量計費</PPTE2_EnablePieceRate>
+  <PPTE2_HdrWorkType>工種</PPTE2_HdrWorkType>
+  <PPTE2_HdrMode>計費方式</PPTE2_HdrMode>
+  <PPTE2_HdrHourlyWage>按時工資</PPTE2_HdrHourlyWage>
+  <PPTE2_HdrPieceWage>按量單價</PPTE2_HdrPieceWage>
+  <PPTE2_ModePerHour>按時</PPTE2_ModePerHour>
+  <PPTE2_ModePerItem>按量</PPTE2_ModePerItem>
+  <PPTE2_WageModeLabel>工資計費方式：</PPTE2_WageModeLabel>
+  <PPTE2_WageModeFollow>跟隨全域</PPTE2_WageModeFollow>
+  <PPTE2_SilverRate>每銀幣價值可換飯票數：{0}</PPTE2_SilverRate>
+  <PPTE2_StartingTickets>新囚犯初始飯票數：{0}</PPTE2_StartingTickets>
+  <PPTE2_IgnoreRiot>精神崩潰 / 越獄期間跳過飯票檢查</PPTE2_IgnoreRiot>
+  <PPTE2_AllowMealDebt>允許賒帳吃飯（餘額可為負，工資等收入優先還債）</PPTE2_AllowMealDebt>
+  <PPTE2_TabSocial>囚犯社會</PPTE2_TabSocial>
+  <PPTE2_EnableLoans>啟用借款</PPTE2_EnableLoans>
+  <PPTE2_EnableRobbery>啟用搶劫</PPTE2_EnableRobbery>
+  <PPTE2_EnableBegging>啟用乞討</PPTE2_EnableBegging>
+  <PPTE2_AllowPlayerLoans>允許囚犯向玩家借款（逐筆批准）</PPTE2_AllowPlayerLoans>
+  <PPTE2_BadDebtPenalty>壞帳時貸方心情減益</PPTE2_BadDebtPenalty>
+  <PPTE2_LoanTriggerBalance>借款觸發餘額（低於此值會借/討/搶）：{0}</PPTE2_LoanTriggerBalance>
+  <PPTE2_LoanCooldown>借款冷卻（天）：{0}</PPTE2_LoanCooldown>
+  <PPTE2_MaxLoanAmount>單次借款上限：{0}</PPTE2_MaxLoanAmount>
+  <PPTE2_LoanInterestBase>基準利率（好感度 0）：{0}</PPTE2_LoanInterestBase>
+  <PPTE2_LoanInterestPerOpinion>每點好感度降低利率（%）：{0}</PPTE2_LoanInterestPerOpinion>
+  <PPTE2_LoanInterestMin>最低利率：{0}</PPTE2_LoanInterestMin>
+  <PPTE2_LoanInterestMax>最高利率：{0}</PPTE2_LoanInterestMax>
+  <PPTE2_LoanRepayKeepBalance>還款保留底金（借方餘額低於此值時暫停還貸，留出飯錢）：{0}</PPTE2_LoanRepayKeepBalance>
+  <PPTE2_RobberyCooldown>搶劫冷卻（天）：{0}</PPTE2_RobberyCooldown>
+  <PPTE2_RobberyHungerThreshold>搶劫飢餓閾值（食物水平低於此值才考慮搶）：{0}</PPTE2_RobberyHungerThreshold>
+  <PPTE2_RobberyTakePercent>搶奪比例：{0}</PPTE2_RobberyTakePercent>
+  <PPTE2_BeggingCooldown>乞討冷卻（天）：{0}</PPTE2_BeggingCooldown>
+  <PPTE2_BeggingAmountMin>乞討最少票數：{0}</PPTE2_BeggingAmountMin>
+  <PPTE2_BeggingAmountMax>乞討最多票數：{0}</PPTE2_BeggingAmountMax>
+  <PPTE2_BeggingChanceBase>乞討成功率基準：{0}</PPTE2_BeggingChanceBase>
+  <PPTE2_BeggingChancePerOpinion>每點好感度成功率加成（%）：{0}</PPTE2_BeggingChancePerOpinion>
+  <PPTE2_SocialHint>囚犯會在吃不起飯時按自身狀態發起這些行為。搶劫為真實近戰，可能致死！每個囚犯可在「配置囚犯」視窗中單獨允許/禁止。</PPTE2_SocialHint>
+  <PPTE2_VerboseLog>詳細日誌</PPTE2_VerboseLog>
+  <PPTE2_TicketDefaultName>飯票</PPTE2_TicketDefaultName>
+  <PPTE2_TicketDefaultUnit>張</PPTE2_TicketDefaultUnit>
+  <PPTE2_BalanceCardTitleFormat>{0}餘額</PPTE2_BalanceCardTitleFormat>
+  <PPTE2_TicketNameLabel>飯票名稱：</PPTE2_TicketNameLabel>
+  <PPTE2_TicketNamePreview>目前飯票名稱：{0}</PPTE2_TicketNamePreview>
+  <PPTE2_EnableRansom>啟用囚犯贖身</PPTE2_EnableRansom>
+  <PPTE2_RansomTicketCost>贖身所需飯票：{0}</PPTE2_RansomTicketCost>
+  <PPTE2_RansomMinDays>最短囚禁天數：{0}</PPTE2_RansomMinDays>
+  <PPTE2_RansomHint>囚犯存夠飯票且囚禁足夠時間後，有一定機率提出贖身請求；需玩家同意後才自動釋放，並扣除對應飯票。可在「配置囚犯」視窗為單個囚犯單獨設定。</PPTE2_RansomHint>
+  <PPTE2_EnableChildParentPay>允許兒童囚犯使用父母飯票</PPTE2_EnableChildParentPay>
+  <PPTE2_ChildPayModeLabel>兒童扣費方式：</PPTE2_ChildPayModeLabel>
+  <PPTE2_ChildPayModeOwnFirst>先自己</PPTE2_ChildPayModeOwnFirst>
+  <PPTE2_ChildPayModeParentFirst>先父母</PPTE2_ChildPayModeParentFirst>
+  <PPTE2_ChildPayModeMerged>合併錢包</PPTE2_ChildPayModeMerged>
+  <PPTE2_ChildPayHint>兒童囚犯吃飯時，費用可由在押的父母代付（需 Biotech 兒童）。「先自己 / 先父母」決定扣費順序，「合併錢包」將家庭視為一個帳戶並顯示合計餘額。可在「配置囚犯」視窗對單個兒童允許/禁止。</PPTE2_ChildPayHint>
+
+  <!-- 選中 / Gizmo -->
+  <PPTE2_GizmoMenu>囚犯飯票</PPTE2_GizmoMenu>
+  <PPTE2_GizmoMenuDesc>管理該囚犯的飯票（發放/扣除）、個人配置與贖身。</PPTE2_GizmoMenuDesc>
+
+  <!-- Dialog_GiveTickets -->
+  <PPTE2_GiveDialogTitle>發放{0}</PPTE2_GiveDialogTitle>
+  <PPTE2_TakeDialogTitle>扣除{0}</PPTE2_TakeDialogTitle>
+  <PPTE2_CurrentBalance>目前餘額：{0}</PPTE2_CurrentBalance>
+  <PPTE2_InvalidNumber>請輸入大於 0 的數字（支援小數）。</PPTE2_InvalidNumber>
+  <PPTE2_GaveTickets>已給 {0} 發放 {1} 個{2}。</PPTE2_GaveTickets>
+  <PPTE2_TookTickets>已從 {0} 扣除 {1} 個{2}。</PPTE2_TookTickets>
+
+  <!-- Window_PrisonerConfig -->
+  <PPTE2_BalanceLabel>{1}餘額：{0}</PPTE2_BalanceLabel>
+  <PPTE2_FoodMulLabel>個人食物價格倍率：{0}</PPTE2_FoodMulLabel>
+  <PPTE2_WageMulLabel>個人工資倍率：{0}</PPTE2_WageMulLabel>
+  <PPTE2_OverrideOrganHarvest>覆寫全域器官販賣設定</PPTE2_OverrideOrganHarvest>
+  <PPTE2_AllowOrganHarvest>允許該囚犯販賣器官</PPTE2_AllowOrganHarvest>
+  <PPTE2_GlobalSetting>目前使用全域設定：{0}</PPTE2_GlobalSetting>
+  <PPTE2_Enabled>已啟用</PPTE2_Enabled>
+  <PPTE2_Disabled>已停用</PPTE2_Disabled>
+  <PPTE2_ResetDefaults>恢復預設值</PPTE2_ResetDefaults>
+  <PPTE2_SocialSettingsTitle>囚犯社會行為</PPTE2_SocialSettingsTitle>
+  <PPTE2_FeatureLoan>借款</PPTE2_FeatureLoan>
+  <PPTE2_FeatureRobbery>搶劫</PPTE2_FeatureRobbery>
+  <PPTE2_FeatureBegging>乞討</PPTE2_FeatureBegging>
+  <PPTE2_SocialFollow>跟隨全域</PPTE2_SocialFollow>
+  <PPTE2_SocialAllow>允許</PPTE2_SocialAllow>
+  <PPTE2_SocialDeny>禁止</PPTE2_SocialDeny>
+  <PPTE2_ChildPayTitle>父母代付（僅兒童）</PPTE2_ChildPayTitle>
+  <PPTE2_FeatureChildPay>父母代付</PPTE2_FeatureChildPay>
+  <PPTE2_RansomOverrideTitle>贖身設定（0 = 跟隨全域）</PPTE2_RansomOverrideTitle>
+  <PPTE2_RansomTicketOverrideLabel>贖身所需飯票：</PPTE2_RansomTicketOverrideLabel>
+  <PPTE2_RansomMinDaysOverrideLabel>最短囚禁天數：</PPTE2_RansomMinDaysOverrideLabel>
+  <PPTE2_RansomEffective>目前生效：{0} 張飯票 / {1} 天</PPTE2_RansomEffective>
+
+  <!-- Window_PrisonerMenu -->
+  <PPTE2_MenuGive>發放飯票</PPTE2_MenuGive>
+  <PPTE2_MenuTake>扣除飯票</PPTE2_MenuTake>
+  <PPTE2_MenuConfig>配置囚犯</PPTE2_MenuConfig>
+  <PPTE2_RansomTitle>贖身</PPTE2_RansomTitle>
+  <PPTE2_RansomDisabledGlobal>贖身功能已關閉（可在 MOD 設定中開啟）。</PPTE2_RansomDisabledGlobal>
+  <PPTE2_RansomNeedTickets>贖身所需：{0} 張（目前 {1} 張）</PPTE2_RansomNeedTickets>
+  <PPTE2_RansomNeedTime>最短囚禁：{0} 天（已囚禁 {1} 天）</PPTE2_RansomNeedTime>
+  <PPTE2_RansomRequestPending>{0} 請求用 {1} 張{2}贖身，等待你的許可！</PPTE2_RansomRequestPending>
+  <PPTE2_RansomApprove>同意贖身</PPTE2_RansomApprove>
+  <PPTE2_RansomReject>拒絕請求</PPTE2_RansomReject>
+  <PPTE2_RansomEligibleWait>已滿足贖身條件，等待囚犯提出請求…</PPTE2_RansomEligibleWait>
+  <PPTE2_RansomNotEligible>尚未滿足贖身條件。</PPTE2_RansomNotEligible>
+  <PPTE2_RansomCooldown>請求被拒絕，需等待 {0} 天才能再次提出。</PPTE2_RansomCooldown>
+
+  <!-- 健康狀態（Hediff） -->
+  <PPTE2_HediffLabel>{1}：{0}</PPTE2_HediffLabel>
+  <PPTE2_HediffLabel_Debt>{1}欠款：{0} {2}</PPTE2_HediffLabel_Debt>
+  <PPTE2_HediffTip_Balance>{1}餘額：{0} {2}</PPTE2_HediffTip_Balance>
+  <PPTE2_HediffTip_Debt>欠 {0} {2}{1}。工資等收入將優先償還欠款。</PPTE2_HediffTip_Debt>
+  <PPTE2_HediffTip_ParentSupport>父母可代付 {0} 張{1}（{2}）</PPTE2_HediffTip_ParentSupport>
+  <PPTE2_HediffTip_MergedPool>家庭合併飯票：{0} 張{1}</PPTE2_HediffTip_MergedPool>
+
+  <!-- 訊息 -->
+  <PPTE2_MealOnCredit>{0} 賒帳吃了{1}，欠 {2} 張{3}。工資等收入將優先還債。</PPTE2_MealOnCredit>
+  <PPTE2_NoTicketsBlocked>{0} 因缺少 {1} 張{2}（僅有 {3} 張）未能進食。</PPTE2_NoTicketsBlocked>
+  <PPTE2_MoteDebt>欠款 +{0}</PPTE2_MoteDebt>
+  <PPTE2_AlertPrisonerNoFood>囚犯吃不起飯</PPTE2_AlertPrisonerNoFood>
+  <PPTE2_AlertPrisonerNoFoodDesc>以下囚犯已經飢餓，但餘額連最便宜的食物也買不起（賒帳已關閉）。給他們發放飯票、安排收入來源，或在 MOD 設定中開啟賒帳。</PPTE2_AlertPrisonerNoFoodDesc>
+  <PPTE2_LoanMade>{0} 向 {1} 借了 {2} 張{3}（利率 {4}%）。</PPTE2_LoanMade>
+  <PPTE2_LoanRefusedMsg>{1} 拒絕借錢給 {0}。</PPTE2_LoanRefusedMsg>
+  <PPTE2_LoanRepaidMsg>{0} 還清了向 {1} 借的 {2} 張{3}。</PPTE2_LoanRepaidMsg>
+  <PPTE2_LoanDefaultedMsg>{0} 的借款成了壞帳，{1} 損失 {2} 張{3}。</PPTE2_LoanDefaultedMsg>
+  <PPTE2_PlayerLoanTitle>借款請求</PPTE2_PlayerLoanTitle>
+  <PPTE2_PlayerLoanBody>{0} 想向你借 {1} 張{2}。</PPTE2_PlayerLoanBody>
+  <PPTE2_PlayerLoanRequestMsg>{0} 想向你借 {1} 張{2}——在該囚犯的「囚犯飯票」選單中批准或拒絕。</PPTE2_PlayerLoanRequestMsg>
+  <PPTE2_PlayerLoanApprove>借出</PPTE2_PlayerLoanApprove>
+  <PPTE2_PlayerLoanReject>拒絕</PPTE2_PlayerLoanReject>
+  <PPTE2_PlayerLoanApproved>你借給 {0} {1} 張{2}。</PPTE2_PlayerLoanApproved>
+  <PPTE2_PlayerLoanRejected>你拒絕了 {0} 的借款請求。</PPTE2_PlayerLoanRejected>
+  <PPTE2_BegSuccess>{0} 向 {1} 討到了 {2} 張{3}。</PPTE2_BegSuccess>
+  <PPTE2_RobberySuccessMsg>{0} 打倒了 {1}，搶走了 {2} 張{3}！</PPTE2_RobberySuccessMsg>
+  <PPTE2_RobberyFailedMsg>{0} 搶劫 {1} 失敗，反被揍了一頓。</PPTE2_RobberyFailedMsg>
+  <PPTE2_OwesLabel>未還借款：{0} 張{1}</PPTE2_OwesLabel>
+  <PPTE2_ParentPayLine>父母可代付：{0} 張{1}</PPTE2_ParentPayLine>
+  <PPTE2_RansomHasDebt>存在未還清的借款，無法贖身。</PPTE2_RansomHasDebt>
+  <PPTE2_OrganSold>{0} 出賣了一顆 {1}，換得 {2} 個{3}。</PPTE2_OrganSold>
+  <PPTE2_RansomRequestMsg>{0} 表示願意用 {1} 張{2}贖身，等待你的許可。</PPTE2_RansomRequestMsg>
+  <PPTE2_RansomApproved>{0} 用 {1} 張{2}成功贖身，已獲釋放！</PPTE2_RansomApproved>
+  <PPTE2_RansomRejected>你拒絕了 {0} 的贖身請求。</PPTE2_RansomRejected>
+  <PPTE2_RansomNoLongerEligible>{0} 已不滿足贖身條件，請求失效。</PPTE2_RansomNoLongerEligible>
+
+  <!-- 囚犯主動賣器官換飯票 -->
+  <PPTE2_OrganSaleTitle>器官換飯</PPTE2_OrganSaleTitle>
+  <PPTE2_OrganSaleRequestMsg>{0} 快餓死了，願意賣掉自己的{1}換{2}，等待你的許可。</PPTE2_OrganSaleRequestMsg>
+  <PPTE2_OrganSaleRequestPending>{0} 請求賣掉{1}換取{2}。批准後將安排手術。</PPTE2_OrganSaleRequestPending>
+  <PPTE2_OrganSaleApprove>批准</PPTE2_OrganSaleApprove>
+  <PPTE2_OrganSaleReject>拒絕</PPTE2_OrganSaleReject>
+  <PPTE2_OrganSaleApproved>你批准了 {0} 的請求，已為其安排摘取{1}的手術（換取{2}）。</PPTE2_OrganSaleApproved>
+  <PPTE2_OrganSaleRejected>你拒絕了 {0} 的賣器官請求。</PPTE2_OrganSaleRejected>
+  <PPTE2_OrganSaleNoLongerPossible>{0} 已無法進行該手術（器官已摘除或狀態改變），請求失效。</PPTE2_OrganSaleNoLongerPossible>
+
+  <!-- 內建囚犯勞工系統（v2.3+） -->
+  <PPTE2_TabPrisonWork>囚犯工作</PPTE2_TabPrisonWork>
+  <PPTE2_EnableBuiltinLabor>啟用內建囚犯勞工系統（未安裝 Prison Labor 時生效）</PPTE2_EnableBuiltinLabor>
+  <PPTE2_BuiltinLaborDisabledByPL>已偵測到 Prison Labor：內建勞工系統已停用，囚犯工作分配由 Prison Labor 管理。飯票工資結算不受影響。</PPTE2_BuiltinLaborDisabledByPL>
+  <PPTE2_PrisonerWorkDefaultOn>新囚犯預設強制工作</PPTE2_PrisonerWorkDefaultOn>
+  <PPTE2_EnableMotivation>啟用動機系統（無人看管/飢餓時動機下降，過低會怠工）</PPTE2_EnableMotivation>
+  <PPTE2_MotivationThreshold>怠工閾值（動機低於此值拒絕工作）：{0}</PPTE2_MotivationThreshold>
+  <PPTE2_AllowedWorkTypesTitle>允許囚犯從事的工種：</PPTE2_AllowedWorkTypesTitle>
+  <PPTE2_PrisonWorkHint>提示：看守、醫生、馴獸、滅火、狩獵等敏感/暴力工種永遠不會向囚犯開放。其他 MOD 新增的工種可在此勾選啟用，但不會顯示為「囚犯」分頁工作表的欄（優先級預設為正常）。改動會立即同步到所有在押囚犯。</PPTE2_PrisonWorkHint>
+  <PPTE2_SubTabOverview>總覽</PPTE2_SubTabOverview>
+  <PPTE2_SubTabWork>工作</PPTE2_SubTabWork>
+  <PPTE2_SubTabSchedule>日程</PPTE2_SubTabSchedule>
+  <PPTE2_SubTabAssign>分配</PPTE2_SubTabAssign>
+  <PPTE2_PrisonTabDisabledPL>已安裝 Prison Labor，內建勞工系統已停用。\n囚犯工作由 Prison Labor 管理。</PPTE2_PrisonTabDisabledPL>
+  <PPTE2_PrisonTabDisabledSetting>內建勞工系統已在 MOD 設定中關閉。</PPTE2_PrisonTabDisabledSetting>
+  <PPTE2_ColWorkToggleTip>強制該囚犯工作以賺取飯票（覆寫全域預設設定）。</PPTE2_ColWorkToggleTip>
+  <PPTE2_ColMotivationTip>動機：{0}。動機低於 {1} 時該囚犯拒絕工作。</PPTE2_ColMotivationTip>
+  <PPTE2_ColBalanceTip>{0}餘額。點擊開啟該囚犯的飯票選單。</PPTE2_ColBalanceTip>
+  <PPTE2_StatusIdle>閒置</PPTE2_StatusIdle>
+  <PPTE2_BillPrisonersOnly>僅囚犯</PPTE2_BillPrisonersOnly>
+  <PPTE2_BillColonistsOnly>僅殖民者與奴隸</PPTE2_BillColonistsOnly>
+  <PPTE2_LaborArea>囚犯勞作區</PPTE2_LaborArea>
+  <PPTE2_LaborAreaExpand>劃定囚犯勞作區</PPTE2_LaborAreaExpand>
+  <PPTE2_LaborAreaExpandDesc>劃定一片囚犯勞作區。殖民者不會在勞作區內工作，把活留給囚犯幹。</PPTE2_LaborAreaExpandDesc>
+  <PPTE2_LaborAreaClear>清除囚犯勞作區</PPTE2_LaborAreaClear>
+  <PPTE2_LaborAreaClearDesc>清除囚犯勞作區。</PPTE2_LaborAreaClearDesc>
+  <PPTE2_MotivationTip>無人看管或挨餓時動機下降；被看管、吃飽、領到工資時上升。動機低於 {0} 時囚犯拒絕工作。</PPTE2_MotivationTip>
+  <PPTE2_MotivationStatPart>囚犯動機 {0}</PPTE2_MotivationStatPart>
+  <PPTE2_WorkSettingsTitle>工作</PPTE2_WorkSettingsTitle>
+  <PPTE2_FeatureWork>強制工作</PPTE2_FeatureWork>
+
+  <!-- v2.3.1: 派系索要 -->
+  <PPTE2_TabRequest>派系索要</PPTE2_TabRequest>
+  <PPTE2_EnableFactionRequest>啟用派系索要（通訊台）</PPTE2_EnableFactionRequest>
+  <PPTE2_EnableCellAutoRequest>牢房內沒錢的囚犯自動向派系索要</PPTE2_EnableCellAutoRequest>
+  <PPTE2_RequestSilverMinFactor>索要範圍下限（×囚犯價值）：{0}</PPTE2_RequestSilverMinFactor>
+  <PPTE2_RequestSilverMaxFactor>索要範圍上限（×囚犯價值）：{0}</PPTE2_RequestSilverMaxFactor>
+  <PPTE2_RequestBaseChance>基礎成功率：{0}</PPTE2_RequestBaseChance>
+  <PPTE2_RequestChancePerSocial>每點社交技能加成：+{0}%</PPTE2_RequestChancePerSocial>
+  <PPTE2_RequestChancePerValue>囚犯每萬點價值加成：+{0}%</PPTE2_RequestChancePerValue>
+  <PPTE2_RequestAmountPenalty>拉滿索要的成功懲罰：-{0}</PPTE2_RequestAmountPenalty>
+  <PPTE2_RequestCooldownDays>每囚犯索要冷卻（天）：{0}</PPTE2_RequestCooldownDays>
+  <PPTE2_RequestTriggerBalance>自動索要觸發餘額：{0}</PPTE2_RequestTriggerBalance>
+  <PPTE2_RequestHint>殖民者或奴隸右鍵通訊台可為囚犯向其所屬派系索要生活費。成功後白銀會空投到通訊台附近，囚犯同時獲得等額{0}（按銀換票匯率）。索要範圍與成功率按囚犯市場價值計算，打電話者的社交技能提高成功率；要得越多（佔上限比例越高）成功率越低。無論成敗，每名囚犯都有冷卻時間。把通訊台建在牢房裡，沒錢的囚犯會自己走過去索要。</PPTE2_RequestHint>
+  <PPTE2_RequestTicketsOption>為囚犯索要飯票…</PPTE2_RequestTicketsOption>
+  <PPTE2_RequestDialogTitle>為囚犯索要飯票</PPTE2_RequestDialogTitle>
+  <PPTE2_RequestSelectHint>在左側選擇一名囚犯</PPTE2_RequestSelectHint>
+  <PPTE2_RequestValue>市場價值：{0} 白銀</PPTE2_RequestValue>
+  <PPTE2_RequestRange>可索要範圍：{0} ~ {1} 白銀</PPTE2_RequestRange>
+  <PPTE2_RequestAmount>索要 {0} 白銀（折合 {1} {2}）</PPTE2_RequestAmount>
+  <PPTE2_RequestChance>成功率：{0}（社交 {1} 級）</PPTE2_RequestChance>
+  <PPTE2_RequestCooldown>冷卻中：剩餘約 {0} 天</PPTE2_RequestCooldown>
+  <PPTE2_RequestConfirm>打電話索要</PPTE2_RequestConfirm>
+  <PPTE2_RequestOnCooldownTag>（冷卻中）</PPTE2_RequestOnCooldownTag>
+  <PPTE2_RequestFailed>{0}的所屬派系（{1}）拒絕了索要 {2} 白銀的請求。</PPTE2_RequestFailed>
+  <PPTE2_RequestSucceededLetter>派系送來了生活費</PPTE2_RequestSucceededLetter>
+  <PPTE2_RequestSucceededText>{0}的所屬派系（{1}）答應了請求，空投來 {2} 白銀，{0}同時獲得 {3} {4}。</PPTE2_RequestSucceededText>
+
+  <!-- v2.3.1: 娛樂 -->
+  <PPTE2_TabJoyHygiene>娛樂與衛生</PPTE2_TabJoyHygiene>
+  <PPTE2_EnablePrisonerJoyNeed>啟用囚犯娛樂需求條</PPTE2_EnablePrisonerJoyNeed>
+  <PPTE2_EnableJoyFees>囚犯使用娛樂建築收費</PPTE2_EnableJoyFees>
+  <PPTE2_JoyFeePerUse>預設娛樂費（白銀/次）：{0}</PPTE2_JoyFeePerUse>
+  <PPTE2_CustomJoyFeesTitle>按建築單獨定價（白銀/次，留空用預設）</PPTE2_CustomJoyFeesTitle>
+  <PPTE2_JoyHint>囚犯使用娛樂建築時按次繳費：每累計娛樂滿 1 個遊戲小時計一次，被打斷按實際時長比例收費；費用按「白銀×匯率」折算為{0}。散步、冥想等不用建築的娛樂免費。賒帳開啟時付不起會欠帳；賒帳關閉時付不起就不去娛樂。娛樂需求條只用於展示與計費，不影響心情。</PPTE2_JoyHint>
+  <PPTE2_JoyOnCredit>{0} 娛樂時欠下 {1} {2}。</PPTE2_JoyOnCredit>
+  <PPTE2_JoyBlocked>{0} 付不起娛樂費（需要 {1} {2}，只有 {3}），沒有去娛樂。</PPTE2_JoyBlocked>
+
+  <!-- v2.3.1: 衛生 -->
+  <PPTE2_EnableHygieneFees>啟用衛生費（上廁所/洗澡按水電消耗收費）</PPTE2_EnableHygieneFees>
+  <PPTE2_WaterPricePerLiter>水費：每公升 {0} {1}</PPTE2_WaterPricePerLiter>
+  <PPTE2_PowerPricePerWd>電費：每 Wd {0} {1}</PPTE2_PowerPricePerWd>
+  <PPTE2_HygieneModMissing>未偵測到衛生與溫控模組（Dubs Bad Hygiene），以下設定不會生效。</PPTE2_HygieneModMissing>
+  <PPTE2_HygieneHint>僅在安裝衛生與溫控模組後生效：囚犯上廁所、洗澡按實際水電消耗繳納{0}。付不起的囚犯會被禁止使用——會一直憋尿直到憋不住，或忍著不洗；如果牢房活動區能夠到河流，仍可去河裡免費洗澡。衛生費不走賒帳。</PPTE2_HygieneHint>
+  <PPTE2_HygieneBlocked>{0} 付不起衛生費（需要 {1} {2}，只有 {3}），只能忍著。</PPTE2_HygieneBlocked>
+
+  <!-- v2.3.1: 免付費 -->
+  <PPTE2_FeeExemptTitle>免付費</PPTE2_FeeExemptTitle>
+  <PPTE2_FreeAllFood>吃任何食物免費</PPTE2_FreeAllFood>
+  <PPTE2_FreeJoyAll>所有囚犯免娛樂費</PPTE2_FreeJoyAll>
+  <PPTE2_FreeHygieneAll>所有囚犯免衛生費</PPTE2_FreeHygieneAll>
+  <PPTE2_FeeExemptHint>指定食物免費：在「食物價格」頁把對應食物（含屍體、營養膏）的「免費」勾上即可。每個囚犯還可以在「配置囚犯」視窗按類別設定免費/收費。</PPTE2_FeeExemptHint>
+  <PPTE2_HdrFree>免費</PPTE2_HdrFree>
+  <PPTE2_FeeFood>食物費</PPTE2_FeeFood>
+  <PPTE2_FeeJoy>娛樂費</PPTE2_FeeJoy>
+  <PPTE2_FeeHygiene>衛生費</PPTE2_FeeHygiene>
+
+</LanguageData>

@@ -54,7 +54,8 @@ namespace PrisonersPayToEat2
         public float loanInterestPerOpinion = 0.003f; // 每点好感度降低的利率
         public float loanInterestMin = 0f;
         public float loanInterestMax = 1f;
-        public bool allowPlayerLoans = false;         // 允许囚犯向玩家借（逐笔弹窗批准）
+        public float loanRepayKeepBalance = 10f;      // 还款保留底金：借方余额低于此值时暂停还贷（v2.4.2）
+        public bool allowPlayerLoans = false;         // 允许囚犯向玩家借（菜单内逐笔批准）
         public bool badDebtMoodPenalty = true;        // 坏账时贷方心情减益
 
         public bool enableRobbery = true;
@@ -142,6 +143,7 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref loanInterestPerOpinion, "loanInterestPerOpinion", 0.003f);
             Scribe_Values.Look(ref loanInterestMin, "loanInterestMin", 0f);
             Scribe_Values.Look(ref loanInterestMax, "loanInterestMax", 1f);
+            Scribe_Values.Look(ref loanRepayKeepBalance, "loanRepayKeepBalance", 10f);
             Scribe_Values.Look(ref allowPlayerLoans, "allowPlayerLoans", false);
             Scribe_Values.Look(ref badDebtMoodPenalty, "badDebtMoodPenalty", true);
             Scribe_Values.Look(ref enableRobbery, "enableRobbery", true);
@@ -313,8 +315,8 @@ namespace PrisonersPayToEat2
 
         private void DrawSocialTab(Rect rect)
         {
-            // Content: 5 checkboxes * 30 + 15 sliders * 54 + auto-height hint = ~1050
-            var view = new Rect(0f, 0f, rect.width - 20f, 1150f);
+            // Content: 5 checkboxes * 30 + 16 sliders * 54 + auto-height hint = ~1200
+            var view = new Rect(0f, 0f, rect.width - 20f, 1220f);
             Widgets.BeginScrollView(rect, ref _socialScroll, view);
 
             float colW = (view.width - 40f) / 2f;
@@ -343,6 +345,8 @@ namespace PrisonersPayToEat2
                 ref loanInterestMin, 0f, 1f);
             DrawSliderRow(0f, ref ly, colW, "PPTE2_LoanInterestMax".Translate(loanInterestMax.ToString("0%")),
                 ref loanInterestMax, 0f, 2f);
+            DrawSliderRow(0f, ref ly, colW, "PPTE2_LoanRepayKeepBalance".Translate(loanRepayKeepBalance.ToString("0.##")),
+                ref loanRepayKeepBalance, 0f, 100f);
 
             // right column: robbery + begging sliders
             float rx = colW + 40f;

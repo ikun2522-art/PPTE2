@@ -33,12 +33,23 @@ namespace PrisonersPayToEat2
         private static readonly ConditionalWeakTable<Thing, IngestEvent> pending = new ConditionalWeakTable<Thing, IngestEvent>();
 
         // 赊账关闭时"没钱不吃"的提示节流：同一囚犯每 0.1 天最多弹一次消息
-        // （进食尝试会随饥饿周期反复发生，不节流会刷屏）
+        // （进食尝试会随饥饿周期反复发生，不节流会刷屏）。
+        // v2.4.2 起主要触发点移到 Harmony_FoodSearch 的否决路径（搜索被否决后根本不会
+        // 走到 Ingested，这里只剩"绕过搜索"的兜底路径）。
         private static readonly Dictionary<int, int> lastBlockedMsgTick = new Dictionary<int, int>();
         private const int BlockedMsgIntervalTicks = 6000;
 
+        // 赊账吃饭的欠账消息节流：同一囚犯每 0.5 天最多一条（穷囚犯每顿饭都赊账，
+        // 不节流会按"每顿一条"刷屏）。飘字不受影响，每顿都有。
+        private static readonly Dictionary<int, int> lastCreditMsgTick = new Dictionary<int, int>();
+        private const int CreditMsgIntervalTicks = 30000;
+
         /// <summary>读档/换存档时清空进程级节流表（thingIDNumber 跨存档会复用，不能留着）。</summary>
-        public static void ResetTransientState() => lastBlockedMsgTick.Clear();
+        public static void ResetTransientState()
+        {
+            lastBlockedMsgTick.Clear();
+            lastCreditMsgTick.Clear();
+        }
 
         [HarmonyPrefix]
         public static bool Prefix(Thing __instance, Pawn ingester)
@@ -108,7 +119,7 @@ namespace PrisonersPayToEat2
                 if (ingester.Spawned)
                     MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, "-" + cost.ToString("0.##"), new Color(1f, 0.7f, 0.3f));
                 if (PrisonersPayToEat2Mod.Settings.logVerbose)
-                    Log.Message($"[PPTE2] {ingester.LabelShortCap} ate {units}x {__instance.LabelNoCount} for {cost:0.##} tickets. balance剩={mgr.Balance(ingester):0.##}");
+                    Log.Message($"[PPTE2] {ingester.LabelShortCap} ate {units}x {__instance.LabelNoCount} for {cost:0.##} tickets. balance={mgr.Balance(ingester):0.##}");
                 return;
             }
 
@@ -119,12 +130,24 @@ namespace PrisonersPayToEat2
                 mgr.PayWithSupport(ingester, cost);
                 float debt = cost - available;
                 if (ingester.Spawned)
-                    MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, "+" + debt.ToString("0.##") + "!", Color.red);
+                {
+                    MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, "-" + cost.ToString("0.##"), new Color(1f, 0.7f, 0.3f));
+                    // 欠款部分用红色"欠款 +X"标注（旧的红色"+X!"容易被误读成进账）
+                    MoteMaker.ThrowText(ingester.DrawPos + new UnityEngine.Vector3(0f, 0f, 0.35f), ingester.Map,
+                        "PPTE2_MoteDebt".Translate(debt.ToString("0.##")), Color.red);
+                }
                 if (PrisonersPayToEat2Mod.Settings.logVerbose)
                     Log.Warning($"[PPTE2] {ingester.LabelShortCap} ate {units}x {__instance.LabelNoCount} on credit: need={cost:0.##} paid={available:0.##} debt={debt:0.##}");
-                Messages.Message("PPTE2_MealOnCredit".Translate(ingester.LabelShortCap,
-                        __instance.LabelNoCount, debt.ToString("0.##"), PPTEName.Ticket),
-                    ingester, MessageTypeDefOf.RejectInput);
+                // 欠账消息节流：每囚犯每 0.5 天最多一条（穷囚犯每顿都赊，不节流会刷屏）
+                int nowTick = Find.TickManager.TicksGame;
+                if (!lastCreditMsgTick.TryGetValue(ingester.thingIDNumber, out int lastCredit)
+                    || nowTick - lastCredit >= CreditMsgIntervalTicks)
+                {
+                    lastCreditMsgTick[ingester.thingIDNumber] = nowTick;
+                    Messages.Message("PPTE2_MealOnCredit".Translate(ingester.LabelShortCap,
+                            __instance.LabelNoCount, debt.ToString("0.##"), PPTEName.Ticket),
+                        ingester, MessageTypeDefOf.RejectInput);
+                }
                 // 欠账压力（心情 -5；同 def 不叠加，只刷新持续时间）
                 var debtThought = PrisonersPayToEat2Manager.GetThought("PPTE2_MealDebt");
                 if (debtThought != null)
@@ -138,8 +161,12 @@ namespace PrisonersPayToEat2
             Log.Warning($"[PPTE2] {ingester.LabelShortCap} ate {units}x {__instance.LabelNoCount} for {cost:0.##} tickets but could only cover {available:0.##} (meal credit disabled); balance can go negative.");
         }
 
-        /// <summary>赊账关闭且余额不足时的拒绝提示（带节流）。</summary>
-        private static void NotifyBlocked(Pawn ingester, float cost, float balance)
+        /// <summary>
+        /// 赊账关闭且余额不足时的拒绝提示（带节流）。
+        /// internal：v2.4.2 起 Harmony_FoodSearch 的否决路径也复用它（搜索层否决才是主路径，
+        /// 否则囚犯"静默挨饿"，玩家完全收不到反馈）。
+        /// </summary>
+        internal static void NotifyBlocked(Pawn ingester, float cost, float balance)
         {
             if (PrisonersPayToEat2Mod.Settings.logVerbose)
                 Log.Warning($"[PPTE2] {ingester.LabelShortCap} couldn't eat: need={cost:0.##} has={balance:0.##} (meal credit disabled, refused)");
@@ -169,7 +196,7 @@ namespace PrisonersPayToEat2
                 return false;
             if (!IsChargeableFood(food.def)) return false;
             // 免付费：每囚犯豁免 / 全局豁免（任何食物免费、尸体免费、营养膏免费）
-            if (PrisonersPayToEat2Manager.Current?.IsExempt(ingester, FeeCategory.Food, food) == true)
+            if (PrisonersPayToEat2Manager.Current?.IsExempt(ingester, FeeCategory.Food, food.def) == true)
                 return false;
 
             ticketCost = MarketPriceHelper.TicketCost(food, ingester);

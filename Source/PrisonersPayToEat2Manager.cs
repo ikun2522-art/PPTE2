@@ -71,6 +71,11 @@ namespace PrisonersPayToEat2
         public PPTE2SocialSetting joyFeeSetting     = PPTE2SocialSetting.Follow;  // 娱乐费
         public PPTE2SocialSetting hygieneFeeSetting = PPTE2SocialSetting.Follow;  // 卫生费
         public int requestCooldownUntilTick = -1; // 派系索要冷却到期时刻（TicksGame）；-1 = 无冷却
+        public bool playerLoanRequested;               // 囚犯请求向玩家借款，等待玩家在「囚犯饭票」菜单批准
+        // 社会行为发起冷却（存档持久化；记录上次发起时的 TicksGame，-1 = 从未发起）
+        public int lastLoanAttemptTick = -1;
+        public int lastRobAttemptTick = -1;
+        public int lastBegAttemptTick = -1;
 
         public void ExposeData()
         {
@@ -98,6 +103,10 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref joyFeeSetting, "joyFeeSetting", PPTE2SocialSetting.Follow);
             Scribe_Values.Look(ref hygieneFeeSetting, "hygieneFeeSetting", PPTE2SocialSetting.Follow);
             Scribe_Values.Look(ref requestCooldownUntilTick, "requestCooldownUntilTick", -1);
+            Scribe_Values.Look(ref playerLoanRequested, "playerLoanRequested", false);
+            Scribe_Values.Look(ref lastLoanAttemptTick, "lastLoanAttemptTick", -1);
+            Scribe_Values.Look(ref lastRobAttemptTick, "lastRobAttemptTick", -1);
+            Scribe_Values.Look(ref lastBegAttemptTick, "lastBegAttemptTick", -1);
         }
     }
 
@@ -168,18 +177,23 @@ namespace PrisonersPayToEat2
         }
 
         /// <summary>
-        /// 用借方余额中的正数部分自动偿还借款：还给贷方，直到还清。
+        /// 用借方余额自动偿还借款：还给贷方，直到还清。
         /// 借方收入（工资/卖器官/乞讨/玩家发放）都会经由 <see cref="AddTickets"/> 走到这里。
+        /// v2.4.2：还款保留「吃饭底金」（loanRepayKeepBalance）——只动用余额中超出保留线的部分。
+        /// 之前是把正余额 100% 扣还，借方在还清前一分钱都留不住：赊账关时一边打工一边饿死，
+        /// 赊账开时每顿饭都刷一次欠账心情减益，形成还款死循环。
         /// </summary>
         private void RepayLoans(Pawn borrower, PrisonerTicketData d)
         {
-            if (loans.Count == 0 || d.ticketBalance <= 0f) return;
+            if (loans.Count == 0) return;
+            float reserve = Mathf.Max(0f, PrisonersPayToEat2Mod.Settings.loanRepayKeepBalance);
             for (int i = loans.Count - 1; i >= 0; i--)
             {
                 var loan = loans[i];
                 if (loan.borrowerId != borrower.thingIDNumber) continue;
                 if (loan.owed <= 0f) { loans.RemoveAt(i); continue; }
-                if (d.ticketBalance <= 0f) break;
+                float repayable = d.ticketBalance - reserve;
+                if (repayable <= 0f) break; // 余额在保留线以下：先吃饭，暂停还贷
 
                 var lender = FindPawnById(loan.lenderId);
                 if (lender == null)
@@ -192,7 +206,7 @@ namespace PrisonersPayToEat2
                     continue;
                 }
 
-                float pay = Mathf.Min(loan.owed, d.ticketBalance);
+                float pay = Mathf.Min(loan.owed, repayable);
                 d.ticketBalance -= pay;
                 loan.owed -= pay;
                 DataFor(lender).ticketBalance += pay;
@@ -400,9 +414,10 @@ namespace PrisonersPayToEat2
         /// <summary>
         /// 该囚犯当前是否免除某类费用。优先级：
         /// 每囚犯"强制免费" > 每囚犯"强制收费" > 全局类别豁免 > 食物内容豁免（尸体/营养膏）。
-        /// food 仅在判定食物内容豁免时传入（尸体、营养膏）。
+        /// foodDef 仅在判定食物内容豁免时传入（尸体、营养膏）；对营养膏机这类没有实体 Thing
+        /// 的来源，直接传餐品 def 也能正确命中免费清单。
         /// </summary>
-        public bool IsExempt(Pawn p, FeeCategory category, Thing food = null)
+        public bool IsExempt(Pawn p, FeeCategory category, ThingDef foodDef = null)
         {
             if (p == null) return false;
             var s = PrisonersPayToEat2Mod.Settings;
@@ -420,8 +435,8 @@ namespace PrisonersPayToEat2
             {
                 case FeeCategory.Food:
                     if (s.freeAllFood) return true;
-                    if (food == null) return false;
-                    return food.def != null && s.freeFoodItems.Contains(food.def.defName);
+                    if (foodDef == null) return false;
+                    return s.freeFoodItems.Contains(foodDef.defName);
                 case FeeCategory.Joy: return s.freeJoyAll;
                 default: return s.freeHygieneAll;
             }
@@ -529,20 +544,43 @@ namespace PrisonersPayToEat2
             return sum;
         }
 
-        /// <summary>玩家同意向囚犯借出饭票（无息、纯救济，不产生借贷记录）。</summary>
-        public void ApprovePlayerLoan(Pawn p)
+        /// <summary>玩家借款（实为无息救济）的申请金额：补足到触发线，封顶 maxLoanAmount。</summary>
+        public float PlayerLoanAmountFor(Pawn p)
         {
             var s = PrisonersPayToEat2Mod.Settings;
-            float amount = Mathf.Min(s.maxLoanAmount, Mathf.Max(1f, s.loanTriggerBalance - Balance(p)));
+            return Mathf.Min(s.maxLoanAmount, Mathf.Max(1f, s.loanTriggerBalance - Balance(p)));
+        }
+
+        /// <summary>
+        /// 囚犯请求向玩家借款。v2.4.2 起不再弹强制暂停窗口（囚犯一多会刷屏）：
+        /// 只发一条普通消息并置请求标记，由玩家在「囚犯饭票」菜单里逐笔批准/拒绝。
+        /// </summary>
+        public void RequestPlayerLoan(Pawn p)
+        {
+            var d = DataFor(p);
+            if (d.playerLoanRequested) return; // 已有待处理请求，不重复刷消息
+            d.playerLoanRequested = true;
+            Messages.Message("PPTE2_PlayerLoanRequestMsg".Translate(
+                    p.LabelShortCap, PlayerLoanAmountFor(p).ToString("0.##"), PPTEName.Ticket),
+                p, MessageTypeDefOf.NeutralEvent);
+        }
+
+        /// <summary>玩家同意借出饭票（无息、纯救济，不产生借贷记录）。</summary>
+        public void ApprovePlayerLoan(Pawn p)
+        {
+            var d = DataFor(p);
+            d.playerLoanRequested = false;
+            float amount = PlayerLoanAmountFor(p);
             AddTickets(p, amount);
             Messages.Message("PPTE2_PlayerLoanApproved".Translate(
                     p.LabelShortCap, amount.ToString("0.##"), PPTEName.Ticket),
                 p, MessageTypeDefOf.NeutralEvent);
         }
 
-        /// <summary>玩家拒绝向囚犯借出饭票。</summary>
+        /// <summary>玩家拒绝借出饭票。</summary>
         public void RejectPlayerLoan(Pawn p)
         {
+            DataFor(p).playerLoanRequested = false;
             Messages.Message("PPTE2_PlayerLoanRejected".Translate(p.LabelShortCap),
                 p, MessageTypeDefOf.NeutralEvent);
         }
@@ -758,6 +796,7 @@ namespace PrisonersPayToEat2
             if (!data.TryGetValue(pawnId, out var d)) return;
             d.ransomRequested = false;
             d.ransomDeniedUntilTick = -1;
+            d.playerLoanRequested = false; // 上一段关押期间遗留的待批借款请求一并作废
         }
 
         /// <summary>The prisoner asks to buy freedom; the player must approve before release.</summary>
