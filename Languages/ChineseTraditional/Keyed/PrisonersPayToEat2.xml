@@ -261,4 +261,27 @@
   <PPTE2_FeeJoy>娛樂費</PPTE2_FeeJoy>
   <PPTE2_FeeHygiene>衛生費</PPTE2_FeeHygiene>
 
+  <!-- v2.4.4: 首次捕獲教學信 -->
+  <PPTE2_TutorialLabel>新囚犯：{0}經濟</PPTE2_TutorialLabel>
+  <PPTE2_TutorialText>這名囚犯從此要為殖民地的食物付費——每頓飯都會從其{0}餘額中扣除，餘額不足時會挨餓（或在設定中允許賒帳）。\n\n{0}從哪來：讓囚犯工作賺取工資（內建勞工系統預設開啟，也可安裝 Prison Labor），或由你手動發放。囚犯還會主動請求賣出一顆腎/一葉肺來換取{0}。\n\n在哪管理：底部「囚犯」分頁總覽所有囚犯的餘額與工作；選中單個囚犯後點其「囚犯{0}」按鈕，可發放/扣除{0}、批准贖身等請求。餘額也會顯示在囚犯的健康頁。\n\n想把活留給囚犯做？在「建築規劃→區域」裡劃定「囚犯勞作區」，殖民者就不會在區域內工作。</PPTE2_TutorialText>
+
+  <!-- v2.4.4: 囚犯分頁經濟概覽條 -->
+  <PPTE2_SummaryPrisoners>在押 {0} 人</PPTE2_SummaryPrisoners>
+  <PPTE2_SummaryTickets>流通 {0} {1}</PPTE2_SummaryTickets>
+  <PPTE2_SummaryCantAfford>{0} 人吃不起飯</PPTE2_SummaryCantAfford>
+  <PPTE2_SummaryPending>{0} 件待批請求</PPTE2_SummaryPending>
+  <PPTE2_SummaryPendingTip>點擊查看提出請求的囚犯，選中後跳轉並開啟其飯票選單。</PPTE2_SummaryPendingTip>
+  <PPTE2_PendingRansom>贖身</PPTE2_PendingRansom>
+  <PPTE2_PendingOrgan>賣器官</PPTE2_PendingOrgan>
+  <PPTE2_PendingLoan>借款</PPTE2_PendingLoan>
+
+  <!-- v2.4.4: 囚犯選單 / 警報 -->
+  <PPTE2_MenuPendingHeader>待處理請求</PPTE2_MenuPendingHeader>
+  <PPTE2_AlertNoFoodAdvice>解決辦法：\n• 選中囚犯，用「囚犯{0}」按鈕手動發放一些{0}；\n• 確認囚犯的工作開關已開啟、有可達的工作點，讓其打工賺{0}；\n• 或在 MOD 設定中開啟「允許賒帳吃飯」，讓囚犯先欠著。</PPTE2_AlertNoFoodAdvice>
+
+  <!-- v2.4.4: 待批請求的信封標題 -->
+  <PPTE2_PlayerLoanRequestLetterLabel>囚犯借款請求</PPTE2_PlayerLoanRequestLetterLabel>
+  <PPTE2_OrganSaleRequestLetterLabel>囚犯賣器官請求</PPTE2_OrganSaleRequestLetterLabel>
+  <PPTE2_RansomRequestLetterLabel>囚犯贖身請求</PPTE2_RansomRequestLetterLabel>
+
 </LanguageData>

@@ -34,9 +34,12 @@ namespace PrisonersPayToEat2
 
             int now = game.tickManager.TicksGame;
             if (now % CheckStride != 0) return;
-            bool askNow = now % AskInterval == 0;
-            bool pruneNow = now % PruneInterval == 0;
+            TickBody(game, mgr, now, now % AskInterval == 0, now % PruneInterval == 0);
+        }
 
+        // v2.4.4：扫描主体与节流分离，Dev 调试指令可绕过节流直接执行一轮（见 DevDebugActions）。
+        internal static void TickBody(Game game, PrisonersPayToEat2Manager mgr, int now, bool askNow, bool pruneNow)
+        {
             var live = pruneNow ? new HashSet<int>() : null;
             foreach (var map in game.Maps)
             {

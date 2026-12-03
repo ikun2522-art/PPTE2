@@ -81,7 +81,9 @@ namespace PrisonersPayToEat2
             if (wt == null) return false;
             if (NeverAllowedWorkTypes.Contains(wt.defName)) return false;
             var s = PrisonersPayToEat2Mod.Settings;
-            return s != null && s.prisonerAllowedWorkTypes.Contains(wt.defName);
+            // v2.4.4：AllowedWorkSet 是 HashSet 缓存——本方法在 PawnCanUseWorkGiver postfix
+            // 里被工作扫描内层循环调用（每个被拒工种一次），List.Contains 是 O(n) 字符串扫描
+            return s != null && s.AllowedWorkSet.Contains(wt.defName);
         }
 
         /// <summary>
@@ -98,11 +100,18 @@ namespace PrisonersPayToEat2
             return level >= s.motivationWorkThreshold;
         }
 
+        // v2.4.4：MotivationLevel 在思考树 gate / 属性部件 / 表格列里高频调用，
+        // 静态缓存 NeedDef 替代每次的 DefDatabase 字符串查找（拿到非 null 才缓存，
+        // defs 未加载完时返回 null 下次重试——与 PrisonerJoyNeedControl.JoyDef 同款模式）。
+        private static NeedDef motivationDef;
+        private static NeedDef MotivationDef
+            => motivationDef ?? (motivationDef = DefDatabase<NeedDef>.GetNamedSilentFail("PPTE2_Motivation"));
+
         /// <summary>Current motivation level 0..1, or -1 when the need isn't available.</summary>
         public static float MotivationLevel(Pawn pawn)
         {
             if (pawn?.needs == null) return -1f;
-            var def = DefDatabase<NeedDef>.GetNamedSilentFail("PPTE2_Motivation");
+            var def = MotivationDef;
             if (def == null) return -1f;
             var need = pawn.needs.TryGetNeed(def);
             return need?.CurLevel ?? -1f;

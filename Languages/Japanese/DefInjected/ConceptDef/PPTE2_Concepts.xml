@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_TicketEconomy.label>食券</PPTE2_TicketEconomy.label>
+  <PPTE2_TicketEconomy.helpText>コロニーの囚人は食事に食券を支払わなければなりません。食券は労働（内蔵労働システム、または Prison Labor）、手動支給、非致命臓器（腎臓1つ/肺葉1枚）の売却で得られます。「囚人」メインタブで一括管理するか、囚人を選択して食券ボタンを使用します。残高は囚人の健康タブにも表示されます。</PPTE2_TicketEconomy.helpText>
+  <PPTE2_PrisonerLaborArea.label>囚人労働区域</PPTE2_PrisonerLaborArea.label>
+  <PPTE2_PrisonerLaborArea.helpText>囚人労働区域（建築計画→区域）に設定すると、植民者はその区域内で作業しなくなり、仕事を囚人に任せられます。囚人自身は影響を受けません。</PPTE2_PrisonerLaborArea.helpText>
+</LanguageData>

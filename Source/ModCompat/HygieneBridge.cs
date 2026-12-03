@@ -57,6 +57,10 @@ namespace PrisonersPayToEat2
 
         public static void ResetTransientState() => lastBlockedMsgTick.Clear();
 
+        // Dev 调试（v2.4.4，见 DevDebugActions）：卫生费补丁状态只读计数
+        internal static int DebugUsageCacheCount => usageCache.Count;
+        internal static int DebugChargedDriverCount => chargedDriverTypes.Count;
+
         // ================= 安装补丁 =================
 
         public static void Apply(Harmony harmony)

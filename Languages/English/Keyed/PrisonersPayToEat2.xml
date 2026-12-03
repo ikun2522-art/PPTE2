@@ -261,4 +261,27 @@
   <PPTE2_FeeJoy>Joy fee</PPTE2_FeeJoy>
   <PPTE2_FeeHygiene>Hygiene fee</PPTE2_FeeHygiene>
 
+  <!-- v2.4.4: first-capture tutorial letter -->
+  <PPTE2_TutorialLabel>New prisoner: the {0} economy</PPTE2_TutorialLabel>
+  <PPTE2_TutorialText>From now on this prisoner pays for colony food — every meal is deducted from their {0} balance, and an empty balance means hunger (or debt, if enabled in the settings).\n\nWhere {0} come from: put prisoners to work to earn wages (the built-in labour system is on by default; Prison Labor works too), or grant tickets manually. Prisoners may also offer a kidney or a lung lobe in exchange for {0}.\n\nWhere to manage it: the "Prisoners" main tab lists every prisoner's balance and work; select a prisoner and use the "Prisoner tickets" button to grant/deduct {0} and approve requests such as ransom. Balances also appear on the prisoner's Health tab.\n\nWant to reserve work for prisoners? Paint a "Prisoner labor area" under Architect → Zones and colonists will stay out of it.</PPTE2_TutorialText>
+
+  <!-- v2.4.4: Prisoners tab economy summary bar -->
+  <PPTE2_SummaryPrisoners>{0} imprisoned</PPTE2_SummaryPrisoners>
+  <PPTE2_SummaryTickets>{0} {1} in circulation</PPTE2_SummaryTickets>
+  <PPTE2_SummaryCantAfford>{0} can't afford food</PPTE2_SummaryCantAfford>
+  <PPTE2_SummaryPending>{0} pending request(s)</PPTE2_SummaryPending>
+  <PPTE2_SummaryPendingTip>Click to list prisoners with pending requests; select one to jump to them and open their ticket menu.</PPTE2_SummaryPendingTip>
+  <PPTE2_PendingRansom>ransom</PPTE2_PendingRansom>
+  <PPTE2_PendingOrgan>organ sale</PPTE2_PendingOrgan>
+  <PPTE2_PendingLoan>loan</PPTE2_PendingLoan>
+
+  <!-- v2.4.4: prisoner menu / alert -->
+  <PPTE2_MenuPendingHeader>Pending requests</PPTE2_MenuPendingHeader>
+  <PPTE2_AlertNoFoodAdvice>What to do:\n• Select the prisoner and grant some {0} via the "Prisoner tickets" button;\n• Make sure their work toggle is on and a reachable work spot exists, so they can earn {0};\n• Or enable meal credit in the mod settings so prisoners can eat on debt.</PPTE2_AlertNoFoodAdvice>
+
+  <!-- v2.4.4: letter labels for pending requests -->
+  <PPTE2_PlayerLoanRequestLetterLabel>Prisoner loan request</PPTE2_PlayerLoanRequestLetterLabel>
+  <PPTE2_OrganSaleRequestLetterLabel>Prisoner organ sale request</PPTE2_OrganSaleRequestLetterLabel>
+  <PPTE2_RansomRequestLetterLabel>Prisoner ransom request</PPTE2_RansomRequestLetterLabel>
+
 </LanguageData>

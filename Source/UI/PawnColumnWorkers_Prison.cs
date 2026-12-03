@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using RimWorld;
 using UnityEngine;
 using Verse;
@@ -9,6 +10,9 @@ namespace PrisonersPayToEat2
     /// <summary>总览列：强制工作开关。点击在 允许/禁止 间切换（覆盖全局默认）。</summary>
     public class PawnColumnWorker_WorkToggle : PawnColumnWorker
     {
+        // v2.4.4：tooltip 只在悬停时注册（静态缓存翻译），不再每帧每行无条件构造
+        private static string cachedTip;
+
         public override int GetMinWidth(PawnTable table) => Mathf.Max(base.GetMinWidth(table), 60);
 
         public override void DoCell(Rect rect, Pawn pawn, PawnTable table)
@@ -28,7 +32,11 @@ namespace PrisonersPayToEat2
                 if (!cur) pawn.jobs?.EndCurrentJob(JobCondition.InterruptForced); // 立即停下手头的活
                 (cur ? SoundDefOf.Checkbox_TurnedOn : SoundDefOf.Checkbox_TurnedOff).PlayOneShotOnCamera();
             }
-            TooltipHandler.TipRegion(cr, "PPTE2_ColWorkToggleTip".Translate());
+            if (Mouse.IsOver(cr))
+            {
+                if (cachedTip == null) cachedTip = "PPTE2_ColWorkToggleTip".Translate();
+                TooltipHandler.TipRegion(cr, cachedTip);
+            }
         }
 
         public override int Compare(Pawn a, Pawn b) =>
@@ -51,9 +59,11 @@ namespace PrisonersPayToEat2
             if (level < 0f) return;
             var bar = rect.ContractedBy(2f, 8f);
             Widgets.FillableBar(bar, level);
-            TooltipHandler.TipRegion(bar, "PPTE2_ColMotivationTip".Translate(
-                level.ToStringPercent(),
-                PrisonersPayToEat2Mod.Settings.motivationWorkThreshold.ToStringPercent()));
+            // v2.4.4：tooltip 带格式化参数，只在悬停时构造（每帧每行的两次 ToStringPercent 是白做工）
+            if (Mouse.IsOver(bar))
+                TooltipHandler.TipRegion(bar, "PPTE2_ColMotivationTip".Translate(
+                    level.ToStringPercent(),
+                    PrisonersPayToEat2Mod.Settings.motivationWorkThreshold.ToStringPercent()));
         }
 
         public override int Compare(Pawn a, Pawn b) =>
@@ -63,6 +73,16 @@ namespace PrisonersPayToEat2
     /// <summary>总览列：饭票余额（点击打开该囚犯的饭票菜单）。</summary>
     public class PawnColumnWorker_TicketBalance : PawnColumnWorker
     {
+        // v2.4.4：单元格每帧绘制。余额文本按 pawn 缓存、值变才重格式化；
+        // tooltip 悬停才注册。消除逐帧的 ToString + Translate 分配。
+        private struct BalanceText { public float value; public string text; }
+        private static readonly Dictionary<int, BalanceText> textCache = new Dictionary<int, BalanceText>();
+        private static string cachedTip;
+        private static string cachedTipTicket; // 构造 cachedTip 时用的票名（改名后重建）
+
+        /// <summary>读档/换存档时清空文本缓存（thingIDNumber 跨存档会复用）。</summary>
+        public static void ResetTransientState() => textCache.Clear();
+
         public override int GetMinWidth(PawnTable table) => Mathf.Max(base.GetMinWidth(table), 100);
 
         public override int GetOptimalWidth(PawnTable table) => Mathf.Max(GetMinWidth(table), 110);
@@ -72,14 +92,33 @@ namespace PrisonersPayToEat2
             var mgr = PrisonersPayToEat2Manager.Current;
             if (mgr == null || pawn == null) return;
             var cell = rect.ContractedBy(2f, 4f);
+            float bal = mgr.Balance(pawn);
+            int id = pawn.thingIDNumber;
+            if (!textCache.TryGetValue(id, out var bt) || bt.value != bal)
+            {
+                bt = new BalanceText { value = bal, text = bal.ToString("0.##") };
+                textCache[id] = bt;
+            }
             bool prevWrap = Text.WordWrap;
             Text.WordWrap = false; // 防止数字换行/被裁
             Text.Anchor = TextAnchor.MiddleCenter;
-            Widgets.Label(cell, mgr.Balance(pawn).ToString("0.##"));
+            // v2.4.4：余额按 hediff 同一套颜色规则着色，一眼扫出问题囚犯
+            GUI.color = Hediff_MealTickets.ColorFor(bal);
+            Widgets.Label(cell, bt.text);
+            GUI.color = Color.white;
             Text.Anchor = TextAnchor.UpperLeft;
             Text.WordWrap = prevWrap;
-            if (Mouse.IsOver(rect)) Widgets.DrawHighlight(rect);
-            TooltipHandler.TipRegion(rect, "PPTE2_ColBalanceTip".Translate(PPTEName.Ticket));
+            if (Mouse.IsOver(rect))
+            {
+                Widgets.DrawHighlight(rect);
+                var ticket = PPTEName.Ticket;
+                if (cachedTip == null || cachedTipTicket != ticket)
+                {
+                    cachedTipTicket = ticket;
+                    cachedTip = "PPTE2_ColBalanceTip".Translate(ticket);
+                }
+                TooltipHandler.TipRegion(rect, cachedTip);
+            }
             if (Widgets.ButtonInvisible(rect, false))
                 Find.WindowStack.Add(new Window_PrisonerMenu(pawn));
         }
@@ -95,12 +134,15 @@ namespace PrisonersPayToEat2
     /// <summary>总览列：当前正在做的工种（或空闲/其他）。</summary>
     public class PawnColumnWorker_WorkStatus : PawnColumnWorker
     {
+        // v2.4.4：空闲文本静态缓存（旧实现每帧每行都 Translate 一次）
+        private static string cachedIdle;
+
         private static string Status(Pawn pawn)
         {
             if (pawn == null || pawn.Dead) return "-";
             var wt = PrisonLaborBridge.CurrentWorkTypeDef(pawn);
             if (wt != null) return wt.labelShort ?? wt.defName;
-            return "PPTE2_StatusIdle".Translate();
+            return cachedIdle ?? (cachedIdle = "PPTE2_StatusIdle".Translate());
         }
 
         public override int GetMinWidth(PawnTable table) => Mathf.Max(base.GetMinWidth(table), 170);

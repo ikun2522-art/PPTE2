@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_TicketEconomy.label>饭票</PPTE2_TicketEconomy.label>
+  <PPTE2_TicketEconomy.helpText>殖民地囚犯必须为食物支付饭票。饭票可通过工作（内置劳工系统，或安装 Prison Labor）、玩家手动发放、或卖出非致命器官（一颗肾/一叶肺）获得。在「囚犯」主标签页统一管理，或选中囚犯后点其饭票按钮。余额也会显示在囚犯的健康页。</PPTE2_TicketEconomy.helpText>
+  <PPTE2_PrisonerLaborArea.label>囚犯劳作区</PPTE2_PrisonerLaborArea.label>
+  <PPTE2_PrisonerLaborArea.helpText>囚犯劳作区（建筑规划→区域）禁止殖民者在区域内工作，把活留给囚犯。囚犯本人不受影响。</PPTE2_PrisonerLaborArea.helpText>
+</LanguageData>

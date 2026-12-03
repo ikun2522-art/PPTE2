@@ -108,6 +108,28 @@ namespace PrisonersPayToEat2
         // 在"食物价格"页勾选）。例如加入 Corpse_Human 即"吃尸体免费"。
         public List<string> freeFoodItems = new List<string>();
 
+        // ============ 热路径查找缓存（List → HashSet，O(n) 字符串扫描 → O(1) 查找） ============
+        // 这三个 List 出现在工作扫描内层循环 / 食物搜索 / 工资 ticker 等高频路径上。
+        // 清单只会被本类的设置界面和 ExposeData 改动，改动点一律调 InvalidateLookupCaches()。
+        private HashSet<string> _freeFoodSet;
+        private HashSet<string> _pieceRateSet;
+        private HashSet<string> _allowedWorkSet;
+
+        /// <summary>免费食物清单的 O(1) 查找缓存（IsExempt：食物搜索否决/进食扣费/警报）。</summary>
+        public HashSet<string> FreeFoodSet => _freeFoodSet ?? (_freeFoodSet = new HashSet<string>(freeFoodItems));
+        /// <summary>计件工种清单的 O(1) 查找缓存（工资 ticker 每 10 tick 对每个工作囚犯查询）。</summary>
+        public HashSet<string> PieceRateSet => _pieceRateSet ?? (_pieceRateSet = new HashSet<string>(pieceRateWorkTypes));
+        /// <summary>允许工种清单的 O(1) 查找缓存（PawnCanUseWorkGiver postfix，工作扫描内层）。</summary>
+        public HashSet<string> AllowedWorkSet => _allowedWorkSet ?? (_allowedWorkSet = new HashSet<string>(prisonerAllowedWorkTypes));
+
+        /// <summary>清单被改动后调用：丢弃缓存，下次访问时按 List 重建。</summary>
+        public void InvalidateLookupCaches()
+        {
+            _freeFoodSet = null;
+            _pieceRateSet = null;
+            _allowedWorkSet = null;
+        }
+
         public override void ExposeData()
         {
             base.ExposeData();
@@ -185,6 +207,8 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref freeHygieneAll, "freeHygieneAll", false);
             Scribe_Collections.Look(ref freeFoodItems, "freeFoodItems", LookMode.Value);
             if (freeFoodItems == null) freeFoodItems = new List<string>();
+            // 读档后 List 内容已变，丢弃 HashSet 缓存（下次访问重建）
+            InvalidateLookupCaches();
         }
 
         /// <summary>Hourly wage for a given WorkTypeDef.defName; falls back to defaultWagePerHour.</summary>
@@ -285,6 +309,7 @@ namespace PrisonersPayToEat2
                 if (Widgets.ButtonText(new Rect(view.width - 160f, ly, 160f, 26f), "PPTE2_ResetDefaults".Translate()))
                 {
                     prisonerAllowedWorkTypes = PrisonerWorkSystem.DefaultWorkTypes();
+                    InvalidateLookupCaches();
                     PrisonerWorkSystem.OnAllowedTypesChanged();
                 }
                 ly += 32f;
@@ -301,7 +326,11 @@ namespace PrisonersPayToEat2
                     if (newOn) prisonerAllowedWorkTypes.Add(wt.defName);
                     else prisonerAllowedWorkTypes.Remove(wt.defName);
                 }
-                if (changed) PrisonerWorkSystem.OnAllowedTypesChanged();
+                if (changed)
+                {
+                    InvalidateLookupCaches();
+                    PrisonerWorkSystem.OnAllowedTypesChanged();
+                }
 
                 GUI.color = new Color(0.7f, 0.7f, 0.65f);
                 float hintH = Text.CalcHeight("PPTE2_PrisonWorkHint".Translate(), view.width);
@@ -670,6 +699,7 @@ namespace PrisonersPayToEat2
                 workTypeWages.Clear();
                 workTypePieceWages.Clear();
                 pieceRateWorkTypes.Clear();
+                InvalidateLookupCaches();
             }
             if (Widgets.ButtonText(new Rect(rect.xMax - 155f, toolY, 155f, 26f), "PPTE2_FillWorkTypeWages".Translate()))
             {
@@ -718,13 +748,16 @@ namespace PrisonersPayToEat2
                 float btnW = (modeW - 4f) / 2f;
                 GUI.color = piece ? Color.white : gold;
                 if (Widgets.ButtonText(new Rect(mx, y, btnW, 22f), "PPTE2_ModePerHour".Translate()))
-                    pieceRateWorkTypes.Remove(wt.defName);
+                {
+                    if (pieceRateWorkTypes.Remove(wt.defName)) InvalidateLookupCaches();
+                }
                 GUI.color = piece ? gold : Color.white;
                 if (Widgets.ButtonText(new Rect(mx + btnW + 4f, y, btnW, 22f), "PPTE2_ModePerItem".Translate()))
                 {
                     if (!pieceRateWorkTypes.Contains(wt.defName))
                     {
                         pieceRateWorkTypes.Add(wt.defName);
+                        InvalidateLookupCaches();
                         // prefill a sane per-unit wage the first time it is enabled
                         if (!workTypePieceWages.ContainsKey(wt.defName))
                             workTypePieceWages[wt.defName] = PieceRateWorker.GetPrefilledPieceWage(wt, GetWageForWorkType(wt.defName));
@@ -858,6 +891,7 @@ namespace PrisonersPayToEat2
                 {
                     if (newFree) freeFoodItems.Add(def.defName);
                     else freeFoodItems.Remove(def.defName);
+                    InvalidateLookupCaches();
                 }
                 y += rowH;
             }

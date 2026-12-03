@@ -261,4 +261,27 @@
   <PPTE2_FeeJoy>娯楽料金</PPTE2_FeeJoy>
   <PPTE2_FeeHygiene>衛生料金</PPTE2_FeeHygiene>
 
+  <!-- v2.4.4: 初回捕獲チュートリアルレター -->
+  <PPTE2_TutorialLabel>新しい囚人：{0}エコノミー</PPTE2_TutorialLabel>
+  <PPTE2_TutorialText>この囚人は以降、コロニーの食事に{0}を支払います——毎食、{0}残高から差し引かれ、不足すると空腹になります（設定でツケ払いも可）。\n\n{0}の入手先：囚人労働で賃金を稼ぐ（内蔵労働システムは既定で有効。Prison Labor も利用可）、または手動で支給。囚人が腎臓・肺葉の売却を申し出ることもあります。\n\n管理場所：画面下の「囚人」タブで全囚人の残高と労働を一覧。囚人を選択して「囚人の{0}」ボタンから{0}の支給/徴収や贖身などの承認が可能です。残高は囚人の健康タブにも表示されます。\n\n仕事を囚人に任せたい場合は、「建築計画→区域」で「囚人労働区域」を設定すると、植民者はその区域で作業しなくなります。</PPTE2_TutorialText>
+
+  <!-- v2.4.4: 囚人タブ経済サマリーバー -->
+  <PPTE2_SummaryPrisoners>収監 {0} 人</PPTE2_SummaryPrisoners>
+  <PPTE2_SummaryTickets>流通 {0} {1}</PPTE2_SummaryTickets>
+  <PPTE2_SummaryCantAfford>{0} 人が食事を買えません</PPTE2_SummaryCantAfford>
+  <PPTE2_SummaryPending>未処理の申請 {0} 件</PPTE2_SummaryPending>
+  <PPTE2_SummaryPendingTip>クリックで申請中の囚人を一覧表示。選択するとジャンプして食券メニューを開きます。</PPTE2_SummaryPendingTip>
+  <PPTE2_PendingRansom>贖身</PPTE2_PendingRansom>
+  <PPTE2_PendingOrgan>臓器売却</PPTE2_PendingOrgan>
+  <PPTE2_PendingLoan>借金</PPTE2_PendingLoan>
+
+  <!-- v2.4.4: 囚人メニュー / アラート -->
+  <PPTE2_MenuPendingHeader>未処理の申請</PPTE2_MenuPendingHeader>
+  <PPTE2_AlertNoFoodAdvice>対処法：\n• 囚人を選択し、「囚人の{0}」ボタンで手動支給する\n• 労働スイッチが有効で、到達可能な作業場があるか確認し、{0}を稼がせる\n• または MOD 設定で「食事のツケ払い」を許可する</PPTE2_AlertNoFoodAdvice>
+
+  <!-- v2.4.4: 未処理申請のレター見出し -->
+  <PPTE2_PlayerLoanRequestLetterLabel>囚人の借金申請</PPTE2_PlayerLoanRequestLetterLabel>
+  <PPTE2_OrganSaleRequestLetterLabel>囚人の臓器売却申請</PPTE2_OrganSaleRequestLetterLabel>
+  <PPTE2_RansomRequestLetterLabel>囚人の贖身申請</PPTE2_RansomRequestLetterLabel>
+
 </LanguageData>

@@ -136,6 +136,9 @@ namespace PrisonersPayToEat2
         // 未还清的囚犯间借款（借方还清后移除；坏账由 PrisonerSocialTicker 清扫）。
         public List<LoanRecord> loans = new List<LoanRecord>();
 
+        // v2.4.4：首次捕获教学信是否已发（存档持久化，每个存档只发一次）。
+        public bool tutorialLetterSent;
+
         // Meal-ticket health-status hediff maintenance (see EnsureTicketHediffs).
         private static HediffDef ticketHediffDef;
         private int lastHediffCheckTick = -1;
@@ -480,7 +483,7 @@ namespace PrisonersPayToEat2
                 case FeeCategory.Food:
                     if (s.freeAllFood) return true;
                     if (foodDef == null) return false;
-                    return s.freeFoodItems.Contains(foodDef.defName);
+                    return s.FreeFoodSet.Contains(foodDef.defName); // v2.4.4：HashSet 缓存，替换 List 线性扫描
                 case FeeCategory.Joy: return s.freeJoyAll;
                 default: return s.freeHygieneAll;
             }
@@ -597,16 +600,21 @@ namespace PrisonersPayToEat2
 
         /// <summary>
         /// 囚犯请求向玩家借款。v2.4.2 起不再弹强制暂停窗口（囚犯一多会刷屏）：
-        /// 只发一条普通消息并置请求标记，由玩家在「囚犯饭票」菜单里逐笔批准/拒绝。
+        /// 置请求标记，由玩家在「囚犯饭票」菜单里逐笔批准/拒绝。
+        /// v2.4.4：普通消息改为信封提醒——消息流一闪而过，不盯屏幕的玩家会错过待批请求；
+        /// 信封停在右上角直到处理，点击跳转到该囚犯。请求待批期间不重复发信。
         /// </summary>
         public void RequestPlayerLoan(Pawn p)
         {
             var d = DataFor(p);
-            if (d.playerLoanRequested) return; // 已有待处理请求，不重复刷消息
+            if (d.playerLoanRequested) return; // 已有待处理请求，不重复发信
             d.playerLoanRequested = true;
-            Messages.Message("PPTE2_PlayerLoanRequestMsg".Translate(
+            Find.LetterStack.ReceiveLetter(
+                "PPTE2_PlayerLoanRequestLetterLabel".Translate(),
+                "PPTE2_PlayerLoanRequestMsg".Translate(
                     p.LabelShortCap, PlayerLoanAmountFor(p).ToString("0.##"), PPTEName.Ticket),
-                p, MessageTypeDefOf.NeutralEvent);
+                LetterDefOf.NeutralEvent,
+                p != null && p.Spawned ? new LookTargets(p) : null);
         }
 
         /// <summary>玩家同意借出饭票（无息、纯救济，不产生借贷记录）。</summary>
@@ -796,16 +804,19 @@ namespace PrisonersPayToEat2
             return false;
         }
 
-        /// <summary>囚犯提出卖器官换饭票（等待玩家在囚犯菜单里批准）。</summary>
+        /// <summary>囚犯提出卖器官换饭票（等待玩家在囚犯菜单里批准）。v2.4.4：消息改信封提醒。</summary>
         public void RequestOrganSale(Pawn p, string organKey)
         {
             var d = DataFor(p);
             if (d.organSaleRequested) return;
             d.organSaleRequested = true;
             d.organSaleRequestedKey = organKey;
-            Messages.Message("PPTE2_OrganSaleRequestMsg".Translate(
+            Find.LetterStack.ReceiveLetter(
+                "PPTE2_OrganSaleRequestLetterLabel".Translate(),
+                "PPTE2_OrganSaleRequestMsg".Translate(
                     p.LabelShortCap, OrganLabel(organKey), PPTEName.Ticket),
-                p, MessageTypeDefOf.NeutralEvent);
+                LetterDefOf.NeutralEvent,
+                p != null && p.Spawned ? new LookTargets(p) : null);
         }
 
         /// <summary>玩家拒绝：清掉请求并进入冷却。</summary>
@@ -924,15 +935,20 @@ namespace PrisonersPayToEat2
             d.organSaleDeniedUntilTick = -1;
         }
 
-        /// <summary>The prisoner asks to buy freedom; the player must approve before release.</summary>
+        /// <summary>The prisoner asks to buy freedom; the player must approve before release.
+        /// v2.4.4：消息改信封提醒（点击信封跳转到该囚犯）。</summary>
         public void RequestRansom(Pawn p)
         {
             var d = DataFor(p);
             if (d.ransomRequested) return;
             d.ransomRequested = true;
             float cost = EffectiveRansomCost(p);
-            Messages.Message("PPTE2_RansomRequestMsg".Translate(
-                p.LabelShortCap, cost.ToString("0.##"), PPTEName.Ticket), p, MessageTypeDefOf.NeutralEvent);
+            Find.LetterStack.ReceiveLetter(
+                "PPTE2_RansomRequestLetterLabel".Translate(),
+                "PPTE2_RansomRequestMsg".Translate(
+                    p.LabelShortCap, cost.ToString("0.##"), PPTEName.Ticket),
+                LetterDefOf.NeutralEvent,
+                p != null && p.Spawned ? new LookTargets(p) : null);
         }
 
         /// <summary>
@@ -988,6 +1004,7 @@ namespace PrisonersPayToEat2
             // （Scribe_Values 直接报错返回），借款记录会在存读档后全部丢失。
             Scribe_Collections.Look(ref loans, "loans", LookMode.Deep);
             if (loans == null) loans = new List<LoanRecord>();
+            Scribe_Values.Look(ref tutorialLetterSent, "tutorialLetterSent", false);
             // research contributions are transient; drop stale refs on load
             if (Scribe.mode == LoadSaveMode.LoadingVars)
                 researchContrib.Clear();
@@ -1022,6 +1039,9 @@ namespace PrisonersPayToEat2
             Harmony_Ingest.ResetTransientState();
             PrisonerJoyCharge.ResetTransientState();
             HygieneBridge.ResetTransientState();
+            // v2.4.4：以 thingIDNumber 为键的 UI 缓存一并清理（编号跨存档复用）
+            Harmony_UI.ResetTransientState();
+            PawnColumnWorker_TicketBalance.ResetTransientState();
         }
 
         /// <summary>
@@ -1090,6 +1110,19 @@ namespace PrisonersPayToEat2
             if (set == null) return;
             if (set.GetFirstHediffOfDef(ticketHediffDef) == null)
                 pawn.health.AddHediff(HediffMaker.MakeHediff(ticketHediffDef, pawn));
+        }
+
+        // ================= Dev 调试钩子（v2.4.4，见 DevDebugActions） =================
+
+        /// <summary>Dev 调试：只读遍历全部饭票数据（数据健康校验用）。</summary>
+        internal IEnumerable<KeyValuePair<int, PrisonerTicketData>> DebugAllData => data;
+
+        /// <summary>Dev 调试：绕过 120/600 tick 节流，立即执行一轮 hediff 巡检。</summary>
+        internal void DebugForceHediffSweep()
+        {
+            lastHediffCheckTick = -1000;
+            lastHediffSweepTick = -1000;
+            EnsureTicketHediffs();
         }
 
         /// <summary>设置页切换"囚犯娱乐条"后调用：立刻同步所有在押囚犯的 Joy 需求（巡检也会兜底）。</summary>

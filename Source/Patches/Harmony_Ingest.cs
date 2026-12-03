@@ -54,14 +54,18 @@ namespace PrisonersPayToEat2
         [HarmonyPrefix]
         public static bool Prefix(Thing __instance, Pawn ingester)
         {
-            var evt = new IngestEvent();
-            evt.applicable = ShouldCharge(ingester, __instance, out evt.unitCost);
-            if (!evt.applicable)
+            // v2.4.4：先判定再分配。本补丁对全图所有 pawn（殖民者/动物/访客）的每一餐都会
+            // 触发，绝大多数不适用本 MOD——旧实现无条件 new IngestEvent()，动物多的存档里
+            // 是持续的 GC 压力。不适用时零分配。
+            if (!ShouldCharge(ingester, __instance, out float unitCost))
             {
                 // 防御性清理：若上一次 Ingested 异常中断留下了条目，别让这次误扣费
                 pending.Remove(__instance);
                 return true;
             }
+            var evt = new IngestEvent();
+            evt.applicable = true;
+            evt.unitCost = unitCost;
             evt.units = CountUnits.Estimate(ingester, __instance);
             evt.stackBefore = __instance.stackCount;
             evt.consumable = !__instance.Destroyed && __instance.IngestibleNow;

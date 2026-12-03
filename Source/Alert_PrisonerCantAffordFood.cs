@@ -17,15 +17,17 @@ namespace PrisonersPayToEat2
     {
         private readonly List<Pawn> culprits = new List<Pawn>();
 
-        // 最便宜收费食物基准价（不含个人倍率）的缓存，每天重算一次，避免每次刷新都扫 DefDatabase
-        private static float cheapestBaseCost = -1f;
-        private static int cheapestBaseCostTick = -1;
-
         public Alert_PrisonerCantAffordFood()
         {
             defaultLabel = "PPTE2_AlertPrisonerNoFood".Translate();
             defaultExplanation = "PPTE2_AlertPrisonerNoFoodDesc".Translate();
             defaultPriority = AlertPriority.Medium;
+        }
+
+        /// <summary>v2.4.4：说明尾部附可执行的解决办法（新玩家看到警报才知道怎么办）。</summary>
+        public override TaggedString GetExplanation()
+        {
+            return defaultExplanation + "\n\n" + "PPTE2_AlertNoFoodAdvice".Translate(PPTEName.Ticket);
         }
 
         public override AlertReport GetReport()
@@ -36,7 +38,8 @@ namespace PrisonersPayToEat2
             if (s == null || s.allowMealDebt || s.freeAllFood) return false;
             var mgr = PrisonersPayToEat2Manager.Current;
             if (mgr == null) return false;
-            RefreshCheapestCost();
+            // v2.4.4：最便宜收费食物基准价走每日共享缓存（MarketPriceHelper）
+            float cheapestBaseCost = MarketPriceHelper.CheapestChargeableBaseCostCached();
             if (cheapestBaseCost <= 0f) return false; // 没有收费食物（全部免费）
 
             var maps = Find.Maps;
@@ -71,14 +74,6 @@ namespace PrisonersPayToEat2
             // 可食用物品（含尸体）或可采收的植物，任一存在即认为"有食物可买"
             return map.listerThings.ThingsInGroup(ThingRequestGroup.FoodSourceNotPlantOrTree).Count > 0
                 || map.listerThings.ThingsInGroup(ThingRequestGroup.HarvestablePlant).Count > 0;
-        }
-
-        private static void RefreshCheapestCost()
-        {
-            int now = Find.TickManager.TicksGame;
-            if (cheapestBaseCostTick >= 0 && now - cheapestBaseCostTick < 60000) return; // 每天重算一次
-            cheapestBaseCostTick = now;
-            cheapestBaseCost = MarketPriceHelper.CheapestChargeableBaseCost();
         }
     }
 }

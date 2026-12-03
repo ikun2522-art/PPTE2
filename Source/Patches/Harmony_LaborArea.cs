@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using RimWorld;
 using Verse;
@@ -151,13 +152,47 @@ namespace PrisonersPayToEat2
 
     public static class LaborAreaColonistBlock
     {
+        // v2.4.4：劳作区引用按 Map 缓存。InLaborArea 挂在约 194 个 WorkGiver 方法的 postfix 上，
+        // 玩家派系 pawn 每次工作扫描的每个候选格/物都会调到；旧实现每次调用都做
+        // areaManager.Get<T>() 的 AllAreas 线性遍历，是本 MOD 在主循环里最贵的一段代码。
+        // 区域创建后永不移除（Mutable=false），缓存安全；ConditionalWeakTable 在地图销毁后
+        // 自动释放条目，不会滞留 Map 引用。
+        private static readonly ConditionalWeakTable<Map, Area_PrisonerLabor> areaCache =
+            new ConditionalWeakTable<Map, Area_PrisonerLabor>();
+
+        /// <summary>取某图的劳作区（带缓存；区域还没创建时返回 null 且不缓存，下次重试）。</summary>
+        public static Area_PrisonerLabor AreaFor(Map map)
+        {
+            if (map == null) return null;
+            if (areaCache.TryGetValue(map, out var cached) && cached != null) return cached;
+            var area = map.areaManager?.Get<Area_PrisonerLabor>();
+            if (area != null)
+            {
+                areaCache.Remove(map);
+                areaCache.Add(map, area);
+            }
+            return area;
+        }
+
+        private static void CacheArea(Map map, Area_PrisonerLabor area)
+        {
+            if (map == null || area == null) return;
+            areaCache.Remove(map);
+            areaCache.Add(map, area);
+        }
+
         public static void EnsureArea(AreaManager mgr)
         {
             if (mgr == null) return;
             var area = mgr.Get<Area_PrisonerLabor>();
-            if (area != null) return; // 旧版存档里区域节点仍在，格子已经随区域一起读出来了
+            if (area != null)
+            {
+                CacheArea(mgr.map, area); // 旧版存档里区域节点仍在，格子已经随区域一起读出来了
+                return;
+            }
             area = new Area_PrisonerLabor(mgr);
             mgr.AllAreas.Add(area);
+            CacheArea(mgr.map, area);
 
             // 新版存档：区域本体不落盘，格子从 MapComponent 恢复
             var comp = mgr.map?.GetComponent<MapComponent_PrisonerLaborArea>();
@@ -272,7 +307,7 @@ namespace PrisonersPayToEat2
             if (pawn.Faction != Faction.OfPlayer || pawn.IsPrisonerOfColony) return false;
             var map = pawn.MapHeld;
             if (map == null) return false;
-            var area = map.areaManager?.Get<Area_PrisonerLabor>();
+            var area = AreaFor(map); // v2.4.4：按图缓存，替代每次 Get<T> 的线性扫描
             return area != null && area[c];
         }
     }

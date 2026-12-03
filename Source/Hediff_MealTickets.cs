@@ -57,17 +57,19 @@ namespace PrisonersPayToEat2
             }
         }
 
-        public override Color LabelColor
+        public override Color LabelColor => ColorFor(DisplayTickets());
+
+        /// <summary>
+        /// 余额颜色规则（绿 = 充裕 / 黄 = 一般 / 橙 = 紧张 / 红 = 见底或欠款）。
+        /// v2.4.4 起共用：健康页 hediff 标签与「囚犯」标签页余额列走同一套配色。
+        /// </summary>
+        public static Color ColorFor(float tickets)
         {
-            get
-            {
-                float tickets = DisplayTickets();
-                if (tickets < 0f) return Color.red;   // 欠款
-                if (tickets >= 10f) return Color.green;
-                if (tickets >= 1f) return Color.yellow;
-                if (tickets >= 0.1f) return new Color(1f, 0.5f, 0f);
-                return Color.red;
-            }
+            if (tickets < 0f) return Color.red;   // 欠款
+            if (tickets >= 10f) return Color.green;
+            if (tickets >= 1f) return Color.yellow;
+            if (tickets >= 0.1f) return new Color(1f, 0.5f, 0f);
+            return Color.red;
         }
 
         public override bool ShouldRemove

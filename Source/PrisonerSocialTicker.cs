@@ -53,7 +53,13 @@ namespace PrisonersPayToEat2
             var mgr = PrisonersPayToEat2Manager.Current;
             if (mgr == null) return;
 
-            foreach (var map in game.Maps)
+            TickBody(mgr, now);
+        }
+
+        // v2.4.4：扫描主体与节流分离，Dev 调试指令可绕过节流直接执行一轮（见 DevDebugActions）。
+        internal static void TickBody(PrisonersPayToEat2Manager mgr, int now)
+        {
+            foreach (var map in Current.Game.Maps)
             {
                 if (map == null) continue;
                 var prisoners = map.mapPawns.PrisonersOfColony;
@@ -77,6 +83,33 @@ namespace PrisonersPayToEat2
             SettleFights(mgr, now);
             if (now % BadLoanSweepInterval == 0) SweepBadLoans(mgr);
         }
+
+        /// <summary>Dev 调试：清掉该囚犯指定行为的发起冷却并立即尝试一次（仍走正常判定/概率）。</summary>
+        internal static void DebugForceTry(Pawn pawn, SocialFeatureKind kind)
+        {
+            var mgr = PrisonersPayToEat2Manager.Current;
+            if (mgr == null || pawn == null) return;
+            int now = Find.TickManager.TicksGame;
+            var d = mgr.DataFor(pawn);
+            switch (kind)
+            {
+                case SocialFeatureKind.Begging:
+                    d.lastBegAttemptTick = -1;
+                    TryBeg(pawn, mgr, now);
+                    break;
+                case SocialFeatureKind.Loan:
+                    d.lastLoanAttemptTick = -1;
+                    TryLoan(pawn, mgr, now);
+                    break;
+                default:
+                    d.lastRobAttemptTick = -1;
+                    TryRob(pawn, mgr, now);
+                    break;
+            }
+        }
+
+        /// <summary>Dev 调试：立即执行每日坏账清扫。</summary>
+        internal static void SweepBadLoansNow(PrisonersPayToEat2Manager mgr) => SweepBadLoans(mgr);
 
         // ================= 通用 =================
 

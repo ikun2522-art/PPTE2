@@ -40,7 +40,8 @@ namespace PrisonersPayToEat2
             useMouseIcon = true;
         }
 
-        private Area LaborArea => Map?.areaManager?.Get<Area_PrisonerLabor>();
+        // v2.4.4：走按图缓存（拖拽标定时每帧每格都会访问，Get<T> 是 AllAreas 线性扫描）
+        private Area LaborArea => LaborAreaColonistBlock.AreaFor(Map);
 
         public override AcceptanceReport CanDesignateCell(IntVec3 c)
         {

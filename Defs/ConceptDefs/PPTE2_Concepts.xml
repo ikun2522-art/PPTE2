@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- 游戏内帮助条目（按 ? → 概念标签页）。ConceptDef 的帮助文本字段是 helpText（不是 description）；
+       priority 很大 = 永不自动触发教学弹窗，仅供玩家查阅；主动引导由首次捕获教学信（TutorialHelper）完成。 -->
+  <ConceptDef>
+    <defName>PPTE2_TicketEconomy</defName>
+    <label>meal tickets</label>
+    <helpText>Colony prisoners must pay meal tickets for food. Tickets are earned by working (built-in prisoner labour, or Prison Labor if installed), granted manually, or obtained by selling a non-lethal organ. Manage everything in the "Prisoners" main tab, or via the ticket button on a selected prisoner. Balances also show on the prisoner's health tab.</helpText>
+    <priority>10000</priority>
+    <gameMode>Playing</gameMode>
+  </ConceptDef>
+
+  <ConceptDef>
+    <defName>PPTE2_PrisonerLaborArea</defName>
+    <label>prisoner labor area</label>
+    <helpText>The prisoner labor area (Architect → Zones) forbids colonists from working inside it, leaving the work to prisoners. Prisoners themselves are unaffected.</helpText>
+    <priority>10000</priority>
+    <gameMode>Playing</gameMode>
+  </ConceptDef>
+
+</Defs>

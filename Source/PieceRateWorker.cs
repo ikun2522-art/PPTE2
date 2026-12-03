@@ -86,7 +86,7 @@ namespace PrisonersPayToEat2
                 if (d.wageMode == PieceRateMode.PerHour) return false;
                 if (d.wageMode == PieceRateMode.PerItem) return true;
             }
-            return settings.pieceRateWorkTypes.Contains(wt.defName);
+            return settings.PieceRateSet.Contains(wt.defName); // v2.4.4：HashSet 缓存（工资 ticker 每 10 tick 查询）
         }
 
         /// <summary>Configured per-unit wage, falling back to the prefilled default when unset.</summary>

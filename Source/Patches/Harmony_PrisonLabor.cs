@@ -76,6 +76,13 @@ namespace PrisonersPayToEat2
 
             int ticks = game.tickManager.TicksGame;
             if (ticks % CheckStride != 0) return;
+            TickBody(game, mgr, ticks);
+        }
+
+        // v2.4.4：结算主体与节流分离，Dev 调试指令可绕过节流直接结算一轮（见 DevDebugActions）。
+        internal static void TickBody(Game game, PrisonersPayToEat2Manager mgr, int ticks)
+        {
+            var settings = PrisonersPayToEat2Mod.Settings;
             bool hourlySettle = ticks % TicksPerHour == 0;
 
             foreach (var map in game.Maps)
@@ -88,11 +95,13 @@ namespace PrisonersPayToEat2
                     if (pawn == null || pawn.Dead) continue;
 
                     int id = pawn.thingIDNumber;
-                    bool workingNow = PrisonLaborBridge.IsWorking(pawn);
+                    // v2.4.4：IsWorking 内部已调过一次 CurrentWorkTypeDef，旧实现随后再调一次。
+                    // 合并为单次查询（Dead 已在上面排除，这里补 InMentalState 即与 IsWorking 等价）。
+                    var wt = PrisonLaborBridge.CurrentWorkTypeDef(pawn);
+                    bool workingNow = wt != null && !pawn.InMentalState;
 
                     if (workingNow)
                     {
-                        var wt = PrisonLaborBridge.CurrentWorkTypeDef(pawn);
                         if (wt != null && PieceRateWorker.IsPieceRateActive(pawn, wt))
                         {
                             // piece-rate mode: no hourly accrual (settlement happens on the output
@@ -120,7 +129,7 @@ namespace PrisonersPayToEat2
                         }
                         wasWorking[id] = true;
                     }
-                    else if (wasWorking.ContainsKey(id) && wasWorking[id])
+                    else if (wasWorking.TryGetValue(id, out bool was) && was)
                     {
                         // work session ended: flush the leftover fraction so short shifts pay out
                         float accum = mgr.GetWorkWageAccum(id);

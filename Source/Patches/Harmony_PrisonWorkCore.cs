@@ -52,6 +52,7 @@ namespace PrisonersPayToEat2
             if (guestStatus != GuestStatus.Prisoner) return;
             if (newHost != Faction.OfPlayer) return;
             PrisonerWorkSystem.EnsurePrisonerSetup(PawnRef(__instance));
+            TutorialHelper.NotifyFirstCapture(PawnRef(__instance)); // v2.4.4：首次捕获教学信（每档一次）
         }
     }
 

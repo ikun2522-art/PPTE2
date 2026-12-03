@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_TicketEconomy.label>meal tickets</PPTE2_TicketEconomy.label>
+  <PPTE2_TicketEconomy.helpText>Colony prisoners must pay meal tickets for food. Tickets are earned by working (built-in prisoner labour, or Prison Labor if installed), granted manually, or obtained by selling a non-lethal organ (one kidney / one lung lobe). Manage everything in the "Prisoners" main tab, or via the ticket button on a selected prisoner. Balances also show on the prisoner's Health tab.</PPTE2_TicketEconomy.helpText>
+  <PPTE2_PrisonerLaborArea.label>prisoner labor area</PPTE2_PrisonerLaborArea.label>
+  <PPTE2_PrisonerLaborArea.helpText>The prisoner labor area (Architect → Zones) forbids colonists from working inside it, leaving the work to prisoners. Prisoners themselves are unaffected.</PPTE2_PrisonerLaborArea.helpText>
+</LanguageData>

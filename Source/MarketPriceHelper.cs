@@ -79,7 +79,7 @@ namespace PrisonersPayToEat2
             {
                 if (def == null || def.ingestible == null) continue;
                 if (!def.IsNutritionGivingIngestible) continue;
-                if (s.freeFoodItems != null && s.freeFoodItems.Contains(def.defName)) continue; // 对所有人免费
+                if (s.FreeFoodSet != null && s.FreeFoodSet.Contains(def.defName)) continue; // 对所有人免费（v2.4.4：HashSet 缓存）
                 float cost = (s.customFoodPrices != null && s.customFoodPrices.TryGetValue(def.defName, out float custom))
                     ? custom
                     : FoodMarketValue(def) * s.silverToTicketRate * s.foodPriceMultiplier;
@@ -87,6 +87,20 @@ namespace PrisonersPayToEat2
                 if (cost < best) best = cost;
             }
             return best == float.MaxValue ? 0f : best;
+        }
+
+        // v2.4.4：全 DefDatabase 扫描不便宜，结果每天才可能有意义地变化。
+        // 挨饿警报（每 24 tick 重算）与「囚犯」标签页概览条（每 30 tick）共用这个每日缓存。
+        private static float cheapestDailyCache = -1f;
+        private static int cheapestDailyTick = -1;
+
+        /// <summary>CheapestChargeableBaseCost 的每日缓存版（高频调用方用）。</summary>
+        public static float CheapestChargeableBaseCostCached()
+        {
+            int now = Find.TickManager.TicksGame;
+            if (cheapestDailyTick >= 0 && now - cheapestDailyTick < 60000) return cheapestDailyCache;
+            cheapestDailyTick = now;
+            return cheapestDailyCache = CheapestChargeableBaseCost();
         }
     }
 }
