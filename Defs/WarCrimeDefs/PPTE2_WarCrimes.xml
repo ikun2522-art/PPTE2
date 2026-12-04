@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!--
+    Geneva Checklist（战争罪清单）联动罪行。仅在该 MOD 安装时加载（MayRequire）。
+    checker 用其最基础的具体类 CrimeChecker：登记由本 MOD 代码主动触发（GenevaBridge），
+    不走日内瓦自己的每日自动检查；持续性罪行由我方在登记前做 quadrant 级去重。
+    order 从 101 起，排在其自有罪行之后。
+  -->
+
+  <!-- 器官买卖：摘取战俘器官换取饭票 -->
+  <GenevaChecklist.WarCrimeDef MayRequire="ThatHitmann.GenevaChecklist">
+    <defName>PPTE2_WarCrime_OrganSale</defName>
+    <label>organ trafficking of prisoners of war</label>
+    <description>Harvesting organs from prisoners of war for sale or barter — including exchanging them for food rations — is prohibited.</description>
+    <pastTenseBrief>Harvested a prisoner's organ for meal tickets.</pastTenseBrief>
+    <order>101</order>
+    <genevaConventionLocation>Geneva Conventions Act 1957, Third Schedule, Article 13</genevaConventionLocation>
+    <checker Class="GenevaChecklist.CrimeCheckers.Parents.CrimeChecker"/>
+  </GenevaChecklist.WarCrimeDef>
+
+  <!-- 强迫劳动：以饭票为枷锁迫使战俘工作 -->
+  <GenevaChecklist.WarCrimeDef MayRequire="ThatHitmann.GenevaChecklist">
+    <defName>PPTE2_WarCrime_ForcedLabor</defName>
+    <label>compulsory labour of prisoners of war</label>
+    <description>Compelling prisoners of war to perform labour under duress — including conditioning access to food on work — is prohibited.</description>
+    <pastTenseBrief>Forced a prisoner of war to work for meal tickets.</pastTenseBrief>
+    <order>102</order>
+    <genevaConventionLocation>Geneva Conventions Act 1957, Third Schedule, Article 52</genevaConventionLocation>
+    <checker Class="GenevaChecklist.CrimeCheckers.Parents.CrimeChecker"/>
+  </GenevaChecklist.WarCrimeDef>
+
+  <!-- 债务饥饿：让战俘因付不起饭票而挨饿 -->
+  <GenevaChecklist.WarCrimeDef MayRequire="ThatHitmann.GenevaChecklist">
+    <defName>PPTE2_WarCrime_DebtStarvation</defName>
+    <label>starvation of prisoners of war</label>
+    <description>Withholding sufficient food from prisoners of war — including pricing rations beyond their means — is prohibited.</description>
+    <pastTenseBrief>Let a prisoner starve over unpaid meal tickets.</pastTenseBrief>
+    <order>103</order>
+    <genevaConventionLocation>Geneva Conventions Act 1957, Third Schedule, Article 26</genevaConventionLocation>
+    <checker Class="GenevaChecklist.CrimeCheckers.Parents.CrimeChecker"/>
+  </GenevaChecklist.WarCrimeDef>
+
+  <!-- 纵容监狱暴力：囚犯为饭票互相抢劫而无人制止 -->
+  <GenevaChecklist.WarCrimeDef MayRequire="ThatHitmann.GenevaChecklist">
+    <defName>PPTE2_WarCrime_PrisonerViolence</defName>
+    <label>failure to protect prisoners of war from violence</label>
+    <description>Prisoners of war must at all times be protected against acts of violence, including violence between prisoners over food rations.</description>
+    <pastTenseBrief>Stood by while a prisoner was robbed over meal tickets.</pastTenseBrief>
+    <order>104</order>
+    <genevaConventionLocation>Geneva Conventions Act 1957, Third Schedule, Article 13</genevaConventionLocation>
+    <checker Class="GenevaChecklist.CrimeCheckers.Parents.CrimeChecker"/>
+  </GenevaChecklist.WarCrimeDef>
+
+</Defs>

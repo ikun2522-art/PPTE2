@@ -32,6 +32,9 @@ namespace PrisonersPayToEat2
 
             var msg = "PPTE2_OrganSold".Translate(prisoner.LabelShortCap, organKey, pay, PPTEName.Ticket);
             Messages.Message(msg, prisoner, MessageTypeDefOf.NeutralEvent);
+
+            // v2.4.5：Geneva Checklist 联动——卖器官付款成功登记"器官买卖"战争罪
+            GenevaBridge.RegisterCrime(GenevaBridge.CrimeOrganSale, prisoner);
         }
     }
 }

@@ -102,7 +102,10 @@ namespace PrisonersPayToEat2
 
                     if (workingNow)
                     {
-                        if (wt != null && PieceRateWorker.IsPieceRateActive(pawn, wt))
+                        // v2.4.5：DataFor 一次取出复用——旧实现这里 IsPieceRateActive 与
+                        // EffectiveWageMultiplier 各自再做一次字典查找（每工作囚犯每 10 tick 两次）。
+                        var pd = mgr.DataFor(pawn);
+                        if (PieceRateWorker.IsPieceRateActive(pd, wt))
                         {
                             // piece-rate mode: no hourly accrual (settlement happens on the output
                             // hooks); for research we only track contribution and pay on completion
@@ -111,9 +114,10 @@ namespace PrisonersPayToEat2
                         }
                         else
                         {
-                            string workTypeDefName = wt?.defName;
+                            string workTypeDefName = wt.defName;
                             float wagePerHour = settings.GetWageForWorkType(workTypeDefName);
-                            float perCheck = wagePerHour * settings.wageMultiplier * mgr.EffectiveWageMultiplier(pawn)
+                            float perCheck = wagePerHour * settings.wageMultiplier
+                                             * (pd?.wageMultiplier ?? 1f)
                                              * CheckStride / TicksPerHour;
 
                             float accum = mgr.GetWorkWageAccum(id) + perCheck;

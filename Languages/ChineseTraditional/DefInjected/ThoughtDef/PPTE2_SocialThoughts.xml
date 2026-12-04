@@ -36,4 +36,8 @@
   <PPTE2_LoanRefused.label>借款被拒</PPTE2_LoanRefused.label>
   <PPTE2_LoanRefused.stages.0.label>借款被拒</PPTE2_LoanRefused.stages.0.label>
   <PPTE2_LoanRefused.stages.0.description>我想借點飯票被拒絕了，人心不古。</PPTE2_LoanRefused.stages.0.description>
+  <!-- v2.4.5: COF Execute 連動（殺雞儆猴） -->
+  <PPTE2_WitnessedTorture.label>目睹受刑</PPTE2_WitnessedTorture.label>
+  <PPTE2_WitnessedTorture.stages.0.label>目睹受刑</PPTE2_WitnessedTorture.stages.0.label>
+  <PPTE2_WitnessedTorture.stages.0.description>我親眼看到他們對囚犯用刑，下一個可能就是我。</PPTE2_WitnessedTorture.stages.0.description>
 </LanguageData>

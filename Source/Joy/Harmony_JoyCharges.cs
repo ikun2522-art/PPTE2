@@ -59,10 +59,13 @@ namespace PrisonersPayToEat2
         /// <see cref="PrisonerJoyNeedControl"/>），不再用自定义娱乐条。</summary>
         public static void Accumulate(Pawn pawn, int delta, Building joySource)
         {
+            // v2.4.5：delta<=0 的免费检查排在 FeesApply（含字典查找）之前——本方法在娱乐中的
+            // 囚犯身上每 tick 触发
+            if (delta <= 0) return;
             var s = PrisonersPayToEat2Mod.Settings;
             if (s == null) return;
 
-            if (!FeesApply(pawn) || delta <= 0) return;
+            if (!FeesApply(pawn)) return;
 
             int id = pawn.thingIDNumber;
             accumTicks.TryGetValue(id, out float v);

@@ -284,4 +284,12 @@
   <PPTE2_OrganSaleRequestLetterLabel>囚犯賣器官請求</PPTE2_OrganSaleRequestLetterLabel>
   <PPTE2_RansomRequestLetterLabel>囚犯贖身請求</PPTE2_RansomRequestLetterLabel>
 
+  <!-- v2.4.5: 模組連動設定 -->
+  <PPTE2_ModCompatTitle>模組連動（安裝對應 MOD 後生效）</PPTE2_ModCompatTitle>
+  <PPTE2_EnableGenevaCompat>連動 Geneva Checklist：戰犯清單登記（賣器官/強迫勞動/債務飢餓/監獄暴力）</PPTE2_EnableGenevaCompat>
+  <PPTE2_EnableRimTalkCompat>連動 RimTalk：囚犯 AI 對話（吃不起飯/贖身/賣器官/乞討/借款/搶劫時開口）</PPTE2_EnableRimTalkCompat>
+  <PPTE2_EnableTortureFearCompat>連動 COF's Execute：殺雞儆猴（拷打囚犯時其他囚犯恐懼勞作）</PPTE2_EnableTortureFearCompat>
+  <PPTE2_CompatModMissing>（未安裝）</PPTE2_CompatModMissing>
+  <PPTE2_ModCompatHint>連動均為軟相容：未安裝對應 MOD 時自動停用，不影響其他功能。RimTalk 對話每次觸發都會消耗其 API 額度，已按事件類型逐囚犯冷卻節流。</PPTE2_ModCompatHint>
+
 </LanguageData>

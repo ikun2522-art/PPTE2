@@ -100,6 +100,11 @@ namespace PrisonersPayToEat2
         public float waterPricePerLiter = 0.2f;         // 水单价（饭票/升）
         public float powerPricePerWd = 0.05f;           // 电单价（饭票/Wd）
 
+        // ============ 模组联动（v2.4.5；仅在对应 MOD 安装后生效，未安装时开关无作用） ============
+        public bool enableGenevaIntegration = true;      // Geneva Checklist：战争罪登记
+        public bool enableRimTalkIntegration = true;     // RimTalk：AI 对话（每次触发消耗其 API 额度）
+        public bool enableTortureFearIntegration = true; // COF's Execute：杀鸡儆猴（拷打时其他囚犯恐惧劳作）
+
         // ============ 免付费（全局内容豁免；每囚犯按类别豁免在配置囚犯窗口） ============
         public bool freeAllFood = false;                // 吃任何东西免费
         public bool freeJoyAll = false;                 // 所有囚犯免娱乐费
@@ -205,6 +210,9 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref freeAllFood, "freeAllFood", false);
             Scribe_Values.Look(ref freeJoyAll, "freeJoyAll", false);
             Scribe_Values.Look(ref freeHygieneAll, "freeHygieneAll", false);
+            Scribe_Values.Look(ref enableGenevaIntegration, "enableGenevaIntegration", true);
+            Scribe_Values.Look(ref enableRimTalkIntegration, "enableRimTalkIntegration", true);
+            Scribe_Values.Look(ref enableTortureFearIntegration, "enableTortureFearIntegration", true);
             Scribe_Collections.Look(ref freeFoodItems, "freeFoodItems", LookMode.Value);
             if (freeFoodItems == null) freeFoodItems = new List<string>();
             // 读档后 List 内容已变，丢弃 HashSet 缓存（下次访问重建）
@@ -566,7 +574,8 @@ namespace PrisonersPayToEat2
         private void DrawGeneralTab(Rect rect)
         {
             // Content height: 6 sliders * 54 + 11 checkboxes * 30 + ticket name + child-pay mode + hints (auto height)
-            var view = new Rect(0f, 0f, rect.width - 20f, 1050f);
+            // v2.4.5：+ 联动区块（3 复选 + 提示），1050 → 1230
+            var view = new Rect(0f, 0f, rect.width - 20f, 1230f);
             Widgets.BeginScrollView(rect, ref _generalScroll, view);
 
             float colW = (view.width - 40f) / 2f;
@@ -644,6 +653,21 @@ namespace PrisonersPayToEat2
             GUI.color = Color.white;
             ly += freeHintH + 8f;
 
+            // v2.4.5：模组联动区块——未安装的联动项灰显并标注（开关保留设置值，装回模组即生效）
+            Widgets.Label(new Rect(0f, ly + 2f, colW, 24f), "PPTE2_ModCompatTitle".Translate());
+            ly += 30f;
+            DrawCompatCheckboxRow(0f, ref ly, "PPTE2_EnableGenevaCompat".Translate(),
+                GenevaBridge.Present, ref enableGenevaIntegration);
+            DrawCompatCheckboxRow(0f, ref ly, "PPTE2_EnableRimTalkCompat".Translate(),
+                RimTalkBridge.Present, ref enableRimTalkIntegration);
+            DrawCompatCheckboxRow(0f, ref ly, "PPTE2_EnableTortureFearCompat".Translate(),
+                TortureFearBridge.Present, ref enableTortureFearIntegration);
+            GUI.color = new Color(0.7f, 0.7f, 0.65f);
+            float compatHintH = Text.CalcHeight("PPTE2_ModCompatHint".Translate(), colW);
+            Widgets.Label(new Rect(0f, ly, colW, compatHintH), "PPTE2_ModCompatHint".Translate());
+            GUI.color = Color.white;
+            ly += compatHintH + 8f;
+
             // right column: sliders
             float rx = colW + 40f;
             float ry = 4f;
@@ -672,6 +696,19 @@ namespace PrisonersPayToEat2
             const float labelW = 320f;
             Widgets.Label(new Rect(x, y + 2f, labelW, 24f), label);
             Widgets.Checkbox(new Vector2(x + labelW + 8f, y), ref value);
+            y += 30f;
+        }
+
+        /// <summary>v2.4.5：联动开关行——目标 MOD 未安装时整行灰显并追加"未安装"标注（开关仍可点）。</summary>
+        private static void DrawCompatCheckboxRow(float x, ref float y, string label, bool modPresent, ref bool value)
+        {
+            const float labelW = 320f;
+            string text = modPresent ? label : label + "PPTE2_CompatModMissing".Translate();
+            Color saved = GUI.color;
+            if (!modPresent) GUI.color = new Color(0.6f, 0.6f, 0.6f);
+            Widgets.Label(new Rect(x, y + 2f, labelW + 60f, 24f), text);
+            Widgets.Checkbox(new Vector2(x + labelW + 8f, y), ref value);
+            GUI.color = saved;
             y += 30f;
         }
 

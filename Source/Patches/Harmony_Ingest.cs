@@ -186,6 +186,8 @@ namespace PrisonersPayToEat2
             Messages.Message("PPTE2_NoTicketsBlocked".Translate(ingester.LabelShortCap,
                     cost.ToString("0.##"), PPTEName.Ticket, balance.ToString("0.##")),
                 ingester, MessageTypeDefOf.RejectInput);
+            // v2.4.5：RimTalk 联动——吃不起饭被拦下时让囚犯开口（自带冷却与 API 节流）
+            RimTalkBridge.TalkMealBlocked(ingester, cost);
         }
 
         private static bool ShouldCharge(Pawn ingester, Thing food, out float ticketCost)
@@ -194,8 +196,11 @@ namespace PrisonersPayToEat2
             if (ingester == null || food == null) return false;
             if (!PrisonersPayToEat2Manager.IsTicketSubject(ingester))
             {
-                // 顺带清理拦截提示的节流记录（释放/招募/越狱后不再需要）
-                lastBlockedMsgTick.Remove(ingester.thingIDNumber);
+                // 顺带清理拦截提示的节流记录（释放/招募/越狱后不再需要）。
+                // v2.4.5：Count 守卫——本路径对全图所有动物/殖民者的每一餐都触发，
+                // 表通常为空，空表 Remove 纯属浪费。
+                if (lastBlockedMsgTick.Count > 0)
+                    lastBlockedMsgTick.Remove(ingester.thingIDNumber);
                 return false;
             }
             var s = PrisonersPayToEat2Mod.Settings;

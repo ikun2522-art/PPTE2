@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+  <!-- Geneva Checklist 連動罪行（v2.4.5），僅安裝 Geneva Checklist 時存在 -->
+
+  <PPTE2_WarCrime_OrganSale.label>對戰俘的器官買賣</PPTE2_WarCrime_OrganSale.label>
+  <PPTE2_WarCrime_OrganSale.description>禁止以出售或交換為目的摘取戰俘器官——包括用器官換取食物配給。</PPTE2_WarCrime_OrganSale.description>
+  <PPTE2_WarCrime_OrganSale.pastTenseBrief>摘取了一名囚犯的器官換取飯票。</PPTE2_WarCrime_OrganSale.pastTenseBrief>
+  <PPTE2_WarCrime_OrganSale.genevaConventionLocation>《日內瓦公約法案 1957》第三附表 第13條</PPTE2_WarCrime_OrganSale.genevaConventionLocation>
+
+  <PPTE2_WarCrime_ForcedLabor.label>強迫戰俘勞動</PPTE2_WarCrime_ForcedLabor.label>
+  <PPTE2_WarCrime_ForcedLabor.description>禁止以脅迫手段強迫戰俘勞動——包括把獲得食物與勞動掛鉤。</PPTE2_WarCrime_ForcedLabor.description>
+  <PPTE2_WarCrime_ForcedLabor.pastTenseBrief>強迫一名戰俘為飯票工作。</PPTE2_WarCrime_ForcedLabor.pastTenseBrief>
+  <PPTE2_WarCrime_ForcedLabor.genevaConventionLocation>《日內瓦公約法案 1957》第三附表 第52條</PPTE2_WarCrime_ForcedLabor.genevaConventionLocation>
+
+  <PPTE2_WarCrime_DebtStarvation.label>使戰俘挨餓</PPTE2_WarCrime_DebtStarvation.label>
+  <PPTE2_WarCrime_DebtStarvation.description>禁止不向戰俘提供充足食物——包括把配給定到他們付不起的價格。</PPTE2_WarCrime_DebtStarvation.description>
+  <PPTE2_WarCrime_DebtStarvation.pastTenseBrief>任由一名囚犯因欠飯票挨餓。</PPTE2_WarCrime_DebtStarvation.pastTenseBrief>
+  <PPTE2_WarCrime_DebtStarvation.genevaConventionLocation>《日內瓦公約法案 1957》第三附表 第26條</PPTE2_WarCrime_DebtStarvation.genevaConventionLocation>
+
+  <PPTE2_WarCrime_PrisonerViolence.label>未能保護戰俘免受暴力</PPTE2_WarCrime_PrisonerViolence.label>
+  <PPTE2_WarCrime_PrisonerViolence.description>戰俘在任何時候都必須受到保護、免遭暴力侵害——包括囚犯之間為食物配給而發生的暴力。</PPTE2_WarCrime_PrisonerViolence.description>
+  <PPTE2_WarCrime_PrisonerViolence.pastTenseBrief>坐視一名囚犯因飯票被搶。</PPTE2_WarCrime_PrisonerViolence.pastTenseBrief>
+  <PPTE2_WarCrime_PrisonerViolence.genevaConventionLocation>《日內瓦公約法案 1957》第三附表 第13條</PPTE2_WarCrime_PrisonerViolence.genevaConventionLocation>
+
+</LanguageData>

@@ -183,4 +183,19 @@
       </li>
     </stages>
   </ThoughtDef>
+
+  <!-- v2.4.5 COF Execute 联动（杀鸡儆猴）：目睹同伴被拷打的围观囚犯心情减益 -->
+  <ThoughtDef>
+    <defName>PPTE2_WitnessedTorture</defName>
+    <label>witnessed torture</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stages>
+      <li>
+        <label>witnessed torture</label>
+        <description>I saw what they do to prisoners here. I could be next.</description>
+        <baseMoodEffect>-3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
 </Defs>

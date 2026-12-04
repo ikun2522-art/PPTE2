@@ -77,10 +77,19 @@ namespace PrisonersPayToEat2
         /// </summary>
         public static bool IsPieceRateActive(Pawn pawn, WorkTypeDef wt)
         {
+            // v2.4.5：委托给 data 重载，逻辑单点维护
+            return IsPieceRateActive(PrisonersPayToEat2Manager.Current?.DataFor(pawn), wt);
+        }
+
+        /// <summary>
+        /// 热路径重载（v2.4.5）：调用方已持有该囚犯的 <see cref="PrisonerTicketData"/>。
+        /// 工资 ticker 每 10 tick 对每个工作囚犯调用——旧实现此处再单独做一次 DataFor 字典查找。
+        /// </summary>
+        public static bool IsPieceRateActive(PrisonerTicketData d, WorkTypeDef wt)
+        {
             if (wt == null) return false;
             var settings = PrisonersPayToEat2Mod.Settings;
             if (!settings.enablePieceRate) return false;
-            var d = PrisonersPayToEat2Manager.Current?.DataFor(pawn);
             if (d != null)
             {
                 if (d.wageMode == PieceRateMode.PerHour) return false;

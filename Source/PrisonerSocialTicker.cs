@@ -160,6 +160,8 @@ namespace PrisonersPayToEat2
             var target = PickTarget(beggar, beggar.Map,
                 other => (mgr.Balance(other) <= 0.01f ? -999f : other.relations.OpinionOf(beggar) + Rand.Range(0f, 30f)));
             if (target == null) return;
+            // v2.4.5：RimTalk 联动——乞讨开场白（无论成败，乞丐先开口）
+            RimTalkBridge.TalkBegging(beggar, target);
 
             float opinion = target.relations.OpinionOf(beggar);
             float chance = Mathf.Clamp(s.beggingChanceBase + opinion * s.beggingChancePerOpinion, 0.05f, 0.95f);
@@ -244,6 +246,8 @@ namespace PrisonersPayToEat2
                 borrower, MessageTypeDefOf.NeutralEvent);
             if (s.logVerbose)
                 Log.Message($"[PPTE2] {borrower.LabelShortCap} borrowed {lent:0.##} tickets from {lender.LabelShortCap} at {interest * 100f:0}% interest.");
+            // v2.4.5：RimTalk 联动——借款成交时的感叹
+            RimTalkBridge.TalkLoan(borrower, lender, lent, interest);
         }
 
         // ================= 抢劫 =================
@@ -290,6 +294,8 @@ namespace PrisonersPayToEat2
             });
             if (s.logVerbose)
                 Log.Message($"[PPTE2] {robber.LabelShortCap} is robbing {victim.LabelShortCap} (melee fight started).");
+            // v2.4.5：RimTalk 联动——抢劫开场威胁
+            RimTalkBridge.TalkRobbery(robber, victim);
         }
 
         /// <summary>监控进行中的抢劫打架，分出胜负或超时后结算。</summary>
@@ -349,6 +355,8 @@ namespace PrisonersPayToEat2
                         robber, MessageTypeDefOf.NegativeEvent);
                     if (s.logVerbose)
                         Log.Message($"[PPTE2] {robber.LabelShortCap} robbed {take:0.##} tickets from {victim.LabelShortCap}.");
+                    // v2.4.5：Geneva Checklist 联动——囚犯为饭票互抢得手，登记"纵容监狱暴力"战争罪
+                    GenevaBridge.RegisterCrime(GenevaBridge.CrimePrisonerViolence, victim);
                 }
                 // 双方都倒地（同归于尽）或超时未分胜负：不结算
             }

@@ -23,6 +23,10 @@ namespace PrisonersPayToEat2
             var harmony = new Harmony(PrisonersPayToEat2Mod.HarmonyId + ".lateinit");
             LaborAreaColonistBlock.Apply(harmony);
             HygieneBridge.Apply(harmony);
+            // v2.4.5：RimTalk 联动——注册 pawn 变量与囚犯经济上下文段落（纯注册表写入，无 patch）。
+            // 在这里做而非 MOD 构造函数：保证 RimTalk 程序集已加载（About.xml 的 loadAfter 兜底顺序），
+            // 且其静态注册表此时已可用，注册一次全局持久。
+            RimTalkBridge.RegisterPromptHooks();
             // 囚犯娱乐条：按设置翻转原版 Joy def 的 neverOnPrisoner/colonistsOnly。
             // 必须在 Defs 加载完之后（这里）做，且会和其他 MOD 的同类 XML 补丁共存
             // （装了 Prisoner Recreation 时直接沿用它的改动，见 PrisonerJoyNeedControl）。

@@ -817,6 +817,8 @@ namespace PrisonersPayToEat2
                     p.LabelShortCap, OrganLabel(organKey), PPTEName.Ticket),
                 LetterDefOf.NeutralEvent,
                 p != null && p.Spawned ? new LookTargets(p) : null);
+            // v2.4.5：RimTalk 联动——囚犯提出卖器官时的绝望自白
+            RimTalkBridge.TalkOrganSalePlea(p, OrganLabel(organKey));
         }
 
         /// <summary>玩家拒绝：清掉请求并进入冷却。</summary>
@@ -949,6 +951,8 @@ namespace PrisonersPayToEat2
                     p.LabelShortCap, cost.ToString("0.##"), PPTEName.Ticket),
                 LetterDefOf.NeutralEvent,
                 p != null && p.Spawned ? new LookTargets(p) : null);
+            // v2.4.5：RimTalk 联动——赎身恳求
+            RimTalkBridge.TalkRansomPlea(p, cost);
         }
 
         /// <summary>
@@ -1017,10 +1021,16 @@ namespace PrisonersPayToEat2
             RansomTicker.Tick();
             OrganSaleTicker.Tick();
             PrisonerSocialTicker.Tick();
+            TortureFearBridge.Tick(); // v2.4.5：COF Execute 联动（杀鸡儆猴恐惧窗口扫描，内部自带节流）
             EnsureTicketHediffs();
             // v2.4.3：每日清理 data 里人已彻底消失（死亡/被世界 GC）的条目，防长线存档膨胀。
             // 独立于此处的各 ticker 开关（赎身关闭时也要清）。
-            if (Find.TickManager.TicksGame % 60000 == 0) PruneTicketData();
+            if (Find.TickManager.TicksGame % 60000 == 0)
+            {
+                PruneTicketData();
+                // v2.4.5：Geneva Checklist 联动——每日巡检（强迫劳动/债务饥饿罪行登记）
+                GenevaBridge.DailyCheck(this);
+            }
         }
 
         // 读档 / 开新档时清空进程级缓存。这些表以 thingIDNumber 为键（读档后编号会复用），
@@ -1042,6 +1052,9 @@ namespace PrisonersPayToEat2
             // v2.4.4：以 thingIDNumber 为键的 UI 缓存一并清理（编号跨存档复用）
             Harmony_UI.ResetTransientState();
             PawnColumnWorker_TicketBalance.ResetTransientState();
+            // v2.4.5：联动模块的进程级状态（RimTalk 对话节流、COF 恐惧窗口）
+            RimTalkBridge.ResetTransientState();
+            TortureFearBridge.ResetTransientState();
         }
 
         /// <summary>
@@ -1052,7 +1065,10 @@ namespace PrisonersPayToEat2
         private void EnsureTicketHediffs()
         {
             int now = Find.TickManager.TicksGame;
-            if (now - lastHediffCheckTick < 120) return; // check every 0.05 day
+            // v2.4.5：120 → 300 tick。每轮对每个在押囚犯做三件幂等守卫（工作设置补全/娱乐条同步/
+            // hediff 补齐），它们只在捕获、设置切换等罕见事件后才真正有活干；300 tick（现实 5 秒）
+            // 的巡检延迟玩家无感知，大地图多囚犯存档里开销省一半以上。
+            if (now - lastHediffCheckTick < 300) return;
             lastHediffCheckTick = now;
 
             if (ticketHediffDef == null)

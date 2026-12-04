@@ -139,6 +139,16 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 
 ## 🐛 更新日志 / Changelog
 
+### v2.4.5
+- ✨ **联动 Geneva Checklist（战争罪清单）**：本 MOD 的四种行为会带受害者名字登记进战犯清单——器官买卖（卖器官付款成功）、纵容监狱暴力（囚犯抢劫得手）、强迫劳动（内置劳工系统开工中的囚犯，每日巡检）、债务饥饿（囚犯因付不起饭票挨饿，每日巡检）。持续性罪行与日内瓦自有罪行同语义：同一受害者 15 天内不重复登记。
+- ✨ **联动 RimTalk（AI 对话）**：向 RimTalk 注入囚犯饭票上下文（`{{pawn.mealtickets}}` 变量 + 余额/欠款/动机/已卖器官/未还借款段落），AI 对话时囚犯知道自己的经济处境；关键时刻囚犯会主动开口：吃不起饭被拦、提出赎身、请求卖器官、乞讨、借款、抢劫。每次触发真实消耗 RimTalk 的 API 额度，已按事件类型逐囚犯冷却节流，可在设置中整体关闭。
+- ✨ **联动 COF's Execute（杀鸡儆猴）**：地图上有囚犯被拷打/处刑时，同图其他囚犯陷入恐惧——工作动机强力提升且保底不敢怠工，持续到最后一次拷打结束后 6 小时；恐惧刚蔓延时围观囚犯获得短期心情减益「目睹受刑」。
+- ⚡ **性能收尾**：工资 ticker 内同一囚犯不再重复查表；hediff 巡检从每 120 tick 降到每 300 tick；进食守卫对非付费主体（动物/殖民者每餐）不再做空表删除；娱乐计费先做免费检查再做字典查找。
+- ✨ **Geneva Checklist integration**: four behaviors are now registered in the war-crime checklist with named victims — organ trafficking (successful organ-sale surgery), condoning prison violence (successful ticket robbery), compulsory labor (prisoners working under the built-in labor system, daily check), and starvation by debt (prisoners going hungry because they cannot afford food, daily check). Ongoing crimes dedupe per victim per quadrum, same as Geneva's own daily crimes.
+- ✨ **RimTalk integration**: injects prisoner ticket context (`{{pawn.mealtickets}}` variable + a balance/debt/motivation/sold-organs/loans section) so AI-generated prisoner dialogue knows their economic situation; prisoners also speak up at key moments — denied food, ransom plea, organ-sale offer, begging, borrowing, robbery. Each accepted trigger spends real RimTalk API quota, so per-prisoner per-type cooldowns apply and a master toggle is available in settings.
+- ✨ **COF's Execute integration (make an example)**: while a prisoner is being tortured/executed on a map, other prisoners there are frightened into working — motivation gets a strong boost with a floor (no slacking), lasting 6 hours after the last session; witnesses get a short "witnessed torture" mood debuff.
+- ⚡ Performance: the wage ticker no longer re-queries per-prisoner data twice per cycle; the ticket-hediff sweep runs every 300 ticks instead of 120; the ingest guard no longer prunes an empty throttle table for every animal meal; joy-fee accumulation checks the free delta before dictionary lookups.
+
 ### v2.4.4
 - ✨ **首次捕获教学信**：每个存档第一次捕获囚犯时发一封信，三句话说清饭票经济循环（吃饭扣饭票 → 工作赚钱或手动发放 → 「囚犯」标签页/囚犯身上的按钮管理）；配套游戏内帮助条目（按 ❔ 可查「饭票」「囚犯劳作区」两个概念）。
 - ✨ **「囚犯」标签页新增经济概览条**：在押人数 · 流通饭票 · 吃不起饭人数（红色）· 待批请求（金色，点击列出对应囚犯、选中即跳转并打开其饭票菜单）——赎身/卖器官/借款请求不再被消息流淹没。
@@ -212,6 +222,10 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 |------|------|------|
 | [Harmony](https://github.com/pardeike/HarmonyRimWorld/releases/latest) | ✅ 必须 | 补丁框架 |
 | [Prison Labor](https://steamcommunity.com/sharedfiles/filedetails/?id=1899474310) | ⭕ 可选 | v2.3 起内置囚犯劳工系统；安装后由 Prison Labor 接管工作分配 |
+| [Dubs Bad Hygiene](https://steamcommunity.com/sharedfiles/filedetails/?id=836308268) | ⭕ 可选 | 启用卫生费（上厕所/洗澡按水电扣饭票） |
+| [Geneva Checklist](https://steamcommunity.com/workshop/filedetails/?id=3339044171) | ⭕ 可选（v2.4.5） | 卖器官/强迫劳动/债务饥饿/监狱暴力登记为战争罪 |
+| [RimTalk](https://steamcommunity.com/sharedfiles/filedetails/?id=3551203752) | ⭕ 可选（v2.4.5） | 囚犯 AI 对话感知饭票经济，关键时刻主动开口 |
+| [COF's Execute](https://steamcommunity.com/sharedfiles/filedetails/?id=3849375119) | ⭕ 可选（v2.4.5） | 杀鸡儆猴：拷打时其他囚犯恐惧劳作 |
 
 RimWorld **1.6 / 1.7** supported.
 

@@ -284,4 +284,12 @@
   <PPTE2_OrganSaleRequestLetterLabel>囚人の臓器売却申請</PPTE2_OrganSaleRequestLetterLabel>
   <PPTE2_RansomRequestLetterLabel>囚人の贖身申請</PPTE2_RansomRequestLetterLabel>
 
+  <!-- v2.4.5: MOD 連携設定 -->
+  <PPTE2_ModCompatTitle>MOD 連携（対応 MOD 導入時のみ有効）</PPTE2_ModCompatTitle>
+  <PPTE2_EnableGenevaCompat>Geneva Checklist 連携：戦争犯罪を記録（臓器売買/強制労働/債務による飢餓/監獄内暴力）</PPTE2_EnableGenevaCompat>
+  <PPTE2_EnableRimTalkCompat>RimTalk 連携：囚人 AI 会話（食事拒否/贖身嘆願/臓器売却/乞食/借金/強奪時に発言）</PPTE2_EnableRimTalkCompat>
+  <PPTE2_EnableTortureFearCompat>COF's Execute 連携：見せしめ効果（囚人が拷打されている間、他の囚人が恐怖で勤勉に）</PPTE2_EnableTortureFearCompat>
+  <PPTE2_CompatModMissing>（未導入）</PPTE2_CompatModMissing>
+  <PPTE2_ModCompatHint>すべての連携はソフト互換です：対象 MOD が無ければ自動で無効化され、他機能に影響しません。RimTalk の会話は発生ごとに API 枠を消費します（囚人ごと・種類ごとにクールダウンあり）。</PPTE2_ModCompatHint>
+
 </LanguageData>

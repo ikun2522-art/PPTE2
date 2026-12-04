@@ -48,7 +48,13 @@ namespace PrisonersPayToEat2
                 if (food.CurLevelPercentage > 0.5f) perDay += WellFedRisePerDay;
                 else if (food.CurLevelPercentage < 0.25f) perDay -= HungryFallPerDay;
             }
+            // v2.4.5：COF Execute 联动（杀鸡儆猴）——同图有囚犯被拷打时，恐惧驱动劳动：
+            // 动机获得强力加成且不低于保底下限（不敢怠工）
+            bool feared = TortureFearBridge.FearActiveOn(pawn.MapHeld);
+            if (feared) perDay += TortureFearBridge.FearRisePerDay;
             CurLevel = Mathf.Clamp01(CurLevel + perDay * IntervalTicks / 60000f);
+            if (feared && CurLevel < TortureFearBridge.FearMotivationFloor)
+                CurLevel = TortureFearBridge.FearMotivationFloor;
         }
 
         /// <summary>有存活、未倒地的自由殖民者在附近（看管加成）。</summary>

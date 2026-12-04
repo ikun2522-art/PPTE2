@@ -284,4 +284,12 @@
   <PPTE2_OrganSaleRequestLetterLabel>Prisoner organ sale request</PPTE2_OrganSaleRequestLetterLabel>
   <PPTE2_RansomRequestLetterLabel>Prisoner ransom request</PPTE2_RansomRequestLetterLabel>
 
+  <!-- v2.4.5: mod integration settings -->
+  <PPTE2_ModCompatTitle>Mod integration (active only when the target mod is installed)</PPTE2_ModCompatTitle>
+  <PPTE2_EnableGenevaCompat>Geneva Checklist: register war crimes (organ sales / forced labor / debt starvation / prison violence)</PPTE2_EnableGenevaCompat>
+  <PPTE2_EnableRimTalkCompat>RimTalk: prisoner AI dialogue (speaks up when denied food, pleading ransom, selling organs, begging, borrowing, robbing)</PPTE2_EnableRimTalkCompat>
+  <PPTE2_EnableTortureFearCompat>COF's Execute: make an example (torture on the map frightens other prisoners into working hard)</PPTE2_EnableTortureFearCompat>
+  <PPTE2_CompatModMissing> (not installed)</PPTE2_CompatModMissing>
+  <PPTE2_ModCompatHint>All integrations are soft-compat: they disable automatically when the target mod is absent and never affect other features. RimTalk dialogue consumes its API quota on each accepted trigger; cooldowns apply per prisoner per event type.</PPTE2_ModCompatHint>
+
 </LanguageData>
