@@ -88,7 +88,12 @@ namespace PrisonersPayToEat2
             foreach (var map in game.Maps)
             {
                 if (map == null) continue;
-                var list = map.mapPawns.PrisonersOfColony;
+                // v2.4.6：换用 PrisonersOfColonySpawned（原版持续维护的缓存列表，取用 O(1)）。
+                // 本循环每 10 tick 跑一遍，旧实现用的 PrisonersOfColony 每次调用都 Clear+全量过滤
+                // 重建（其 AllPawns 还会递归扫描全图容器），是本 MOD 稳态开销的最大头。
+                // 未生成的囚犯（休眠舱/容器/跨图转移中）没有进行中的工作，时薪累计与它们无关；
+                // 其残留累积由下面的小时级清理（仍走完整列表）兜底。
+                var list = map.mapPawns.PrisonersOfColonySpawned;
                 for (int i = 0; i < list.Count; i++)
                 {
                     var pawn = list[i];
@@ -153,6 +158,7 @@ namespace PrisonersPayToEat2
             if (hourlySettle)
             {
                 // prune state for prisoners that left the map or died
+                // （这里仍用含未生成囚犯的完整列表：休眠舱/转移中的囚犯保留累积，避免途中被清）
                 var live = new HashSet<int>();
                 foreach (var map in game.Maps)
                 {

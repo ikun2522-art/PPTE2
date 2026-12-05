@@ -44,11 +44,13 @@ namespace PrisonersPayToEat2
             foreach (var map in game.Maps)
             {
                 if (map == null) continue;
-                var prisoners = map.mapPawns.PrisonersOfColony;
+                // v2.4.6：换用 PrisonersOfColonySpawned 缓存列表（本循环本就只处理已生成囚犯），
+                // 不再每次调用都全量重建 PrisonersOfColony
+                var prisoners = map.mapPawns.PrisonersOfColonySpawned;
                 for (int i = 0; i < prisoners.Count; i++)
                 {
                     var pawn = prisoners[i];
-                    if (pawn == null || pawn.Dead || !pawn.Spawned) continue;
+                    if (pawn == null || pawn.Dead) continue;
                     if (pawn.needs?.food == null) continue;
 
                     var d = mgr.DataFor(pawn);

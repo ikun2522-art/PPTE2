@@ -95,14 +95,16 @@ namespace PrisonersPayToEat2
             {
                 var map = maps[m];
                 if (map == null || !map.IsPlayerHome) continue;
-                var prisoners = map.mapPawns.PrisonersOfColony;
+                // v2.4.6：换用 PrisonersOfColonySpawned 缓存列表（拷打/围观本就只对已生成囚犯有意义），
+                // 不再每次调用都全量重建 PrisonersOfColony
+                var prisoners = map.mapPawns.PrisonersOfColonySpawned;
 
                 // 找正在被拷打的囚犯（受害者）
                 Pawn victim = null;
                 for (int i = 0; i < prisoners.Count; i++)
                 {
                     var p = prisoners[i];
-                    if (p == null || p.Dead || !p.Spawned) continue;
+                    if (p == null || p.Dead) continue;
                     var set = p.health?.hediffSet;
                     if (set != null && set.GetFirstHediffOfDef(AbuseHediffDef) != null)
                     {
@@ -124,7 +126,7 @@ namespace PrisonersPayToEat2
                         for (int i = 0; i < prisoners.Count; i++)
                         {
                             var witness = prisoners[i];
-                            if (witness == null || witness.Dead || !witness.Spawned || witness == victim) continue;
+                            if (witness == null || witness.Dead || witness == victim) continue;
                             witness.needs?.mood?.thoughts?.memories?.TryGainMemory(thought, victim);
                         }
                     }

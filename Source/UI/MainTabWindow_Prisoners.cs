@@ -159,11 +159,13 @@ namespace PrisonersPayToEat2
             bool checkAfford = !s.allowMealDebt && !s.freeAllFood;
             float cheapest = checkAfford ? MarketPriceHelper.CheapestChargeableBaseCostCached() : 0f;
 
-            var prisoners = map.mapPawns.PrisonersOfColony;
+            // v2.4.6：换用 PrisonersOfColonySpawned 缓存列表（概览统计本就只算已生成囚犯），
+            // 不再每 30 tick 全量重建 PrisonersOfColony
+            var prisoners = map.mapPawns.PrisonersOfColonySpawned;
             for (int i = 0; i < prisoners.Count; i++)
             {
                 var p = prisoners[i];
-                if (p == null || p.Dead || !p.Spawned) continue;
+                if (p == null || p.Dead) continue;
                 prisonerCount++;
                 float bal = mgr.Balance(p);
                 if (bal > 0f) tickets += bal;

@@ -139,6 +139,20 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 
 ## 🐛 更新日志 / Changelog
 
+### v2.4.6
+- ⚡ **性能极致化**：所有周期扫描改用原版持续维护的「已生成囚犯」缓存列表（工资结算每 10 tick、囚犯社会行为每 250 tick、器官贩卖每 500 tick、杀鸡儆猴每 600 tick、警报与概览条）——原先每次调用都要清空并全图重建囚犯列表（其内部还会递归扫描全图容器），是本 MOD 稳态开销的最大头。
+- ⚡ 管理器组件引用按 Game 实例缓存：进食扣费/食物搜索否决/工资结算/UI 等热路径每次事件原先要重复线性扫描组件列表 2~4 次，现在是一次引用比较。
+- ⚡ 进食计费的弱引用登记表加空表短路：全图生物（动物/殖民者/访客）的每一餐不再做无谓的加锁表操作。
+- ⚡ 收工计件结算先判囚犯身份再查工种：殖民者/动物收工零开销。
+- ⚡ 「囚犯吃不起饭」警报按 tick 缓存结果：鼠标悬停警报时原版会每帧重查，现在不再每帧全图扫描。
+- ℹ️ 功能行为与 v2.4.5 完全一致，老存档直接升级。
+- ⚡ **Performance overhaul**: all periodic scans now use the game's continuously-maintained spawned-prisoner list (wage ticker every 10 ticks, prisoner social behavior every 250, organ sale every 500, torture-fear every 600, alert and tab summary) — previously every call rebuilt the full prisoner list, including a recursive scan of all map containers; this was the mod's biggest steady-state cost.
+- ⚡ The manager component reference is cached per Game instance: hot paths (meal charging / food-search veto / wage payout / UI) used to linearly re-scan the component list 2–4 times per event, now it's a single reference compare.
+- ⚡ The weak-reference meal-charge table short-circuits when empty: every meal of every creature on the map (animals/colonists/visitors) no longer pays for a locked table operation.
+- ⚡ Piece-rate job-done settlement checks prisoner status before the work type: colonist/animal job completions cost nothing.
+- ⚡ The "prisoners can't afford food" alert caches its report per tick: the game re-queries it every frame while hovered — no more per-frame full-map scans.
+- ℹ️ Behavior is identical to v2.4.5; old saves upgrade in place.
+
 ### v2.4.5
 - ✨ **联动 Geneva Checklist（战争罪清单）**：本 MOD 的四种行为会带受害者名字登记进战犯清单——器官买卖（卖器官付款成功）、纵容监狱暴力（囚犯抢劫得手）、强迫劳动（内置劳工系统开工中的囚犯，每日巡检）、债务饥饿（囚犯因付不起饭票挨饿，每日巡检）。持续性罪行与日内瓦自有罪行同语义：同一受害者 15 天内不重复登记。
 - ✨ **联动 RimTalk（AI 对话）**：向 RimTalk 注入囚犯饭票上下文（`{{pawn.mealtickets}}` 变量 + 余额/欠款/动机/已卖器官/未还借款段落），AI 对话时囚犯知道自己的经济处境；关键时刻囚犯会主动开口：吃不起饭被拦、提出赎身、请求卖器官、乞讨、借款、抢劫。每次触发真实消耗 RimTalk 的 API 额度，已按事件类型逐囚犯冷却节流，可在设置中整体关闭。

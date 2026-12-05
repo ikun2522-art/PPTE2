@@ -62,21 +62,25 @@ namespace PrisonersPayToEat2
             foreach (var map in Current.Game.Maps)
             {
                 if (map == null) continue;
-                var prisoners = map.mapPawns.PrisonersOfColony;
+                // v2.4.6：换用 PrisonersOfColonySpawned——原版在 pawn 注册/注销/身份变更时持续维护
+                // 的缓存列表，取用 O(1)。旧实现用的 PrisonersOfColony 每次调用都 Clear+全量过滤重建
+                // （其内部的 AllPawns 还会递归扫描全图容器找未生成 pawn），而本 ticker 与 PickTarget
+                // 本来就跳过 !Spawned 的目标，语义不变；且整轮只取一次并传下去，不再让每个
+                // PickTarget 各自重建一遍。未生成的囚犯没有地图上下文，本就不参与社会行为。
+                var prisoners = map.mapPawns.PrisonersOfColonySpawned;
                 for (int i = 0; i < prisoners.Count; i++)
                 {
                     var pawn = prisoners[i];
                     if (pawn == null || pawn.Dead || pawn.Downed || pawn.InMentalState) continue;
-                    // 未生成在地图上的囚犯（被装进容器/休眠舱/跨图转移中）pawn.Map 为 null，
-                    // 后面的 PickTarget 会在 map.mapPawns 上抛空引用
-                    if (!pawn.Spawned || pawn.MapHeld == null) continue;
                     // v2.4.3：越狱中的囚犯不参与任何社会行为——越狱不是 mental state，
                     // 旧实现会把越狱者从 lord job 里拽出来互殴（吃饭收费路径早就排了，这里漏了）
                     if (Harmony_Ingest.InPrisonBreak(pawn)) continue;
 
-                    TryBeg(pawn, mgr, now);
-                    TryLoan(pawn, mgr, now);
-                    TryRob(pawn, mgr, now);
+                    // v2.4.6：每囚犯只取一次数据，三个行为共用（旧实现各入口再各自 DataFor 一次）
+                    var data = mgr.DataFor(pawn);
+                    TryBeg(pawn, data, mgr, now, prisoners);
+                    TryLoan(pawn, data, mgr, now, prisoners);
+                    TryRob(pawn, data, mgr, now, prisoners);
                 }
             }
 
@@ -91,19 +95,20 @@ namespace PrisonersPayToEat2
             if (mgr == null || pawn == null) return;
             int now = Find.TickManager.TicksGame;
             var d = mgr.DataFor(pawn);
+            var prisoners = pawn.MapHeld?.mapPawns?.PrisonersOfColonySpawned;
             switch (kind)
             {
                 case SocialFeatureKind.Begging:
                     d.lastBegAttemptTick = -1;
-                    TryBeg(pawn, mgr, now);
+                    TryBeg(pawn, d, mgr, now, prisoners);
                     break;
                 case SocialFeatureKind.Loan:
                     d.lastLoanAttemptTick = -1;
-                    TryLoan(pawn, mgr, now);
+                    TryLoan(pawn, d, mgr, now, prisoners);
                     break;
                 default:
                     d.lastRobAttemptTick = -1;
-                    TryRob(pawn, mgr, now);
+                    TryRob(pawn, d, mgr, now, prisoners);
                     break;
             }
         }
@@ -119,19 +124,19 @@ namespace PrisonersPayToEat2
             return lastTick < 0 || (now - lastTick) >= (int)(cooldownDays * 60000f);
         }
 
-        /// <summary>选一个同地图的囚犯目标：按分数选最高的（分数越高越可能被选中）。</summary>
-        private static Pawn PickTarget(Pawn self, Map map, System.Func<Pawn, float> score)
+        /// <summary>选一个同地图的囚犯目标：按分数选最高的（分数越高越可能被选中）。
+        /// v2.4.6：候选列表由调用方传入（整轮扫描共享同一份，不再每次发起尝试都重建）。</summary>
+        private static Pawn PickTarget(Pawn self, Map map, List<Pawn> prisoners, System.Func<Pawn, float> score)
         {
-            if (self == null || map == null) return null; // 未生成的囚犯没有地图
+            if (self == null || map == null || prisoners == null) return null; // 未生成的囚犯没有地图
             Pawn best = null;
             float bestScore = float.NegativeInfinity;
-            var prisoners = map.mapPawns.PrisonersOfColony;
             for (int i = 0; i < prisoners.Count; i++)
             {
                 var other = prisoners[i];
                 if (other == null || other == self || other.Dead || other.Downed || other.InMentalState) continue;
-                // v2.4.3：未生成的目标（休眠舱等）没有 Spawned，且越狱中的囚犯不该被拽出来互动
-                if (!other.Spawned || Harmony_Ingest.InPrisonBreak(other)) continue;
+                // v2.4.3：越狱中的囚犯不该被拽出来互动（传入的是 spawned 缓存列表，无需再查 Spawned）
+                if (Harmony_Ingest.InPrisonBreak(other)) continue;
                 float s = score(other);
                 if (s > bestScore)
                 {
@@ -144,11 +149,11 @@ namespace PrisonersPayToEat2
 
         // ================= 乞讨 =================
 
-        private static void TryBeg(Pawn beggar, PrisonersPayToEat2Manager mgr, int now)
+        private static void TryBeg(Pawn beggar, PrisonerTicketData data, PrisonersPayToEat2Manager mgr, int now, List<Pawn> prisoners)
         {
             var s = PrisonersPayToEat2Mod.Settings;
-            if (!mgr.FeatureAllowed(beggar, SocialFeatureKind.Begging)) return;
-            var data = mgr.DataFor(beggar);
+            // v2.4.6：FeatureAllowed 展开为「全局开关 × 每囚犯设置」两级直查，共用 TickBody 已取出的 data
+            if (!s.enableBegging || mgr.FeatureSetting(data, SocialFeatureKind.Begging) == PPTE2SocialSetting.Deny) return;
             if (!CooldownReady(data.lastBegAttemptTick, now, s.beggingCooldownDays)) return;
             if (mgr.AvailableBalance(beggar) >= s.loanTriggerBalance) return; // 不穷不讨（儿童可算上父母代付）
             // 需要有点"惨"：饿或心情差
@@ -157,7 +162,7 @@ namespace PrisonersPayToEat2
             data.lastBegAttemptTick = now;
 
             // 目标：偏向对我好感度高 + 有余额的囚犯
-            var target = PickTarget(beggar, beggar.Map,
+            var target = PickTarget(beggar, beggar.Map, prisoners,
                 other => (mgr.Balance(other) <= 0.01f ? -999f : other.relations.OpinionOf(beggar) + Rand.Range(0f, 30f)));
             if (target == null) return;
             // v2.4.5：RimTalk 联动——乞讨开场白（无论成败，乞丐先开口）
@@ -190,11 +195,10 @@ namespace PrisonersPayToEat2
 
         // ================= 借款 =================
 
-        private static void TryLoan(Pawn borrower, PrisonersPayToEat2Manager mgr, int now)
+        private static void TryLoan(Pawn borrower, PrisonerTicketData data, PrisonersPayToEat2Manager mgr, int now, List<Pawn> prisoners)
         {
             var s = PrisonersPayToEat2Mod.Settings;
-            if (!mgr.FeatureAllowed(borrower, SocialFeatureKind.Loan)) return;
-            var data = mgr.DataFor(borrower);
+            if (!s.enableLoans || mgr.FeatureSetting(data, SocialFeatureKind.Loan) == PPTE2SocialSetting.Deny) return;
             if (!CooldownReady(data.lastLoanAttemptTick, now, s.loanCooldownDays)) return;
             if (mgr.AvailableBalance(borrower) >= s.loanTriggerBalance) return;
             if (mgr.HasOutstandingLoans(borrower)) return; // 已有借款不能再借，防止债务链
@@ -202,7 +206,7 @@ namespace PrisonersPayToEat2
 
             // 找贷方：余额充裕（>=3 倍触发线）、对我好感度高者优先
             float lenderMin = s.loanTriggerBalance * 3f;
-            var lender = PickTarget(borrower, borrower.Map, other =>
+            var lender = PickTarget(borrower, borrower.Map, prisoners, other =>
             {
                 if (!mgr.FeatureAllowed(other, SocialFeatureKind.Loan)) return float.NegativeInfinity;
                 if (mgr.Balance(other) < lenderMin) return float.NegativeInfinity;
@@ -252,11 +256,10 @@ namespace PrisonersPayToEat2
 
         // ================= 抢劫 =================
 
-        private static void TryRob(Pawn robber, PrisonersPayToEat2Manager mgr, int now)
+        private static void TryRob(Pawn robber, PrisonerTicketData data, PrisonersPayToEat2Manager mgr, int now, List<Pawn> prisoners)
         {
             var s = PrisonersPayToEat2Mod.Settings;
-            if (!mgr.FeatureAllowed(robber, SocialFeatureKind.Robbery)) return;
-            var data = mgr.DataFor(robber);
+            if (!s.enableRobbery || mgr.FeatureSetting(data, SocialFeatureKind.Robbery) == PPTE2SocialSetting.Deny) return;
             if (!CooldownReady(data.lastRobAttemptTick, now, s.robberyCooldownDays)) return;
             if (mgr.AvailableBalance(robber) >= s.loanTriggerBalance) return; // 有钱不抢（儿童可算上父母代付）
             if (robber.needs?.food == null || robber.needs.food.CurLevel >= s.robberyHungerThreshold) return; // 不够饿不抢
@@ -268,7 +271,7 @@ namespace PrisonersPayToEat2
             // 目标：有票 + 格斗弱 + 无暴力（更好欺负）优先
             // 分数 = 余额加成 - 格斗等级 + 无暴力加成 + 随机
             // v2.4.3：躺在医疗床上等待治疗的受害者排除在外（抢劫会把伤员强行拽下床）
-            var victim = PickTarget(robber, robber.Map, other =>
+            var victim = PickTarget(robber, robber.Map, prisoners, other =>
                 mgr.Balance(other) <= 0.01f ? float.NegativeInfinity
                 : other.InBed() && HealthAIUtility.ShouldBeTendedNowByPlayer(other) ? float.NegativeInfinity
                 : mgr.Balance(other) * 0.2f

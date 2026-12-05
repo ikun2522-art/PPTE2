@@ -149,7 +149,9 @@
 <b>联动 COF's Execute</b>——杀鸡儆猴：地图上有囚犯被拷打/处刑时，同图其他囚犯陷入恐惧，工作动机强力提升并保底不敢怠工，围观的囚犯获得短期心情减益。
 性能收尾：工资结算不再重复查表、hediff 巡检降频、进食/娱乐守卫短路优化。
 
-<size=14><color=#888888>由 ZCode（deepseek-v4-flash/deepseek-v4-pro/deepseek-v4.1-flash/glm-5.2/glm-5.3/glm-5.4/kimi-k3/kimi-k3.1-pro） 制作 · 版本 2.4.5 · 适配 RimWorld 1.6 / 1.7</color></size>
+■ <b>v2.4.6 · 性能极致化</b>：所有周期扫描改用原版持续维护的「已生成囚犯」缓存列表（工资结算每 10 tick、囚犯社会行为每 250 tick、器官贩卖每 500 tick、杀鸡儆猴每 600 tick、警报与概览条）——原先每次调用都要清空并全图重建囚犯列表（内部还会递归扫描全图容器），是本 MOD 稳态开销的最大头；管理器组件引用按存档实例缓存，进食扣费/食物搜索/工资结算/UI 等热路径不再重复线性扫描；进食计费表空表短路，全图生物（动物/殖民者）的每一餐省一次加锁操作；收工计件结算先判囚犯身份，殖民者/动物收工零开销；「囚犯吃不起饭」警报按 tick 缓存，鼠标悬停警报不再每帧全图扫描。功能行为与 v2.4.5 完全一致，老存档直接升级。
+
+<size=14><color=#888888>由 ZCode（deepseek-v4-flash/deepseek-v4-pro/deepseek-v4.1-flash/glm-5.2/glm-5.3/glm-5.4/kimi-k3/kimi-k3.1-pro） 制作 · 版本 2.4.6 · 适配 RimWorld 1.6 / 1.7</color></size>
 ]]></description>
   <modDependencies>
     <li>

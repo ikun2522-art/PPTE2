@@ -140,6 +140,10 @@ namespace PrisonersPayToEat2
             {
                 if (__state == null || condition != JobCondition.Succeeded) return;
                 var pawn = __state.pawn;
+                // v2.4.6：本补丁挂在全图所有 pawn 的收工路径上（殖民者/访客/牲口运货都算），
+                // 先按囚犯身份过滤再查工种——旧实现反过来，非囚犯的每次收工都白跑一遍
+                // HasSpecificUnit 的 HashSet/缓存查找。
+                if (pawn == null || !pawn.IsPrisonerOfColony) return;
                 var wt = __state.job?.workGiverDef?.workType;
                 PieceRateWorker.CreditJobDone(pawn, wt);
             }

@@ -31,6 +31,9 @@ namespace PrisonersPayToEat2
         }
 
         private static readonly ConditionalWeakTable<Thing, IngestEvent> pending = new ConditionalWeakTable<Thing, IngestEvent>();
+        // v2.4.6：CWT 没有 Count；用镜像计数让"不适用"路径（全图动物/殖民者的每一餐都会走到）
+        // 在表空时跳过带锁的 Remove。表只在一次 Ingested 的前后缀之间非空，计数严格跟住增删。
+        private static int pendingCount;
 
         // 赊账关闭时"没钱不吃"的提示节流：同一囚犯每 0.1 天最多弹一次消息
         // （进食尝试会随饥饿周期反复发生，不节流会刷屏）。
@@ -49,6 +52,9 @@ namespace PrisonersPayToEat2
         {
             lastBlockedMsgTick.Clear();
             lastCreditMsgTick.Clear();
+            // pending 以 Thing 引用为键（跨存档不复用），事实上只在单次 Ingested 调用期间非空；
+            // 镜像计数归零即可，弱引用条目随旧存档的 Thing 被 GC 自然回收
+            pendingCount = 0;
         }
 
         [HarmonyPrefix]
@@ -60,7 +66,8 @@ namespace PrisonersPayToEat2
             if (!ShouldCharge(ingester, __instance, out float unitCost))
             {
                 // 防御性清理：若上一次 Ingested 异常中断留下了条目，别让这次误扣费
-                pending.Remove(__instance);
+                // （v2.4.6：表空时跳过带锁的 CWT Remove——绝大多数进食走这条路）
+                if (pendingCount > 0 && pending.Remove(__instance)) pendingCount--;
                 return true;
             }
             var evt = new IngestEvent();
@@ -84,8 +91,9 @@ namespace PrisonersPayToEat2
                 }
             }
 
-            pending.Remove(__instance);
+            if (pendingCount > 0 && pending.Remove(__instance)) pendingCount--;
             pending.Add(__instance, evt);
+            pendingCount++;
             return true;
         }
 
@@ -98,12 +106,16 @@ namespace PrisonersPayToEat2
         [HarmonyPostfix]
         public static void Postfix(Thing __instance, Pawn ingester)
         {
+            // v2.4.6：表空 = 本次进食前缀未登记（不适用/被拦），跳过带锁的 CWT 查询
+            if (pendingCount == 0) return;
             if (!pending.TryGetValue(__instance, out var evt) || !evt.applicable)
             {
-                pending.Remove(__instance);
+                // 防御性清理（前缀异常中断留下的条目）；Remove 命中才递减镜像计数
+                if (pending.Remove(__instance)) pendingCount--;
                 return;
             }
             pending.Remove(__instance);
+            pendingCount--;
             if (!evt.consumable) return; // 前缀时已销毁/在燃烧：原版报错空返，没有消耗任何食物
 
             var mgr = PrisonersPayToEat2Manager.Current;

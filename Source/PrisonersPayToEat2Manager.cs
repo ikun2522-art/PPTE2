@@ -149,7 +149,24 @@ namespace PrisonersPayToEat2
 
         // game 可能为 null（主菜单、读档早期），此时不应抛 NRE 而应返回 null 让调用方跳过
         public static PrisonersPayToEat2Manager For(Game game) => game?.GetComponent<PrisonersPayToEat2Manager>();
-        public static PrisonersPayToEat2Manager Current => For(Verse.Current.Game);
+
+        // v2.4.6：按 Game 实例缓存组件引用。Game.GetComponent<T> 是 components 列表的线性扫描，
+        // 而 Current 在进食扣费/食物搜索否决/工资结算/UI 等热路径上每次事件被调用多次；
+        // 同一 Game 存活期内组件集合不变，读档/开新档是另一个 Game 实例，缓存随之自动失效。
+        private static Game cachedComponentGame;
+        private static PrisonersPayToEat2Manager cachedComponent;
+
+        public static PrisonersPayToEat2Manager Current
+        {
+            get
+            {
+                var game = Verse.Current.Game;
+                if (game == cachedComponentGame) return cachedComponent;
+                cachedComponentGame = game;
+                cachedComponent = For(game);
+                return cachedComponent;
+            }
+        }
 
         public PrisonerTicketData DataFor(Pawn p)
         {
@@ -493,8 +510,11 @@ namespace PrisonersPayToEat2
 
         /// <summary>读取某个社会行为的每囚犯设置（跟随全局/允许/禁止）。</summary>
         public PPTE2SocialSetting FeatureSetting(Pawn p, SocialFeatureKind kind)
+            => FeatureSetting(DataFor(p), kind);
+
+        /// <summary>热路径重载（v2.4.6）：调用方已持有该囚犯的数据，免去重复字典查找。</summary>
+        public PPTE2SocialSetting FeatureSetting(PrisonerTicketData d, SocialFeatureKind kind)
         {
-            var d = DataFor(p);
             return kind switch
             {
                 SocialFeatureKind.Loan => d.loanSetting,
