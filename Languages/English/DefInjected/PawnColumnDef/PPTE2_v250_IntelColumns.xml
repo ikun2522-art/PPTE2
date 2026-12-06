@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ColInformantMark.label>Informant</PPTE2_ColInformantMark.label>
+  <PPTE2_ColInformantMark.headerTip>Informant status reported by your insiders: active informants and exposed ones.</PPTE2_ColInformantMark.headerTip>
+  <PPTE2_ColBossMark.label>Boss</PPTE2_ColBossMark.label>
+  <PPTE2_ColBossMark.headerTip>The current prison boss of the underworld, as identified by your informants.</PPTE2_ColBossMark.headerTip>
+  <PPTE2_ColBreakRisk.label>Break risk</PPTE2_ColBreakRisk.label>
+  <PPTE2_ColBreakRisk.headerTip>Mental break risk estimated by your informants: current mood vs. break thresholds.</PPTE2_ColBreakRisk.headerTip>
+  <PPTE2_ColEscapeRisk.label>Escape risk</PPTE2_ColEscapeRisk.label>
+  <PPTE2_ColEscapeRisk.headerTip>Prison break tendency estimated by your informants: eligibility, mobility and mood.</PPTE2_ColEscapeRisk.headerTip>
+  <PPTE2_ColDebtWeb.label>Debt web</PPTE2_ColDebtWeb.label>
+  <PPTE2_ColDebtWeb.headerTip>Loan network reported by your informants: how much this prisoner owes / is owed.</PPTE2_ColDebtWeb.headerTip>
+</LanguageData>

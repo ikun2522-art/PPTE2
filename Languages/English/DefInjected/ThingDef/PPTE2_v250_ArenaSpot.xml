@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ArenaSpot.label>arena spot</PPTE2_ArenaSpot.label>
+  <PPTE2_ArenaSpot.description>Designates a spot for prisoner arena fights. Organized fighters walk here before the bout begins; nearby prisoners gather to watch. Build it inside the prison area so the fighters can reach it.</PPTE2_ArenaSpot.description>
+</LanguageData>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v2.5.0：收支流水列。由 Patches/PPTE2_v250_LedgerColumn.xml 注入总览表末尾，
+       保持本文件与注入分离，老存档/排查时可单独摘除 patch。 -->
+  <PawnColumnDef>
+    <defName>PPTE2_ColLedger</defName>
+    <label>Ledger</label>
+    <headerTip>Lifetime meal ticket flow: earned / spent. Hover a cell for the full breakdown including fines.</headerTip>
+    <workerClass>PrisonersPayToEat2.PawnColumnWorker_Ledger</workerClass>
+    <sortable>true</sortable>
+    <width>90</width>
+  </PawnColumnDef>
+
+</Defs>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ColLedger.label>流水</PPTE2_ColLedger.label>
+  <PPTE2_ColLedger.headerTip>飯票收支流水：累計進賬 / 累計支出。懸停單元格查看含罰款的完整明細。</PPTE2_ColLedger.headerTip>
+</LanguageData>

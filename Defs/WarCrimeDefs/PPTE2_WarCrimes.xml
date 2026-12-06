@@ -51,4 +51,15 @@
     <checker Class="GenevaChecklist.CrimeCheckers.Parents.CrimeChecker"/>
   </GenevaChecklist.WarCrimeDef>
 
+  <!-- v2.5.0 纵容狱霸欺凌：放任狱霸向战俘收取保护费 -->
+  <GenevaChecklist.WarCrimeDef MayRequire="ThatHitmann.GenevaChecklist">
+    <defName>PPTE2_WarCrime_PrisonBoss</defName>
+    <label>tolerating extortion of prisoners of war by a prison boss</label>
+    <description>Detaining powers must not tolerate a self-appointed prison boss extorting protection fees from prisoners of war — prisoners are entitled to protection against intimidation and extortion.</description>
+    <pastTenseBrief>Let a prison boss extort protection fees from prisoners.</pastTenseBrief>
+    <order>105</order>
+    <genevaConventionLocation>Geneva Conventions Act 1957, Third Schedule, Article 13</genevaConventionLocation>
+    <checker Class="GenevaChecklist.CrimeCheckers.Parents.CrimeChecker"/>
+  </GenevaChecklist.WarCrimeDef>
+
 </Defs>

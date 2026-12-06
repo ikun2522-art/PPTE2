@@ -113,6 +113,50 @@ namespace PrisonersPayToEat2
         // 在"食物价格"页勾选）。例如加入 Corpse_Human 即"吃尸体免费"。
         public List<string> freeFoodItems = new List<string>();
 
+        // ============ v2.5.0 医疗费 ============
+        // 囚犯被治疗要付饭票：基础服务费 + 药品按市场价折饭票。付不起且赊账关闭时免费（ colony 慈善），
+        // 赊账开启时记欠款。三态免付费与食物/娱乐/卫生一致（配置囚犯窗口）。
+        public bool enableMedicalFees = true;
+        public float medicalFeeMultiplier = 1.0f;       // 医疗费倍率
+        public float medicalTendFee = 1.0f;             // 每次治疗基础服务费（药品费用另计）
+        public bool freeMedicalAll = false;             // 所有囚犯免医疗费
+
+        // ============ v2.5.0 罚款与满勤奖 ============
+        public bool enableFines = true;
+        public float fineEscapeAttempt = 30f;           // 参与越狱（发起/响应越狱）
+        public float fineAssaultColonist = 20f;         // 主动攻击殖民者/奴隶
+        public float fineBerserk = 10f;                 // 精神崩溃发狂
+        public bool enableGoodBehaviorBonus = true;
+        public float goodBehaviorBonusPerDay = 5f;      // 全天有工作收入且无罚单
+
+        // ============ v2.5.0 伙食标准 ============
+        public float defaultMealMaxPrice = 0f;          // 单餐饭票上限（0 = 不限；个人覆盖在配置囚犯窗口）
+
+        // ============ v2.5.0 技能工资 ============
+        public float skillWageBonusPerLevel = 0.05f;    // 每级相关技能的工资加成（0 = 关闭）
+
+        // ============ v2.5.0 自动救济 ============
+        public bool enableAutoRelief = false;           // 默认关：自动发钱应是玩家主动选择
+        public float autoReliefThreshold = 3f;          // 余额低于此值触发
+        public float autoReliefAmount = 5f;             // 每次发放
+        public float autoReliefCooldownDays = 1f;       // 同一囚犯救济间隔
+
+        // ============ v2.5.0 二五仔（线人） ============
+        public bool enableInformants = true;
+        public float informantRecruitCost = 50f;        // 策反花费（直接发给该囚犯的饭票）
+        public float informantExposeChancePerDay = 0.04f; // 每天暴露概率（暴露后线人失效并可能被围殴）
+
+        // ============ v2.5.0 狱霸 ============
+        public bool enablePrisonBoss = true;
+        public int bossMinPrisoners = 4;                // 同图成年囚犯达到此数才会产生狱霸
+        public float protectionFeePerDay = 3f;          // 保护费（每天，交给狱霸）
+        public float bossEmergeDelayDays = 1f;          // 旧狱霸消失后新狱霸上位延迟
+
+        // ============ v2.5.0 斗兽场 ============
+        public bool enableArena = true;
+        public float arenaPurseTickets = 0f;            // 胜者额外奖励（默认 0 = 纯掠夺制：赢家通吃输家全部余额）
+        public float arenaCooldownHours = 12f;          // 同一囚犯参赛间隔
+
         // ============ 热路径查找缓存（List → HashSet，O(n) 字符串扫描 → O(1) 查找） ============
         // 这三个 List 出现在工作扫描内层循环 / 食物搜索 / 工资 ticker 等高频路径上。
         // 清单只会被本类的设置界面和 ExposeData 改动，改动点一律调 InvalidateLookupCaches()。
@@ -215,6 +259,33 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref enableTortureFearIntegration, "enableTortureFearIntegration", true);
             Scribe_Collections.Look(ref freeFoodItems, "freeFoodItems", LookMode.Value);
             if (freeFoodItems == null) freeFoodItems = new List<string>();
+            // v2.5.0
+            Scribe_Values.Look(ref enableMedicalFees, "enableMedicalFees", true);
+            Scribe_Values.Look(ref medicalFeeMultiplier, "medicalFeeMultiplier", 1.0f);
+            Scribe_Values.Look(ref medicalTendFee, "medicalTendFee", 1.0f);
+            Scribe_Values.Look(ref freeMedicalAll, "freeMedicalAll", false);
+            Scribe_Values.Look(ref enableFines, "enableFines", true);
+            Scribe_Values.Look(ref fineEscapeAttempt, "fineEscapeAttempt", 30f);
+            Scribe_Values.Look(ref fineAssaultColonist, "fineAssaultColonist", 20f);
+            Scribe_Values.Look(ref fineBerserk, "fineBerserk", 10f);
+            Scribe_Values.Look(ref enableGoodBehaviorBonus, "enableGoodBehaviorBonus", true);
+            Scribe_Values.Look(ref goodBehaviorBonusPerDay, "goodBehaviorBonusPerDay", 5f);
+            Scribe_Values.Look(ref defaultMealMaxPrice, "defaultMealMaxPrice", 0f);
+            Scribe_Values.Look(ref skillWageBonusPerLevel, "skillWageBonusPerLevel", 0.05f);
+            Scribe_Values.Look(ref enableAutoRelief, "enableAutoRelief", false);
+            Scribe_Values.Look(ref autoReliefThreshold, "autoReliefThreshold", 3f);
+            Scribe_Values.Look(ref autoReliefAmount, "autoReliefAmount", 5f);
+            Scribe_Values.Look(ref autoReliefCooldownDays, "autoReliefCooldownDays", 1f);
+            Scribe_Values.Look(ref enableInformants, "enableInformants", true);
+            Scribe_Values.Look(ref informantRecruitCost, "informantRecruitCost", 50f);
+            Scribe_Values.Look(ref informantExposeChancePerDay, "informantExposeChancePerDay", 0.04f);
+            Scribe_Values.Look(ref enablePrisonBoss, "enablePrisonBoss", true);
+            Scribe_Values.Look(ref bossMinPrisoners, "bossMinPrisoners", 4);
+            Scribe_Values.Look(ref protectionFeePerDay, "protectionFeePerDay", 3f);
+            Scribe_Values.Look(ref bossEmergeDelayDays, "bossEmergeDelayDays", 1f);
+            Scribe_Values.Look(ref enableArena, "enableArena", true);
+            Scribe_Values.Look(ref arenaPurseTickets, "arenaPurseTickets", 0f);
+            Scribe_Values.Look(ref arenaCooldownHours, "arenaCooldownHours", 12f);
             // 读档后 List 内容已变，丢弃 HashSet 缓存（下次访问重建）
             InvalidateLookupCaches();
         }
@@ -228,23 +299,28 @@ namespace PrisonersPayToEat2
 
         // ================= Settings window: self-drawn tab bar + per-tab scrolling =================
 
-        private int _curTab; // 0=General, 1=WorkTypeWages, 2=FoodPrices, 3=Social, 4=PrisonWork, 5=Request, 6=JoyHygiene
+        private int _curTab; // 0=General, 1=WorkTypeWages, 2=FoodPrices, 3=Social, 4=PrisonWork, 5=Request, 6=JoyHygiene, 7=V250
 
         public void DoWindowContents(Rect inRect)
         {
             const float tabBarH = 38f;
+            // 8 个标签平分宽度会变窄，统一用短文案键（PPTE2_TabShort_* / PPTE2_TabV250）
             string[] tabLabels =
             {
-                "PPTE2_TabGeneral".Translate(),
-                "PPTE2_TabWorkWages".Translate(),
-                "PPTE2_TabFoodPrices".Translate(),
-                "PPTE2_TabSocial".Translate(),
-                "PPTE2_TabPrisonWork".Translate(),
-                "PPTE2_TabRequest".Translate(),
-                "PPTE2_TabJoyHygiene".Translate()
+                "PPTE2_TabShort_General".Translate(),
+                "PPTE2_TabShort_WorkWages".Translate(),
+                "PPTE2_TabShort_FoodPrices".Translate(),
+                "PPTE2_TabShort_Social".Translate(),
+                "PPTE2_TabShort_PrisonWork".Translate(),
+                "PPTE2_TabShort_Request".Translate(),
+                "PPTE2_TabShort_JoyHygiene".Translate(),
+                "PPTE2_TabV250".Translate()
             };
 
             float tabW = inRect.width / tabLabels.Length;
+            // 小字号画标签按钮，保证 8 个标签不溢出
+            GameFont savedFont = Text.Font;
+            Text.Font = GameFont.Tiny;
             for (int i = 0; i < tabLabels.Length; i++)
             {
                 var btn = new Rect(inRect.x + i * tabW + 2f, inRect.y, tabW - 4f, tabBarH - 4f);
@@ -260,6 +336,7 @@ namespace PrisonersPayToEat2
                         new Color(1f, 0.85f, 0.45f), new Color(1f, 0.85f, 0.45f), 0);
                 }
             }
+            Text.Font = savedFont;
             Widgets.DrawLineHorizontal(inRect.x, inRect.y + tabBarH, inRect.width);
 
             var content = new Rect(inRect.x, inRect.y + tabBarH + 8f, inRect.width,
@@ -273,7 +350,8 @@ namespace PrisonersPayToEat2
                 case 3: DrawSocialTab(content); break;
                 case 4: DrawPrisonWorkTab(content); break;
                 case 5: DrawRequestTab(content); break;
-                default: DrawJoyHygieneTab(content); break;
+                case 6: DrawJoyHygieneTab(content); break;
+                default: DrawV250Tab(content); break;
             }
         }
 
@@ -950,6 +1028,193 @@ namespace PrisonersPayToEat2
             }
             _cachedFoodDefs.Sort((a, b) =>
                 string.CompareOrdinal(a.label ?? a.defName, b.label ?? b.defName));
+        }
+
+        // ================= Tab 8: v2.5.0 新设置 =================
+        // 六个分区：医疗费 / 罚款与满勤奖 / 伙食与工资 / 自动救济 / 地下秩序 / 斗兽场。
+        // 每项设置配一条悬停 tooltip（说明单位与默认值），货币名一律走 PPTEName.Ticket。
+
+        private Vector2 _v250Scroll = Vector2.zero;
+        // TextFieldNumeric 需要逐字段一个持久字符串缓冲（输入中间态不会被立刻回写）
+        private string _bufMedicalTendFee;
+        private string _bufFineEscape;
+        private string _bufFineAssault;
+        private string _bufFineBerserk;
+        private string _bufGoodBonus;
+        private string _bufMealMaxPrice;
+        private string _bufReliefThreshold;
+        private string _bufReliefAmount;
+        private string _bufInformantCost;
+        private string _bufBossMinPrisoners;
+        private string _bufProtectionFee;
+        private string _bufArenaPurse;
+
+        private void DrawV250Tab(Rect rect)
+        {
+            // 内容估算：6 分区标题(约 44 each) + 6 总开关 + 12 数值框(32 each) + 6 滑杆(54 each) ≈ 1300
+            var view = new Rect(0f, 0f, rect.width - 20f, 1320f);
+            Widgets.BeginScrollView(rect, ref _v250Scroll, view);
+            float colW = (view.width - 40f) / 2f;
+            float ly = 4f;
+
+            // —— 分区 1：医疗费 ——
+            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecMedical".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableMedicalFees".Translate(), ref enableMedicalFees,
+                "PPTE2_V250_EnableMedicalFeesTip".Translate(PPTEName.Ticket));
+            if (enableMedicalFees)
+            {
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_V250_MedicalFeeMultiplier".Translate(medicalFeeMultiplier.ToString("0.0")),
+                    ref medicalFeeMultiplier, 0f, 3f, "PPTE2_V250_MedicalFeeMultiplierTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_MedicalTendFee".Translate(PPTEName.Ticket),
+                    ref medicalTendFee, ref _bufMedicalTendFee,
+                    "PPTE2_V250_MedicalTendFeeTip".Translate(PPTEName.Ticket));
+                DrawCheckboxRowTip(24f, ref ly, "PPTE2_V250_FreeMedicalAll".Translate(), ref freeMedicalAll,
+                    "PPTE2_V250_FreeMedicalAllTip".Translate());
+            }
+
+            // —— 分区 2：罚款与满勤奖 ——
+            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecFines".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableFines".Translate(), ref enableFines,
+                "PPTE2_V250_EnableFinesTip".Translate(PPTEName.Ticket));
+            if (enableFines)
+            {
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_FineEscapeAttempt".Translate(PPTEName.Ticket),
+                    ref fineEscapeAttempt, ref _bufFineEscape, "PPTE2_V250_FineEscapeAttemptTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_FineAssaultColonist".Translate(PPTEName.Ticket),
+                    ref fineAssaultColonist, ref _bufFineAssault, "PPTE2_V250_FineAssaultColonistTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_FineBerserk".Translate(PPTEName.Ticket),
+                    ref fineBerserk, ref _bufFineBerserk, "PPTE2_V250_FineBerserkTip".Translate());
+            }
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableGoodBehaviorBonus".Translate(), ref enableGoodBehaviorBonus,
+                "PPTE2_V250_EnableGoodBehaviorBonusTip".Translate(PPTEName.Ticket));
+            if (enableGoodBehaviorBonus)
+            {
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_GoodBehaviorBonusPerDay".Translate(PPTEName.Ticket),
+                    ref goodBehaviorBonusPerDay, ref _bufGoodBonus, "PPTE2_V250_GoodBehaviorBonusPerDayTip".Translate());
+            }
+
+            // —— 分区 3：伙食与工资 ——
+            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecMealWage".Translate());
+            DrawFloatFieldRow(0f, ref ly, "PPTE2_V250_DefaultMealMaxPrice".Translate(PPTEName.Ticket),
+                ref defaultMealMaxPrice, ref _bufMealMaxPrice,
+                "PPTE2_V250_DefaultMealMaxPriceTip".Translate(PPTEName.Ticket));
+            DrawSliderRowTip(0f, ref ly, colW,
+                "PPTE2_V250_SkillWageBonus".Translate((skillWageBonusPerLevel * 100f).ToString("0")),
+                ref skillWageBonusPerLevel, 0f, 0.2f, "PPTE2_V250_SkillWageBonusTip".Translate());
+
+            // —— 分区 4：自动救济 ——
+            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecRelief".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableAutoRelief".Translate(PPTEName.Ticket), ref enableAutoRelief,
+                "PPTE2_V250_EnableAutoReliefTip".Translate(PPTEName.Ticket));
+            if (enableAutoRelief)
+            {
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_AutoReliefThreshold".Translate(PPTEName.Ticket),
+                    ref autoReliefThreshold, ref _bufReliefThreshold, "PPTE2_V250_AutoReliefThresholdTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_AutoReliefAmount".Translate(PPTEName.Ticket),
+                    ref autoReliefAmount, ref _bufReliefAmount, "PPTE2_V250_AutoReliefAmountTip".Translate(PPTEName.Ticket));
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_V250_AutoReliefCooldown".Translate(autoReliefCooldownDays.ToString("0.0")),
+                    ref autoReliefCooldownDays, 0.5f, 5f, "PPTE2_V250_AutoReliefCooldownTip".Translate());
+            }
+
+            // —— 分区 5：地下秩序（二五仔/狱霸） ——
+            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecUnderground".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableInformants".Translate(), ref enableInformants,
+                "PPTE2_V250_EnableInformantsTip".Translate(PPTEName.Ticket));
+            if (enableInformants)
+            {
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_InformantRecruitCost".Translate(PPTEName.Ticket),
+                    ref informantRecruitCost, ref _bufInformantCost, "PPTE2_V250_InformantRecruitCostTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_V250_InformantExposeChance".Translate((informantExposeChancePerDay * 100f).ToString("0")),
+                    ref informantExposeChancePerDay, 0f, 0.2f, "PPTE2_V250_InformantExposeChanceTip".Translate());
+            }
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnablePrisonBoss".Translate(), ref enablePrisonBoss,
+                "PPTE2_V250_EnablePrisonBossTip".Translate());
+            if (enablePrisonBoss)
+            {
+                DrawIntFieldRow(24f, ref ly, "PPTE2_V250_BossMinPrisoners".Translate(),
+                    ref bossMinPrisoners, ref _bufBossMinPrisoners, "PPTE2_V250_BossMinPrisonersTip".Translate(), 2, 20);
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_ProtectionFeePerDay".Translate(PPTEName.Ticket),
+                    ref protectionFeePerDay, ref _bufProtectionFee, "PPTE2_V250_ProtectionFeePerDayTip".Translate(PPTEName.Ticket));
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_V250_BossEmergeDelay".Translate(bossEmergeDelayDays.ToString("0.0")),
+                    ref bossEmergeDelayDays, 0f, 5f, "PPTE2_V250_BossEmergeDelayTip".Translate());
+            }
+
+            // —— 分区 6：斗兽场 ——
+            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecArena".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableArena".Translate(), ref enableArena,
+                "PPTE2_V250_EnableArenaTip".Translate(PPTEName.Ticket));
+            if (enableArena)
+            {
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_ArenaPurseTickets".Translate(PPTEName.Ticket),
+                    ref arenaPurseTickets, ref _bufArenaPurse, "PPTE2_V250_ArenaPurseTicketsTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_V250_ArenaCooldownHours".Translate(Mathf.RoundToInt(arenaCooldownHours)),
+                    ref arenaCooldownHours, 0f, 48f, "PPTE2_V250_ArenaCooldownHoursTip".Translate());
+                // 参赛间隔按整数小时显示，存档值也取整，避免出现 12.37 小时这种零头
+                arenaCooldownHours = Mathf.Round(arenaCooldownHours);
+            }
+
+            Widgets.EndScrollView();
+        }
+
+        /// <summary>v2.5 分区标题：金色大字 + 分隔线，段前留呼吸空间。</summary>
+        private static void DrawV250Section(ref float y, float width, string text)
+        {
+            y += 8f;
+            Color saved = GUI.color;
+            GUI.color = new Color(1f, 0.85f, 0.45f);
+            Widgets.Label(new Rect(0f, y, width, 26f), text);
+            GUI.color = saved;
+            y += 28f;
+            Widgets.DrawLineHorizontal(0f, y, width);
+            y += 8f;
+        }
+
+        /// <summary>带悬停提示的复选框行（提示写明单位与默认值）。</summary>
+        private static void DrawCheckboxRowTip(float x, ref float y, string label, ref bool value, string tip)
+        {
+            float y0 = y;
+            DrawCheckboxRow(x, ref y, label, ref value);
+            TooltipHandler.TipRegion(new Rect(x, y0, 460f, y - y0), tip);
+        }
+
+        /// <summary>带悬停提示的滑杆行；拒绝 NaN/Infinity。</summary>
+        private static void DrawSliderRowTip(float x, ref float y, float width, string label, ref float value, float min, float max, string tip)
+        {
+            float y0 = y;
+            DrawSliderRow(x, ref y, width, label, ref value, min, max);
+            if (float.IsNaN(value) || float.IsInfinity(value)) value = min;
+            TooltipHandler.TipRegion(new Rect(x, y0, width, y - y0), tip);
+        }
+
+        /// <summary>带悬停提示的浮点输入行（≥0；拒绝 NaN/Infinity）。</summary>
+        private static void DrawFloatFieldRow(float x, ref float y, string label, ref float value, ref string buffer, string tip, float max = 99999f)
+        {
+            const float labelW = 320f;
+            float y0 = y;
+            Widgets.Label(new Rect(x, y + 2f, labelW, 24f), label);
+            Widgets.TextFieldNumeric(new Rect(x + labelW + 8f, y, 100f, 26f), ref value, ref buffer, 0f, max);
+            // 双保险：TextFieldNumeric 理论上打不出 NaN，但解析路径兜底拒绝
+            if (float.IsNaN(value) || float.IsInfinity(value) || value < 0f) value = 0f;
+            TooltipHandler.TipRegion(new Rect(x, y0, labelW + 116f, 30f), tip);
+            y += 32f;
+        }
+
+        /// <summary>带悬停提示的整数输入行（min~max 范围钳制）。</summary>
+        private static void DrawIntFieldRow(float x, ref float y, string label, ref int value, ref string buffer, string tip, int min, int max)
+        {
+            const float labelW = 320f;
+            float y0 = y;
+            Widgets.Label(new Rect(x, y + 2f, labelW, 24f), label);
+            Widgets.TextFieldNumeric(new Rect(x + labelW + 8f, y, 100f, 26f), ref value, ref buffer, min, max);
+            if (value < min) value = min;
+            if (value > max) value = max;
+            TooltipHandler.TipRegion(new Rect(x, y0, labelW + 116f, 30f), tip);
+            y += 32f;
         }
     }
 }

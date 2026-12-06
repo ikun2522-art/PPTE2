@@ -121,8 +121,10 @@ namespace PrisonersPayToEat2
                         {
                             string workTypeDefName = wt.defName;
                             float wagePerHour = settings.GetWageForWorkType(workTypeDefName);
+                            // v2.5.0 技能工资：按工种相关技能平均等级放大（系数 0 / 无相关技能时 Multiplier 返回 1f）
                             float perCheck = wagePerHour * settings.wageMultiplier
                                              * (pd?.wageMultiplier ?? 1f)
+                                             * WageSkillHelper.Multiplier(pawn, wt)
                                              * CheckStride / TicksPerHour;
 
                             float accum = mgr.GetWorkWageAccum(id) + perCheck;

@@ -292,4 +292,243 @@
   <PPTE2_CompatModMissing> (not installed)</PPTE2_CompatModMissing>
   <PPTE2_ModCompatHint>All integrations are soft-compat: they disable automatically when the target mod is absent and never affect other features. RimTalk dialogue consumes its API quota on each accepted trigger; cooldowns apply per prisoner per event type.</PPTE2_ModCompatHint>
 
+
+  <!-- ===== v2.5.0 · Medical ===== -->
+
+  <!-- ===== v2.5.0 Medical fees (U1) ===== -->
+  <!-- {0}=patient name {1}=cost {2}=currency name -->
+  <PPTE2_MedicalFeeCharged>{0} received treatment and paid {1} {2}(s).</PPTE2_MedicalFeeCharged>
+  <!-- Charity-care mote: {0}=waived cost {1}=currency name -->
+  <PPTE2_MedicalCharityMote>charity care ({0} {1} waived)</PPTE2_MedicalCharityMote>
+
+  <!-- ===== v2.5.0 Auto relief (U5) ===== -->
+  <!-- {0}=prisoner name {1}=amount granted {2}=currency name -->
+  <PPTE2_AutoReliefGiven>Auto-relief: {0} ran out of funds, granted {1} {2}(s).</PPTE2_AutoReliefGiven>
+
+  <!-- ===== v2.5.0 · Fines ===== -->
+
+  <!-- v2.5.0 fines (U2). Args: {0}=prisoner name {1}=amount {2}=ticket name (PPTEName.Ticket, player-customizable) -->
+  <PPTE2_FineEscapeMsg>{0} attempted a prison break and was fined {1} {2}.</PPTE2_FineEscapeMsg>
+  <PPTE2_FineAssaultMsg>{0} assaulted a colonist and was fined {1} {2}.</PPTE2_FineAssaultMsg>
+  <PPTE2_FineBerserkMsg>{0} went berserk (mental break) and was fined {1} {2}.</PPTE2_FineBerserkMsg>
+
+  <!-- ===== v2.5.0 · Settings ===== -->
+
+  <!-- ============ v2.5.0 settings window: 8th tab + short tab labels ============ -->
+  <!-- Eight tabs share the bar width, so short labels are provided here; the old long keys stay unused by the tab bar -->
+  <PPTE2_TabV250>v2.5</PPTE2_TabV250>
+  <PPTE2_TabShort_General>General</PPTE2_TabShort_General>
+  <PPTE2_TabShort_WorkWages>Wages</PPTE2_TabShort_WorkWages>
+  <PPTE2_TabShort_FoodPrices>Food</PPTE2_TabShort_FoodPrices>
+  <PPTE2_TabShort_Social>Social</PPTE2_TabShort_Social>
+  <PPTE2_TabShort_PrisonWork>Work</PPTE2_TabShort_PrisonWork>
+  <PPTE2_TabShort_Request>Requests</PPTE2_TabShort_Request>
+  <PPTE2_TabShort_JoyHygiene>Joy/Hyg.</PPTE2_TabShort_JoyHygiene>
+
+  <!-- Section headers -->
+  <PPTE2_V250_SecMedical>Medical fees</PPTE2_V250_SecMedical>
+  <PPTE2_V250_SecFines>Fines &amp; good-behavior bonus</PPTE2_V250_SecFines>
+  <PPTE2_V250_SecMealWage>Meals &amp; wages</PPTE2_V250_SecMealWage>
+  <PPTE2_V250_SecRelief>Auto relief</PPTE2_V250_SecRelief>
+  <PPTE2_V250_SecUnderground>Underground order (informants / prison boss)</PPTE2_V250_SecUnderground>
+  <PPTE2_V250_SecArena>Arena</PPTE2_V250_SecArena>
+
+  <!-- Section 1: medical fees ({0} = ticket name / current value) -->
+  <PPTE2_V250_EnableMedicalFees>Enable medical fees</PPTE2_V250_EnableMedicalFees>
+  <PPTE2_V250_EnableMedicalFeesTip>Prisoners are charged when tended: a base service fee plus medicine converted to {0} at market value. If they cannot pay and meal debt is off, treatment is free (colony charity). Default: on.</PPTE2_V250_EnableMedicalFeesTip>
+  <PPTE2_V250_MedicalFeeMultiplier>Medical fee multiplier: {0}x</PPTE2_V250_MedicalFeeMultiplier>
+  <PPTE2_V250_MedicalFeeMultiplierTip>All medical fees (service fee + medicine) are multiplied by this. Range 0-3, default: 1.0.</PPTE2_V250_MedicalFeeMultiplierTip>
+  <PPTE2_V250_MedicalTendFee>Service fee per tend ({0})</PPTE2_V250_MedicalTendFee>
+  <PPTE2_V250_MedicalTendFeeTip>Base fee charged per tend; medicine cost is extra. Default: 1. 0 = charge medicine only.</PPTE2_V250_MedicalTendFeeTip>
+  <PPTE2_V250_FreeMedicalAll>Free medical care for all</PPTE2_V250_FreeMedicalAll>
+  <PPTE2_V250_FreeMedicalAllTip>All prisoners are treated for free. Per-prisoner exemptions are set in the prisoner config window. Default: off.</PPTE2_V250_FreeMedicalAllTip>
+
+  <!-- Section 2: fines &amp; bonus ({0} = ticket name) -->
+  <PPTE2_V250_EnableFines>Enable fines</PPTE2_V250_EnableFines>
+  <PPTE2_V250_EnableFinesTip>Prisoners are fined {0} for escape attempts, assaulting colonists, or going berserk. Unpayable fines become debt. Default: on.</PPTE2_V250_EnableFinesTip>
+  <PPTE2_V250_FineEscapeAttempt>Fine: escape attempt ({0})</PPTE2_V250_FineEscapeAttempt>
+  <PPTE2_V250_FineEscapeAttemptTip>Fine for taking part in a prison break (starting or joining one). Default: 30. 0 = no fine.</PPTE2_V250_FineEscapeAttemptTip>
+  <PPTE2_V250_FineAssaultColonist>Fine: assaulting colonists ({0})</PPTE2_V250_FineAssaultColonist>
+  <PPTE2_V250_FineAssaultColonistTip>Fine for attacking a colonist or slave. Default: 20. 0 = no fine.</PPTE2_V250_FineAssaultColonistTip>
+  <PPTE2_V250_FineBerserk>Fine: going berserk ({0})</PPTE2_V250_FineBerserk>
+  <PPTE2_V250_FineBerserkTip>Fine for a berserk mental break. Default: 10. 0 = no fine.</PPTE2_V250_FineBerserkTip>
+  <PPTE2_V250_EnableGoodBehaviorBonus>Enable good-behavior bonus</PPTE2_V250_EnableGoodBehaviorBonus>
+  <PPTE2_V250_EnableGoodBehaviorBonusTip>Prisoners who earned work income all day and received no fines get a bonus of {0} the next day. Default: on.</PPTE2_V250_EnableGoodBehaviorBonusTip>
+  <PPTE2_V250_GoodBehaviorBonusPerDay>Bonus per day ({0})</PPTE2_V250_GoodBehaviorBonusPerDay>
+  <PPTE2_V250_GoodBehaviorBonusPerDayTip>Amount paid for each qualifying day. Default: 5.</PPTE2_V250_GoodBehaviorBonusPerDayTip>
+
+  <!-- Section 3: meals &amp; wages (label {0} = ticket name or percent) -->
+  <PPTE2_V250_DefaultMealMaxPrice>Default max meal price ({0})</PPTE2_V250_DefaultMealMaxPrice>
+  <PPTE2_V250_DefaultMealMaxPriceTip>Maximum {0} a prisoner may spend on one meal; pricier food is skipped. 0 = no limit. Per-prisoner overrides are set in the prisoner config window. Default: 0.</PPTE2_V250_DefaultMealMaxPriceTip>
+  <PPTE2_V250_SkillWageBonus>Skill wage bonus: {0}%/level</PPTE2_V250_SkillWageBonus>
+  <PPTE2_V250_SkillWageBonusTip>Work wages are boosted by this percentage per level of the relevant skill. Range 0-20%/level, 0 = off. Default: 5%/level.</PPTE2_V250_SkillWageBonusTip>
+
+  <!-- Section 4: auto relief ({0} = ticket name / days) -->
+  <PPTE2_V250_EnableAutoRelief>Enable auto relief (auto-grants {0})</PPTE2_V250_EnableAutoRelief>
+  <PPTE2_V250_EnableAutoReliefTip>Prisoners below the balance threshold automatically receive relief {0}. Default: off (handing out money should be a deliberate choice).</PPTE2_V250_EnableAutoReliefTip>
+  <PPTE2_V250_AutoReliefThreshold>Relief trigger balance ({0})</PPTE2_V250_AutoReliefThreshold>
+  <PPTE2_V250_AutoReliefThresholdTip>Relief triggers when a prisoner's balance falls below this. Default: 3.</PPTE2_V250_AutoReliefThresholdTip>
+  <PPTE2_V250_AutoReliefAmount>Relief amount ({0})</PPTE2_V250_AutoReliefAmount>
+  <PPTE2_V250_AutoReliefAmountTip>{0} granted each time. Default: 5.</PPTE2_V250_AutoReliefAmountTip>
+  <PPTE2_V250_AutoReliefCooldown>Relief cooldown: {0} days</PPTE2_V250_AutoReliefCooldown>
+  <PPTE2_V250_AutoReliefCooldownTip>Minimum interval between two relief grants for the same prisoner. Range 0.5-5 days, default: 1 day.</PPTE2_V250_AutoReliefCooldownTip>
+
+  <!-- Section 5: underground order ({0} = ticket name / percent) -->
+  <PPTE2_V250_EnableInformants>Enable informants</PPTE2_V250_EnableInformants>
+  <PPTE2_V250_EnableInformantsTip>Spend {0} to turn a prisoner into an informant who periodically reports plots (breakouts, riots). Default: on.</PPTE2_V250_EnableInformantsTip>
+  <PPTE2_V250_InformantRecruitCost>Recruitment cost ({0})</PPTE2_V250_InformantRecruitCost>
+  <PPTE2_V250_InformantRecruitCostTip>Cost of recruiting one informant (paid directly to that prisoner). Default: 50.</PPTE2_V250_InformantRecruitCostTip>
+  <PPTE2_V250_InformantExposeChance>Exposure chance: {0}%/day</PPTE2_V250_InformantExposeChance>
+  <PPTE2_V250_InformantExposeChanceTip>Daily chance an informant is exposed; exposed informants stop working and may be beaten up. Range 0-20%/day, default: 4%/day.</PPTE2_V250_InformantExposeChanceTip>
+  <PPTE2_V250_EnablePrisonBoss>Enable prison boss</PPTE2_V250_EnablePrisonBoss>
+  <PPTE2_V250_EnablePrisonBossTip>With enough prisoners, a boss emerges and collects protection money from the others. Default: on.</PPTE2_V250_EnablePrisonBossTip>
+  <PPTE2_V250_BossMinPrisoners>Prisoners needed for a boss</PPTE2_V250_BossMinPrisoners>
+  <PPTE2_V250_BossMinPrisonersTip>A boss only emerges once this many adult prisoners are on the same map. Range 2-20, default: 4.</PPTE2_V250_BossMinPrisonersTip>
+  <PPTE2_V250_ProtectionFeePerDay>Protection fee ({0}/day)</PPTE2_V250_ProtectionFeePerDay>
+  <PPTE2_V250_ProtectionFeePerDayTip>{0} each prisoner pays the boss per day. Default: 3.</PPTE2_V250_ProtectionFeePerDayTip>
+  <PPTE2_V250_BossEmergeDelay>New boss delay: {0} days</PPTE2_V250_BossEmergeDelay>
+  <PPTE2_V250_BossEmergeDelayTip>Waiting time before a new boss emerges after the old one is gone. Range 0-5 days, default: 1 day.</PPTE2_V250_BossEmergeDelayTip>
+
+  <!-- Section 6: arena ({0} = ticket name / hours) -->
+  <PPTE2_V250_EnableArena>Enable arena</PPTE2_V250_EnableArena>
+  <PPTE2_V250_EnableArenaTip>Periodically hosts prisoner duels; the winner takes a purse of {0}. Default: on.</PPTE2_V250_EnableArenaTip>
+  <PPTE2_V250_ArenaPurseTickets>Winner's bonus ({0})</PPTE2_V250_ArenaPurseTickets>
+  <PPTE2_V250_ArenaPurseTicketsTip>Extra tickets granted to each arena winner. Default: 0 = pure plunder — the winner takes the loser's entire balance, no tickets are printed.</PPTE2_V250_ArenaPurseTicketsTip>
+  <PPTE2_V250_ArenaCooldownHours>Fight cooldown: {0} hours</PPTE2_V250_ArenaCooldownHours>
+  <PPTE2_V250_ArenaCooldownHoursTip>Minimum interval between two fights for the same prisoner (whole hours). Range 0-48, default: 12.</PPTE2_V250_ArenaCooldownHoursTip>
+
+  <!-- ===== v2.5.0 · UI ===== -->
+
+  <!-- v2.5.0: Configure Prisoner window additions -->
+  <PPTE2_FeeMedical>Medical fee</PPTE2_FeeMedical>
+  <PPTE2_MealMaxPriceTitle>Meal budget</PPTE2_MealMaxPriceTitle>
+  <PPTE2_MealMaxPriceOverrideLabel>Max price per meal ({0}; 0/empty = follow global)</PPTE2_MealMaxPriceOverrideLabel>
+  <PPTE2_MealMaxPriceEffective>Effective limit: {0}</PPTE2_MealMaxPriceEffective>
+  <PPTE2_MealMaxPriceUnlimited>unlimited</PPTE2_MealMaxPriceUnlimited>
+
+  <!-- v2.5.0: Ledger (shared by the read-only section and the overview column tooltip) -->
+  <PPTE2_LedgerTitle>Ledger</PPTE2_LedgerTitle>
+  <PPTE2_LedgerEarned>Lifetime earned: {0} {1}</PPTE2_LedgerEarned>
+  <PPTE2_LedgerSpent>Lifetime spent: {0} {1}</PPTE2_LedgerSpent>
+  <PPTE2_LedgerFines>of which fines: {0} {1}</PPTE2_LedgerFines>
+  <PPTE2_LedgerCellEarn>+{0}</PPTE2_LedgerCellEarn>
+  <PPTE2_LedgerCellSpend>-{0}</PPTE2_LedgerCellSpend>
+
+  <!-- v2.5.0: Batch actions -->
+  <PPTE2_BatchActions>Batch actions</PPTE2_BatchActions>
+  <PPTE2_BatchSelectAll>Select all</PPTE2_BatchSelectAll>
+  <PPTE2_BatchSelectNone>Select none</PPTE2_BatchSelectNone>
+  <PPTE2_BatchSelectedCount>Selected {0}/{1}</PPTE2_BatchSelectedCount>
+  <PPTE2_BatchGiveLabel>Give amount ({0})</PPTE2_BatchGiveLabel>
+  <PPTE2_BatchTakeLabel>Take amount ({0})</PPTE2_BatchTakeLabel>
+  <PPTE2_BatchFoodMulLabel>Food multiplier</PPTE2_BatchFoodMulLabel>
+  <PPTE2_BatchWageMulLabel>Wage multiplier</PPTE2_BatchWageMulLabel>
+  <PPTE2_BatchGive>Give</PPTE2_BatchGive>
+  <PPTE2_BatchTake>Take</PPTE2_BatchTake>
+  <PPTE2_BatchSet>Set</PPTE2_BatchSet>
+  <PPTE2_BatchResult>Done: {0} prisoner(s) affected</PPTE2_BatchResult>
+  <PPTE2_BatchNoneSelected>No prisoners selected.</PPTE2_BatchNoneSelected>
+  <PPTE2_BatchGiveDone>Batch give: {0} prisoners each received {1} {2}.</PPTE2_BatchGiveDone>
+  <PPTE2_BatchTakeDone>Batch take: {0} prisoners each lost {1} {2}.</PPTE2_BatchTakeDone>
+  <PPTE2_BatchFoodMulDone>Set food multiplier of {0} prisoners to {1}.</PPTE2_BatchFoodMulDone>
+  <PPTE2_BatchWageMulDone>Set wage multiplier of {0} prisoners to {1}.</PPTE2_BatchWageMulDone>
+
+  <!-- ===== v2.5.0 · Underworld ===== -->
+
+  <!-- ===== v2.5.0 F0 Informants (snitches) / F1 Prison boss ===== -->
+
+  <!-- Recruitment button and confirmation -->
+  <PPTE2_RecruitInformant>Recruit as informant ({0} {1})</PPTE2_RecruitInformant>
+  <PPTE2_RecruitInformantConfirm>Spend {1} {2} to recruit {0} as an informant?\n\nInformants reveal the prison underworld (intel columns, prison break warnings), but have a small chance of being exposed every day. Once exposed they are beaten by the other prisoners and permanently burned.\n\n(The recruitment fee is paid directly to the prisoner.)</PPTE2_RecruitInformantConfirm>
+  <PPTE2_RecruitInformantDone>{0} has been recruited as an informant.</PPTE2_RecruitInformantDone>
+
+  <!-- Informant status lines (in the prisoner menu) -->
+  <PPTE2_InformantStatusActive>Informant: active (small exposure chance each day)</PPTE2_InformantStatusActive>
+  <PPTE2_InformantStatusExposed>Informant: exposed (permanently burned)</PPTE2_InformantStatusExposed>
+  <PPTE2_InformantBossDenied>Informant: the prison boss rules the underworld and will not stoop to snitching</PPTE2_InformantBossDenied>
+
+  <!-- Letters -->
+  <PPTE2_InformantExposedLabel>Informant exposed</PPTE2_InformantExposedLabel>
+  <PPTE2_InformantExposedText>Your informant {0} has been exposed! The prisoners know who the rat is and are coming to settle the score.</PPTE2_InformantExposedText>
+  <PPTE2_BossEmergedLabel>New prison boss</PPTE2_BossEmergedLabel>
+  <PPTE2_BossEmergedText>{0} has beaten the other prisoners into submission and become the new prison boss. Adult prisoners pay them a daily protection fee; those under protection are safe from robbery.</PPTE2_BossEmergedText>
+  <PPTE2_BreakWarnLabel>Informant tip-off</PPTE2_BreakWarnLabel>
+  <PPTE2_BreakWarnText>Your informant risked their life to report: {0} is leading a prison break! Roughly {1} prisoners are joining. Time to position the guards.</PPTE2_BreakWarnText>
+
+  <!-- Intel column cell text -->
+  <PPTE2_IntelInformant>Informant</PPTE2_IntelInformant>
+  <PPTE2_IntelExposed>Exposed</PPTE2_IntelExposed>
+  <PPTE2_IntelBoss>Boss</PPTE2_IntelBoss>
+  <PPTE2_RiskLow>Low</PPTE2_RiskLow>
+  <PPTE2_RiskMid>Med</PPTE2_RiskMid>
+  <PPTE2_RiskHigh>High</PPTE2_RiskHigh>
+  <PPTE2_BreakingNow>Breaking</PPTE2_BreakingNow>
+  <PPTE2_DebtWebFormat>Owes {0}/Owed {1}</PPTE2_DebtWebFormat>
+
+  <!-- Intel column tooltips -->
+  <PPTE2_ColInformantMarkTip>This prisoner is your planted informant. Informants provide underworld intel, but risk exposure and a beating every day.</PPTE2_ColInformantMarkTip>
+  <PPTE2_ColBossMarkTip>This prisoner is the current prison boss, ruling the underworld and collecting a daily protection fee from other adult prisoners.</PPTE2_ColBossMarkTip>
+  <PPTE2_ColBreakRiskTip>Current mood {0}; below {1} risks a minor break, below {2} a major break.</PPTE2_ColBreakRiskTip>
+  <PPTE2_ColEscapeRiskTip>Break eligibility: {0}; moving capacity {1}; current mood {2}. Mobile, miserable prisoners are the most likely to lead a break.</PPTE2_ColEscapeRiskTip>
+  <PPTE2_ColEscapeRiskCan>yes</PPTE2_ColEscapeRiskCan>
+  <PPTE2_ColEscapeRiskCannot>no</PPTE2_ColEscapeRiskCannot>
+  <PPTE2_ColDebtWebTip>This prisoner's loan web (reported by informants). Owes = {0} owed to others; Owed = {0} others owe them.</PPTE2_ColDebtWebTip>
+
+  <!-- ===== v2.5.0 · Arena ===== -->
+
+  <!-- Right-click menu & target selection -->
+  <PPTE2_ArenaOption>Organize arena fight…</PPTE2_ArenaOption>
+  <PPTE2_ArenaChooseOpponent>Pick an opponent for {0} (another eligible prisoner on this map). Right-click to cancel.</PPTE2_ArenaChooseOpponent>
+  <PPTE2_ArenaInvalidOpponent>Invalid opponent: pick another prisoner on the same map.</PPTE2_ArenaInvalidOpponent>
+  <PPTE2_ArenaNA_InProgress>another fight is in progress</PPTE2_ArenaNA_InProgress>
+  <PPTE2_ArenaNA_Disabled>arena disabled in settings</PPTE2_ArenaNA_Disabled>
+  <PPTE2_ArenaNA_Generic>cannot fight</PPTE2_ArenaNA_Generic>
+  <PPTE2_ArenaNA_NotPrisoner>not a colony prisoner</PPTE2_ArenaNA_NotPrisoner>
+  <PPTE2_ArenaNA_Incapable>downed or incapable</PPTE2_ArenaNA_Incapable>
+  <PPTE2_ArenaNA_Mental>having a mental break</PPTE2_ArenaNA_Mental>
+  <PPTE2_ArenaNA_Break>escaping</PPTE2_ArenaNA_Break>
+  <PPTE2_ArenaNA_Nonviolent>incapable of violence</PPTE2_ArenaNA_Nonviolent>
+  <PPTE2_ArenaNA_Cooldown>{0} is on fight cooldown</PPTE2_ArenaNA_Cooldown>
+
+  <!-- Mode selection -->
+  <PPTE2_ArenaModeTitle>Choose the rules</PPTE2_ArenaModeTitle>
+  <PPTE2_ArenaModeText>{0} versus {1}. Sparring: stops at the first knockdown. Deathmatch: until someone dies. The winner plunders the loser's entire ticket balance.</PPTE2_ArenaModeText>
+  <PPTE2_ArenaModeSpar>Sparring</PPTE2_ArenaModeSpar>
+  <PPTE2_ArenaModeDeath>Deathmatch</PPTE2_ArenaModeDeath>
+
+  <!-- Match messages -->
+  <PPTE2_ArenaStartMsg>The arena fight between {0} and {1} begins ({2})!</PPTE2_ArenaStartMsg>
+  <PPTE2_ArenaWinMsg>{0} defeated {1} and plundered {2} {3}.</PPTE2_ArenaWinMsg>
+  <PPTE2_ArenaDrawMsg>The fight between {0} and {1} ends in a draw. Nobody profits.</PPTE2_ArenaDrawMsg>
+
+  <!-- Going lethal (bad terms) -->
+  <PPTE2_ArenaLethalWarnLabel>Prisoner going for the kill</PPTE2_ArenaLethalWarnLabel>
+  <PPTE2_ArenaLethalWarnText>{0} has no intention of honoring the sparring rules — {0} is about to finish off the downed {1}! There is still time to stop it.</PPTE2_ArenaLethalWarnText>
+
+  <!-- Refuse to fight (good terms) -->
+  <PPTE2_ArenaRefuseFightTitle>Prisoners refuse to fight</PPTE2_ArenaRefuseFightTitle>
+  <PPTE2_ArenaRefuseFightText>{0} and {1} refuse to lay hands on each other — they are on good terms and would rather defy you. You can execute one of them as an example (with the usual faction goodwill consequences), or let them off.</PPTE2_ArenaRefuseFightText>
+  <PPTE2_ArenaExecuteOne>Execute one of them</PPTE2_ArenaExecuteOne>
+  <PPTE2_ArenaSpareThem>Let them off</PPTE2_ArenaSpareThem>
+  <PPTE2_ArenaExecuteWhoTitle>Execute whom</PPTE2_ArenaExecuteWhoTitle>
+  <PPTE2_ArenaExecuteWhoText>Choose which prisoner to execute (closing this window spares both).</PPTE2_ArenaExecuteWhoText>
+  <PPTE2_ArenaExecutedMsg>{0} has been executed.</PPTE2_ArenaExecutedMsg>
+
+  <!-- Refuse deathmatch (good terms) -->
+  <PPTE2_ArenaRefuseKillTitle>Prisoners refuse the deathmatch</PPTE2_ArenaRefuseKillTitle>
+  <PPTE2_ArenaRefuseKillText>{0} knocked {1} down, but the two secretly agreed not to kill — the deathmatch ends here. You can execute one of them to force a conclusion (the survivor settles as winner), or let them both off as a sparring result.</PPTE2_ArenaRefuseKillText>
+
+  <!-- Refuse to plunder (good terms) -->
+  <PPTE2_ArenaRefusePlunderTitle>Winner refuses to plunder</PPTE2_ArenaRefusePlunderTitle>
+  <PPTE2_ArenaRefusePlunderText>{0} won the fight but refuses to take {2} {3} from their friend {1}. You can force the transfer, or let it go.</PPTE2_ArenaRefusePlunderText>
+  <PPTE2_ArenaForceTransfer>Force the transfer</PPTE2_ArenaForceTransfer>
+  <PPTE2_ArenaLetItGo>Let it go</PPTE2_ArenaLetItGo>
+
+
+  <!-- ===== v2.5.0 · Arena spot additions ===== -->
+  <PPTE2_ArenaNA_NoSpot>build an arena spot first (Architect → Misc)</PPTE2_ArenaNA_NoSpot>
+  <PPTE2_ArenaUnreachableMsg>The prisoners cannot reach the arena spot (locked doors or outside their allowed area). Cannot organize a fight.</PPTE2_ArenaUnreachableMsg>
+  <PPTE2_ArenaAssemblingMsg>{0} and {1} are walking to the arena spot…</PPTE2_ArenaAssemblingMsg>
+  <PPTE2_ArenaAssembleFailMsg>{0} and {1} failed to reach the arena spot in time. The fight is cancelled.</PPTE2_ArenaAssembleFailMsg>
+
 </LanguageData>

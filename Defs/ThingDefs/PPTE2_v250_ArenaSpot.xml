@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 斗兽点（v2.5.0）：划定斗兽场地。组织斗兽时，两名囚犯各自走到斗兽点到齐后才开打；
+       附近够得着的囚犯会围过来看。仿原版 PartySpot（零建造量、可站立、地面标记层）。 -->
+  <ThingDef>
+    <defName>PPTE2_ArenaSpot</defName>
+    <label>arena spot</label>
+    <description>Designates a spot for prisoner arena fights. Organized fighters walk here before the bout begins; nearby prisoners gather to watch. Build it inside the prison area so the fighters can reach it.</description>
+    <thingClass>Building</thingClass>
+    <category>Building</category>
+    <graphicData>
+      <texPath>Things/Building/Misc/PartySpot</texPath>
+      <graphicClass>Graphic_Single</graphicClass>
+      <color>(0.85, 0.45, 0.3)</color>
+    </graphicData>
+    <altitudeLayer>FloorEmplacement</altitudeLayer>
+    <statBases>
+      <WorkToBuild>0</WorkToBuild>
+    </statBases>
+    <rotatable>false</rotatable>
+    <scatterableOnMapGen>false</scatterableOnMapGen>
+    <useHitPoints>False</useHitPoints>
+    <designationCategory>Misc</designationCategory>
+    <uiOrder>2001</uiOrder>
+    <passability>Standable</passability>
+    <building>
+      <ai_chillDestination>false</ai_chillDestination>
+    </building>
+  </ThingDef>
+</Defs>

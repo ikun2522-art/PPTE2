@@ -37,6 +37,7 @@ namespace PrisonersPayToEat2
         private string _segCantAfford;   // null = 没有吃不起饭的（该段不画）
         private string _segPending;      // null = 没有待批请求
         private readonly List<Pawn> _pendingPrisoners = new List<Pawn>();
+        private static string _batchLabel; // v2.5.0：「批量操作」按钮文本静态缓存（语言运行期不变）
 
         protected override float Margin => 6f;
 
@@ -214,6 +215,15 @@ namespace PrisonersPayToEat2
                     TooltipHandler.TipRegion(r, "PPTE2_SummaryPendingTip".Translate());
                 if (Widgets.ButtonInvisible(r, false))
                     ShowPendingMenu();
+            }
+
+            // v2.5.0：右端「批量操作」按钮——打开发放/扣除/倍率的批量对话框（传入当前 Map）
+            string batchLabel = _batchLabel ?? (_batchLabel = "PPTE2_BatchActions".Translate());
+            float bw = Text.CalcSize(batchLabel).x + 20f;
+            if (Widgets.ButtonText(new Rect(rect.xMax - bw, rect.y, bw, SummaryH), batchLabel))
+            {
+                var map = Find.CurrentMap;
+                if (map != null) Find.WindowStack.Add(new Dialog_BatchActions(map));
             }
             Widgets.DrawLineHorizontal(rect.x, rect.yMax - 1f, rect.width);
         }

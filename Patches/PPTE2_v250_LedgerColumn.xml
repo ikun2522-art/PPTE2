@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- v2.5.0：把收支流水列追加到囚犯总览表列列表末尾（在 RemainingSpace 之后，靠右显示） -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnTableDef[defName="PPTE2_PrisonersOverview"]/columns</xpath>
+    <value>
+      <li>PPTE2_ColLedger</li>
+    </value>
+  </Operation>
+</Patch>

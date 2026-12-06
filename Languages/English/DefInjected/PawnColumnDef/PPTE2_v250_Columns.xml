@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ColLedger.label>Ledger</PPTE2_ColLedger.label>
+  <PPTE2_ColLedger.headerTip>Lifetime meal ticket flow: earned / spent. Hover a cell for the full breakdown including fines.</PPTE2_ColLedger.headerTip>
+</LanguageData>

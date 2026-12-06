@@ -18,6 +18,7 @@ namespace PrisonersPayToEat2
         // 现在 buffer 独立持有，只在解析出有效正数（或清空）时才写回数据。
         private string _bufTicket;
         private string _bufDays;
+        private string _bufMealPrice; // v2.5.0 伙食标准覆盖，同样是持久 buffer（见上方注释）
 
         public override Vector2 InitialSize => new Vector2(440f, 700f);
 
@@ -58,7 +59,8 @@ namespace PrisonersPayToEat2
         {
             if (_data == null) { Close(); return; } // manager 不可用（理论上不会发生）
             // v2.3.1 起内容变多，包一层滚动视图；后续所有绘制都落在虚拟内容区 view 上
-            var view = new Rect(0f, 0f, inRect.width - 20f, 1180f);
+            // v2.5.0：新增医疗费三态/伙食标准/收支流水三区，虚拟内容区加高
+            var view = new Rect(0f, 0f, inRect.width - 20f, 1480f);
             Widgets.BeginScrollView(inRect, ref _scroll, view);
             inRect = view;
 
@@ -121,6 +123,42 @@ namespace PrisonersPayToEat2
                 _data.joyFeeSetting, v => _data.joyFeeSetting = v);
             DrawSocialFeatureRow(list, inRect, "PPTE2_FeeHygiene".Translate(),
                 _data.hygieneFeeSetting, v => _data.hygieneFeeSetting = v);
+            // v2.5.0：医疗费三态（跟随全局 / 免费 / 收费），写法与食物/娱乐/卫生完全一致
+            DrawSocialFeatureRow(list, inRect, "PPTE2_FeeMedical".Translate(),
+                _data.medicalFeeSetting, v => _data.medicalFeeSetting = v);
+
+            // v2.5.0 伙食标准：单餐饭票上限覆盖（0 / 留空 = 跟随全局 defaultMealMaxPrice）
+            list.Gap(6f);
+            list.Label("PPTE2_MealMaxPriceTitle".Translate());
+            list.Gap(4f);
+            if (_bufMealPrice == null)
+                _bufMealPrice = _data.mealMaxPriceOverride > 0f ? _data.mealMaxPriceOverride.ToString("0.##") : "";
+            float my = list.CurHeight;
+            Widgets.Label(new Rect(inRect.x, my + 2f, 230f, 24f),
+                "PPTE2_MealMaxPriceOverrideLabel".Translate(PPTEName.Ticket));
+            string newBufMeal = Widgets.TextField(new Rect(inRect.x + 240f, my, 110f, 26f), _bufMealPrice);
+            if (newBufMeal != _bufMealPrice)
+            {
+                _bufMealPrice = newBufMeal;
+                if (string.IsNullOrWhiteSpace(newBufMeal)) _data.mealMaxPriceOverride = 0f;
+                // v2.4.3 教训：TryParse("NaN") 会成功，必须显式拒绝 NaN/Infinity；负数同样拒绝。
+                // 0 是合法值（= 跟随全局），中间态"0."解析为 0 写回也无害（buffer 不重建）。
+                else if (float.TryParse(newBufMeal, out float res) && !float.IsNaN(res) && !float.IsInfinity(res) && res >= 0f)
+                    _data.mealMaxPriceOverride = res;
+            }
+            list.Gap(32f);
+            // 当前生效值提示（个人覆盖 > 全局默认；0 = 不限）
+            var mgrMeal = PrisonersPayToEat2Manager.Current;
+            if (mgrMeal != null)
+            {
+                float eff = mgrMeal.EffectiveMealMaxPrice(_prisoner);
+                string effStr;
+                if (eff > 0f) effStr = eff.ToString("0.##") + " " + PPTEName.Ticket;
+                else effStr = "PPTE2_MealMaxPriceUnlimited".Translate();
+                GUI.color = new Color(0.7f, 0.7f, 0.65f);
+                list.Label("PPTE2_MealMaxPriceEffective".Translate(effStr));
+                GUI.color = Color.white;
+            }
 
             // 强制工作（内置劳工系统；装 Prison Labor 时由它接管，此处不显示）
             if (!PrisonLaborBridge.Present)
@@ -178,6 +216,10 @@ namespace PrisonersPayToEat2
                 _data.foodFeeSetting = PPTE2SocialSetting.Follow;
                 _data.joyFeeSetting = PPTE2SocialSetting.Follow;
                 _data.hygieneFeeSetting = PPTE2SocialSetting.Follow;
+                // v2.5.0：新增字段一并重置；buffer 置 null 让其按新数据重建，避免显示旧值
+                _data.medicalFeeSetting = PPTE2SocialSetting.Follow;
+                _data.mealMaxPriceOverride = 0f;
+                _bufMealPrice = null;
             }
 
             list.Gap(16f);
@@ -225,6 +267,17 @@ namespace PrisonersPayToEat2
                     mgr.EffectiveRansomMinDays(_prisoner).ToString("0.#")));
                 GUI.color = Color.white;
             }
+
+            // v2.5.0 收支流水（只读）：累计进账 / 累计支出 / 其中罚款
+            list.Gap(16f);
+            list.Label("PPTE2_LedgerTitle".Translate());
+            list.Gap(4f);
+            GUI.color = new Color(0.6f, 0.9f, 0.6f); // 进账：绿
+            list.Label("PPTE2_LedgerEarned".Translate(_data.lifetimeEarned.ToString("0.##"), PPTEName.Ticket));
+            GUI.color = new Color(0.75f, 0.75f, 0.72f); // 支出/罚款：灰
+            list.Label("PPTE2_LedgerSpent".Translate(_data.lifetimeSpent.ToString("0.##"), PPTEName.Ticket));
+            list.Label("PPTE2_LedgerFines".Translate(_data.lifetimeFines.ToString("0.##"), PPTEName.Ticket));
+            GUI.color = Color.white;
 
             list.End();
             Widgets.EndScrollView();

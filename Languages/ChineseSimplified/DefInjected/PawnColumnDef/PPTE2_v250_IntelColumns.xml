@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ColInformantMark.label>线人</PPTE2_ColInformantMark.label>
+  <PPTE2_ColInformantMark.headerTip>线人安插情况：在职线人与已暴露者。（情报来源：线人）</PPTE2_ColInformantMark.headerTip>
+  <PPTE2_ColBossMark.label>狱霸</PPTE2_ColBossMark.label>
+  <PPTE2_ColBossMark.headerTip>现任狱霸（由线人指认）。</PPTE2_ColBossMark.headerTip>
+  <PPTE2_ColBreakRisk.label>崩溃风险</PPTE2_ColBreakRisk.label>
+  <PPTE2_ColBreakRisk.headerTip>线人估计的精神崩溃风险：当前心情对比崩溃阈值。</PPTE2_ColBreakRisk.headerTip>
+  <PPTE2_ColEscapeRisk.label>越狱倾向</PPTE2_ColEscapeRisk.label>
+  <PPTE2_ColEscapeRisk.headerTip>线人估计的越狱倾向：越狱资格、移动能力与心情。</PPTE2_ColEscapeRisk.headerTip>
+  <PPTE2_ColDebtWeb.label>借贷网</PPTE2_ColDebtWeb.label>
+  <PPTE2_ColDebtWeb.headerTip>线人上报的借贷关系：该囚犯欠多少 / 别人欠他多少。</PPTE2_ColDebtWeb.headerTip>
+</LanguageData>

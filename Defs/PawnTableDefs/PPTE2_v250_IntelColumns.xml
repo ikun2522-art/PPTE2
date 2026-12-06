@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v2.5.0 F0 二五仔情报列（注入 PPTE2_PrisonersOverview 表，见 Patches/PPTE2_v250_IntelColumns.xml）。
+       全部 5 列只在玩家拥有线人（含已暴露）时可见，见 worker 的 VisibleCurrently。 -->
+
+  <PawnColumnDef>
+    <defName>PPTE2_ColInformantMark</defName>
+    <label>Informant</label>
+    <headerTip>Informant status reported by your insiders: active informants and exposed ones.</headerTip>
+    <workerClass>PrisonersPayToEat2.PawnColumnWorker_InformantMark</workerClass>
+    <sortable>true</sortable>
+    <width>60</width>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>PPTE2_ColBossMark</defName>
+    <label>Boss</label>
+    <headerTip>The current prison boss of the underworld, as identified by your informants.</headerTip>
+    <workerClass>PrisonersPayToEat2.PawnColumnWorker_BossMark</workerClass>
+    <sortable>true</sortable>
+    <width>60</width>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>PPTE2_ColBreakRisk</defName>
+    <label>Break risk</label>
+    <headerTip>Mental break risk estimated by your informants: current mood vs. break thresholds.</headerTip>
+    <workerClass>PrisonersPayToEat2.PawnColumnWorker_BreakRisk</workerClass>
+    <sortable>true</sortable>
+    <width>70</width>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>PPTE2_ColEscapeRisk</defName>
+    <label>Escape risk</label>
+    <headerTip>Prison break tendency estimated by your informants: eligibility, mobility and mood.</headerTip>
+    <workerClass>PrisonersPayToEat2.PawnColumnWorker_EscapeRisk</workerClass>
+    <sortable>true</sortable>
+    <width>70</width>
+  </PawnColumnDef>
+
+  <PawnColumnDef>
+    <defName>PPTE2_ColDebtWeb</defName>
+    <label>Debt web</label>
+    <headerTip>Loan network reported by your informants: how much this prisoner owes / is owed.</headerTip>
+    <workerClass>PrisonersPayToEat2.PawnColumnWorker_DebtWeb</workerClass>
+    <sortable>true</sortable>
+    <width>90</width>
+  </PawnColumnDef>
+
+</Defs>

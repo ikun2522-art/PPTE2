@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ArenaWinner.label>斗兽胜利</PPTE2_ArenaWinner.label>
+  <PPTE2_ArenaWinner.stages.0.label>斗兽胜利</PPTE2_ArenaWinner.stages.0.label>
+  <PPTE2_ArenaWinner.stages.0.description>我赢了斗兽，赢走了对方全部家当。胜利的滋味真不错。</PPTE2_ArenaWinner.stages.0.description>
+  <PPTE2_ArenaLoser.label>斗兽落败</PPTE2_ArenaLoser.label>
+  <PPTE2_ArenaLoser.stages.0.label>斗兽落败</PPTE2_ArenaLoser.stages.0.label>
+  <PPTE2_ArenaLoser.stages.0.description>我输了斗兽，输得精光，太丢人了。</PPTE2_ArenaLoser.stages.0.description>
+  <PPTE2_ArenaSpectator.label>围观斗兽</PPTE2_ArenaSpectator.label>
+  <PPTE2_ArenaSpectator.stages.0.label>围观斗兽</PPTE2_ArenaSpectator.stages.0.label>
+  <PPTE2_ArenaSpectator.stages.0.description>我们围观了两名囚犯的对决，真是好戏一场！</PPTE2_ArenaSpectator.stages.0.description>
+</LanguageData>

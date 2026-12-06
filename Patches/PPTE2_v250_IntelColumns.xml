@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!-- v2.5.0 F0 二五仔情报列：把 5 个情报列追加进囚犯总览表
+       （列自身带"有线人才可见"的 VisibleCurrently 门控，无线人时整列隐藏、零开销）。 -->
+  <Operation Class="PatchOperationAdd">
+    <xpath>Defs/PawnTableDef[defName="PPTE2_PrisonersOverview"]/columns</xpath>
+    <value>
+      <li>PPTE2_ColInformantMark</li>
+      <li>PPTE2_ColBossMark</li>
+      <li>PPTE2_ColBreakRisk</li>
+      <li>PPTE2_ColEscapeRisk</li>
+      <li>PPTE2_ColDebtWeb</li>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ArenaSpot.label>闘技ポイント</PPTE2_ArenaSpot.label>
+  <PPTE2_ArenaSpot.description>囚人の闘技試合用の場所を指定する。試合が組まれると、両者はまずここまで歩いてから開始され、近くの囚人が集まって観戦する。囚人が到達できるよう監獄区域内に建てること。</PPTE2_ArenaSpot.description>
+</LanguageData>

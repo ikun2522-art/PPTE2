@@ -292,4 +292,243 @@
   <PPTE2_CompatModMissing>（未導入）</PPTE2_CompatModMissing>
   <PPTE2_ModCompatHint>すべての連携はソフト互換です：対象 MOD が無ければ自動で無効化され、他機能に影響しません。RimTalk の会話は発生ごとに API 枠を消費します（囚人ごと・種類ごとにクールダウンあり）。</PPTE2_ModCompatHint>
 
+
+  <!-- ===== v2.5.0 · Medical ===== -->
+
+  <!-- ===== v2.5.0 医療費（U1） ===== -->
+  <!-- {0}=患者名 {1}=費用 {2}=通貨名 -->
+  <PPTE2_MedicalFeeCharged>{0} は治療を受け、{1} 枚の{2}を支払いました。</PPTE2_MedicalFeeCharged>
+  <!-- 慈善治療の漂字：{0}=免除された費用 {1}=通貨名 -->
+  <PPTE2_MedicalCharityMote>慈善治療（{0} {1}を免除）</PPTE2_MedicalCharityMote>
+
+  <!-- ===== v2.5.0 自動救済（U5） ===== -->
+  <!-- {0}=囚人名 {1}=支給額 {2}=通貨名 -->
+  <PPTE2_AutoReliefGiven>自動救済：{0} の残高が尽きたため、{1} 枚の{2}を支給しました。</PPTE2_AutoReliefGiven>
+
+  <!-- ===== v2.5.0 · Fines ===== -->
+
+  <!-- v2.5.0 罰金システム（U2）。引数：{0}=囚人名 {1}=金額 {2}=食券名（PPTEName.Ticket、プレイヤーが変更可能） -->
+  <PPTE2_FineEscapeMsg>{0} が集団脱獄に参加し、罰金として {1} {2} が科された。</PPTE2_FineEscapeMsg>
+  <PPTE2_FineAssaultMsg>{0} が入植者を襲撃し、罰金として {1} {2} が科された。</PPTE2_FineAssaultMsg>
+  <PPTE2_FineBerserkMsg>{0} が精神崩壊で狂暴化し、罰金として {1} {2} が科された。</PPTE2_FineBerserkMsg>
+
+  <!-- ===== v2.5.0 · Settings ===== -->
+
+  <!-- ============ v2.5.0 設定ウィンドウ：8 番目のタブ + 短いタブラベル ============ -->
+  <!-- 8 個のタブで横幅を等分するため短いラベルを用意（従来の長いキーはタブバーでは未使用） -->
+  <PPTE2_TabV250>v2.5</PPTE2_TabV250>
+  <PPTE2_TabShort_General>総合</PPTE2_TabShort_General>
+  <PPTE2_TabShort_WorkWages>賃金</PPTE2_TabShort_WorkWages>
+  <PPTE2_TabShort_FoodPrices>食事</PPTE2_TabShort_FoodPrices>
+  <PPTE2_TabShort_Social>社会</PPTE2_TabShort_Social>
+  <PPTE2_TabShort_PrisonWork>労働</PPTE2_TabShort_PrisonWork>
+  <PPTE2_TabShort_Request>要求</PPTE2_TabShort_Request>
+  <PPTE2_TabShort_JoyHygiene>娯楽衛生</PPTE2_TabShort_JoyHygiene>
+
+  <!-- セクション見出し -->
+  <PPTE2_V250_SecMedical>医療費</PPTE2_V250_SecMedical>
+  <PPTE2_V250_SecFines>罰金と皆勤ボーナス</PPTE2_V250_SecFines>
+  <PPTE2_V250_SecMealWage>食事と賃金</PPTE2_V250_SecMealWage>
+  <PPTE2_V250_SecRelief>自動救済</PPTE2_V250_SecRelief>
+  <PPTE2_V250_SecUnderground>地下秩序（密告者 / ボス）</PPTE2_V250_SecUnderground>
+  <PPTE2_V250_SecArena>闘技場</PPTE2_V250_SecArena>
+
+  <!-- セクション 1：医療費（{0} = 食券名 / 現在値） -->
+  <PPTE2_V250_EnableMedicalFees>医療費を有効化</PPTE2_V250_EnableMedicalFees>
+  <PPTE2_V250_EnableMedicalFeesTip>囚人が手当てを受けるたびに請求：基本サービス料＋薬品を市場価格で{0}に換算。払えず食事の借金も無効なら無料（コロニーの慈善）。デフォルト：オン。</PPTE2_V250_EnableMedicalFeesTip>
+  <PPTE2_V250_MedicalFeeMultiplier>医療費倍率：{0} 倍</PPTE2_V250_MedicalFeeMultiplier>
+  <PPTE2_V250_MedicalFeeMultiplierTip>すべての医療費（サービス料＋薬品代）に掛かる倍率。範囲 0〜3、デフォルト：1.0。</PPTE2_V250_MedicalFeeMultiplierTip>
+  <PPTE2_V250_MedicalTendFee>手当てごとのサービス料（{0}）</PPTE2_V250_MedicalTendFee>
+  <PPTE2_V250_MedicalTendFeeTip>手当て 1 回ごとの基本料金。薬品代は別途。デフォルト：1。0 = 薬品代のみ請求。</PPTE2_V250_MedicalTendFeeTip>
+  <PPTE2_V250_FreeMedicalAll>全員の医療費を免除</PPTE2_V250_FreeMedicalAll>
+  <PPTE2_V250_FreeMedicalAllTip>オンにすると全囚人の治療が無料。囚人ごとの免除は「囚人の設定」ウィンドウで設定。デフォルト：オフ。</PPTE2_V250_FreeMedicalAllTip>
+
+  <!-- セクション 2：罰金と皆勤ボーナス（{0} = 食券名） -->
+  <PPTE2_V250_EnableFines>罰金を有効化</PPTE2_V250_EnableFines>
+  <PPTE2_V250_EnableFinesTip>脱獄・植民者への暴行・発狂で{0}の罰金。払えない場合は借金として記録。デフォルト：オン。</PPTE2_V250_EnableFinesTip>
+  <PPTE2_V250_FineEscapeAttempt>罰金：脱獄（{0}）</PPTE2_V250_FineEscapeAttempt>
+  <PPTE2_V250_FineEscapeAttemptTip>脱獄への参加（首謀・応答）に対する罰金。デフォルト：30。0 = 科さない。</PPTE2_V250_FineEscapeAttemptTip>
+  <PPTE2_V250_FineAssaultColonist>罰金：植民者への暴行（{0}）</PPTE2_V250_FineAssaultColonist>
+  <PPTE2_V250_FineAssaultColonistTip>植民者や奴隷への攻撃に対する罰金。デフォルト：20。0 = 科さない。</PPTE2_V250_FineAssaultColonistTip>
+  <PPTE2_V250_FineBerserk>罰金：発狂（{0}）</PPTE2_V250_FineBerserk>
+  <PPTE2_V250_FineBerserkTip>発狂（精神崩壊）に対する罰金。デフォルト：10。0 = 科さない。</PPTE2_V250_FineBerserkTip>
+  <PPTE2_V250_EnableGoodBehaviorBonus>皆勤ボーナスを有効化</PPTE2_V250_EnableGoodBehaviorBonus>
+  <PPTE2_V250_EnableGoodBehaviorBonusTip>一日中労働収入があり罰金のなかった囚人に、翌日{0}のボーナスを支給。デフォルト：オン。</PPTE2_V250_EnableGoodBehaviorBonusTip>
+  <PPTE2_V250_GoodBehaviorBonusPerDay>1 日のボーナス（{0}）</PPTE2_V250_GoodBehaviorBonusPerDay>
+  <PPTE2_V250_GoodBehaviorBonusPerDayTip>条件を満たした日ごとの支給額。デフォルト：5。</PPTE2_V250_GoodBehaviorBonusPerDayTip>
+
+  <!-- セクション 3：食事と賃金（ラベルの {0} = 食券名または割合） -->
+  <PPTE2_V250_DefaultMealMaxPrice>食事のデフォルト上限（{0}）</PPTE2_V250_DefaultMealMaxPrice>
+  <PPTE2_V250_DefaultMealMaxPriceTip>囚人が 1 食に使える{0}の上限。高い食べ物は選ばなくなります。0 = 制限なし。個別設定は「囚人の設定」ウィンドウで。デフォルト：0。</PPTE2_V250_DefaultMealMaxPriceTip>
+  <PPTE2_V250_SkillWageBonus>技能賃金ボーナス：1 級ごと {0}%</PPTE2_V250_SkillWageBonus>
+  <PPTE2_V250_SkillWageBonusTip>労働賃金が関連技能レベル 1 級ごとにこの割合だけ増加。範囲 0〜20%/級、0 = オフ。デフォルト：5%/級。</PPTE2_V250_SkillWageBonusTip>
+
+  <!-- セクション 4：自動救済（{0} = 食券名 / 日数） -->
+  <PPTE2_V250_EnableAutoRelief>自動救済を有効化（{0}を自動支給）</PPTE2_V250_EnableAutoRelief>
+  <PPTE2_V250_EnableAutoReliefTip>残高がしきい値未満の囚人へ自動で救済{0}を支給。デフォルト：オフ（自動支給はプレイヤーの意思で選ぶべきもの）。</PPTE2_V250_EnableAutoReliefTip>
+  <PPTE2_V250_AutoReliefThreshold>救済の発動残高（{0}）</PPTE2_V250_AutoReliefThreshold>
+  <PPTE2_V250_AutoReliefThresholdTip>囚人の残高がこの値未満で発動。デフォルト：3。</PPTE2_V250_AutoReliefThresholdTip>
+  <PPTE2_V250_AutoReliefAmount>救済額（{0}）</PPTE2_V250_AutoReliefAmount>
+  <PPTE2_V250_AutoReliefAmountTip>1 回に支給する{0}の量。デフォルト：5。</PPTE2_V250_AutoReliefAmountTip>
+  <PPTE2_V250_AutoReliefCooldown>救済のクールダウン：{0} 日</PPTE2_V250_AutoReliefCooldown>
+  <PPTE2_V250_AutoReliefCooldownTip>同じ囚人への連続支給の最小間隔。範囲 0.5〜5 日、デフォルト：1 日。</PPTE2_V250_AutoReliefCooldownTip>
+
+  <!-- セクション 5：地下秩序（{0} = 食券名 / 割合） -->
+  <PPTE2_V250_EnableInformants>密告者を有効化</PPTE2_V250_EnableInformants>
+  <PPTE2_V250_EnableInformantsTip>{0}を支払って囚人を密告者にし、脱獄や暴動の陰謀を定期的に報告させます。デフォルト：オン。</PPTE2_V250_EnableInformantsTip>
+  <PPTE2_V250_InformantRecruitCost>勧誘費（{0}）</PPTE2_V250_InformantRecruitCost>
+  <PPTE2_V250_InformantRecruitCostTip>密告者 1 人の勧誘費（その囚人へ直接支給）。デフォルト：50。</PPTE2_V250_InformantRecruitCostTip>
+  <PPTE2_V250_InformantExposeChance>暴露確率：1 日 {0}%</PPTE2_V250_InformantExposeChance>
+  <PPTE2_V250_InformantExposeChanceTip>密告者が毎日バレる確率。バレると失効し、袋叩きに遭うことも。範囲 0〜20%/日、デフォルト：4%/日。</PPTE2_V250_InformantExposeChanceTip>
+  <PPTE2_V250_EnablePrisonBoss>ボスを有効化</PPTE2_V250_EnablePrisonBoss>
+  <PPTE2_V250_EnablePrisonBossTip>囚人が増えるとボスが現れ、他の囚人からみかじめ料を集めます。デフォルト：オン。</PPTE2_V250_EnablePrisonBossTip>
+  <PPTE2_V250_BossMinPrisoners>ボス発生に必要な囚人数</PPTE2_V250_BossMinPrisoners>
+  <PPTE2_V250_BossMinPrisonersTip>同じマップの成年囚人がこの数に達するとボスが発生。範囲 2〜20、デフォルト：4。</PPTE2_V250_BossMinPrisonersTip>
+  <PPTE2_V250_ProtectionFeePerDay>みかじめ料（{0}/日）</PPTE2_V250_ProtectionFeePerDay>
+  <PPTE2_V250_ProtectionFeePerDayTip>各囚人がボスへ毎日払う{0}。デフォルト：3。</PPTE2_V250_ProtectionFeePerDayTip>
+  <PPTE2_V250_BossEmergeDelay>新ボスの台頭遅延：{0} 日</PPTE2_V250_BossEmergeDelay>
+  <PPTE2_V250_BossEmergeDelayTip>前のボスが消えてから新ボスが現れるまでの待機時間。範囲 0〜5 日、デフォルト：1 日。</PPTE2_V250_BossEmergeDelayTip>
+
+  <!-- セクション 6：闘技場（{0} = 食券名 / 時間） -->
+  <PPTE2_V250_EnableArena>闘技場を有効化</PPTE2_V250_EnableArena>
+  <PPTE2_V250_EnableArenaTip>定期的に囚人同士の決闘を開催。勝者は賞金{0}を獲得。デフォルト：オン。</PPTE2_V250_EnableArenaTip>
+  <PPTE2_V250_ArenaPurseTickets>勝者への追加報酬（{0}）</PPTE2_V250_ArenaPurseTickets>
+  <PPTE2_V250_ArenaPurseTicketsTip>勝者に追加で支給される食券。デフォルト：0 = 純粋略奪制——勝者が敗者の全残高を奪い、食券は新規発行されない。</PPTE2_V250_ArenaPurseTicketsTip>
+  <PPTE2_V250_ArenaCooldownHours>出場間隔：{0} 時間</PPTE2_V250_ArenaCooldownHours>
+  <PPTE2_V250_ArenaCooldownHoursTip>同じ囚人の連続出場の最小間隔（整数時間）。範囲 0〜48、デフォルト：12。</PPTE2_V250_ArenaCooldownHoursTip>
+
+  <!-- ===== v2.5.0 · UI ===== -->
+
+  <!-- v2.5.0: 囚人設定ウィンドウ追加区 -->
+  <PPTE2_FeeMedical>医療費</PPTE2_FeeMedical>
+  <PPTE2_MealMaxPriceTitle>食事基準</PPTE2_MealMaxPriceTitle>
+  <PPTE2_MealMaxPriceOverrideLabel>1食の{0}上限（0/空欄 = グローバルに従う）</PPTE2_MealMaxPriceOverrideLabel>
+  <PPTE2_MealMaxPriceEffective>現在有効な上限：{0}</PPTE2_MealMaxPriceEffective>
+  <PPTE2_MealMaxPriceUnlimited>無制限</PPTE2_MealMaxPriceUnlimited>
+
+  <!-- v2.5.0: 収支（設定ウィンドウの閲覧区と一覧表のツールチップで共用） -->
+  <PPTE2_LedgerTitle>収支</PPTE2_LedgerTitle>
+  <PPTE2_LedgerEarned>累計収入：{0} {1}</PPTE2_LedgerEarned>
+  <PPTE2_LedgerSpent>累計支出：{0} {1}</PPTE2_LedgerSpent>
+  <PPTE2_LedgerFines>うち罰金：{0} {1}</PPTE2_LedgerFines>
+  <PPTE2_LedgerCellEarn>収{0}</PPTE2_LedgerCellEarn>
+  <PPTE2_LedgerCellSpend>支{0}</PPTE2_LedgerCellSpend>
+
+  <!-- v2.5.0: 一括操作 -->
+  <PPTE2_BatchActions>一括操作</PPTE2_BatchActions>
+  <PPTE2_BatchSelectAll>全選択</PPTE2_BatchSelectAll>
+  <PPTE2_BatchSelectNone>全解除</PPTE2_BatchSelectNone>
+  <PPTE2_BatchSelectedCount>選択中 {0}/{1} 人</PPTE2_BatchSelectedCount>
+  <PPTE2_BatchGiveLabel>支給額（{0}）</PPTE2_BatchGiveLabel>
+  <PPTE2_BatchTakeLabel>徴収額（{0}）</PPTE2_BatchTakeLabel>
+  <PPTE2_BatchFoodMulLabel>個人食事倍率</PPTE2_BatchFoodMulLabel>
+  <PPTE2_BatchWageMulLabel>個人賃金倍率</PPTE2_BatchWageMulLabel>
+  <PPTE2_BatchGive>支給</PPTE2_BatchGive>
+  <PPTE2_BatchTake>徴収</PPTE2_BatchTake>
+  <PPTE2_BatchSet>設定</PPTE2_BatchSet>
+  <PPTE2_BatchResult>実行しました：{0} 人に影響</PPTE2_BatchResult>
+  <PPTE2_BatchNoneSelected>囚人が選択されていません。</PPTE2_BatchNoneSelected>
+  <PPTE2_BatchGiveDone>一括支給：{0} 人にそれぞれ {1} {2} を支給しました。</PPTE2_BatchGiveDone>
+  <PPTE2_BatchTakeDone>一括徴収：{0} 人からそれぞれ {1} {2} を徴収しました。</PPTE2_BatchTakeDone>
+  <PPTE2_BatchFoodMulDone>{0} 人の個人食事倍率を {1} に設定しました。</PPTE2_BatchFoodMulDone>
+  <PPTE2_BatchWageMulDone>{0} 人の個人賃金倍率を {1} に設定しました。</PPTE2_BatchWageMulDone>
+
+  <!-- ===== v2.5.0 · Underworld ===== -->
+
+  <!-- ===== v2.5.0 F0 線人（密告者）/ F1 獄霸 ===== -->
+
+  <!-- 抱き込みボタンと確認 -->
+  <PPTE2_RecruitInformant>線人に抱き込む（{0} {1}）</PPTE2_RecruitInformant>
+  <PPTE2_RecruitInformantConfirm>{1} {2} を支払って {0} を線人に抱き込みますか？\n\n線人は監獄の地下情報（情報列・脱獄密告）を提供しますが、毎日わずかな確率で暴露します。暴露すると他の囚人に袋叩きにされ、永久的に失効します。\n\n（抱き込み費用は囚人本人に直接支払われます。）</PPTE2_RecruitInformantConfirm>
+  <PPTE2_RecruitInformantDone>{0} を線人に抱き込みました。</PPTE2_RecruitInformantDone>
+
+  <!-- 線人ステータス（メニュー内） -->
+  <PPTE2_InformantStatusActive>線人：活動中（毎日わずかな暴露確率あり）</PPTE2_InformantStatusActive>
+  <PPTE2_InformantStatusExposed>線人：暴露済み（永久に失効）</PPTE2_InformantStatusExposed>
+  <PPTE2_InformantBossDenied>線人：獄霸は地下秩序を支配しており、密告者にはなりません</PPTE2_InformantBossDenied>
+
+  <!-- 手紙 -->
+  <PPTE2_InformantExposedLabel>線人暴露</PPTE2_InformantExposedLabel>
+  <PPTE2_InformantExposedText>あなたの線人 {0} の正体が暴かれました！囚人たちは裏切り者が誰かを知り、制裁に向かっています。</PPTE2_InformantExposedText>
+  <PPTE2_BossEmergedLabel>新しい獄霸の誕生</PPTE2_BossEmergedLabel>
+  <PPTE2_BossEmergedText>{0} が他の囚人をねじ伏せ、新しい獄霸となりました。他の成人囚人は毎日みかじめ料を支払い、支払った者は強奪から守られます。</PPTE2_BossEmergedText>
+  <PPTE2_BreakWarnLabel>線人からの密告</PPTE2_BreakWarnLabel>
+  <PPTE2_BreakWarnText>線人が命がけで情報を送ってきました：{0} が脱獄を主導しています！参加者は約 {1} 人。看守を配置する時間です。</PPTE2_BreakWarnText>
+
+  <!-- 情報列セルテキスト -->
+  <PPTE2_IntelInformant>線人</PPTE2_IntelInformant>
+  <PPTE2_IntelExposed>暴露済</PPTE2_IntelExposed>
+  <PPTE2_IntelBoss>獄霸</PPTE2_IntelBoss>
+  <PPTE2_RiskLow>低</PPTE2_RiskLow>
+  <PPTE2_RiskMid>中</PPTE2_RiskMid>
+  <PPTE2_RiskHigh>高</PPTE2_RiskHigh>
+  <PPTE2_BreakingNow>崩壊中</PPTE2_BreakingNow>
+  <PPTE2_DebtWebFormat>借{0}/貸{1}</PPTE2_DebtWebFormat>
+
+  <!-- 情報列ツールチップ -->
+  <PPTE2_ColInformantMarkTip>この囚人はあなたが送り込んだ線人です。線人は地下情報を提供しますが、毎日暴露とリンチのリスクがあります。</PPTE2_ColInformantMarkTip>
+  <PPTE2_ColBossMarkTip>この囚人は現任の獄霸で、地下秩序を支配し、他の成人囚人から毎日みかじめ料を徴収しています。</PPTE2_ColBossMarkTip>
+  <PPTE2_ColBreakRiskTip>現在の気分 {0}；{1} 未満で軽い精神崩壊、{2} 未満で重い精神崩壊の危険。</PPTE2_ColBreakRiskTip>
+  <PPTE2_ColEscapeRiskTip>脱獄適格：{0}；移動能力 {1}；現在の気分 {2}。動けて気分の悪い囚人が最も脱獄を主導しやすい。</PPTE2_ColEscapeRiskTip>
+  <PPTE2_ColEscapeRiskCan>あり</PPTE2_ColEscapeRiskCan>
+  <PPTE2_ColEscapeRiskCannot>なし</PPTE2_ColEscapeRiskCannot>
+  <PPTE2_ColDebtWebTip>この囚人の貸借関係（線人からの情報）。借 = 他人に借りている{0}；貸 = 他人が借りている{0}。</PPTE2_ColDebtWebTip>
+
+  <!-- ===== v2.5.0 · Arena ===== -->
+
+  <!-- 右クリックメニューと対戦相手選択 -->
+  <PPTE2_ArenaOption>闘技試合を開催…</PPTE2_ArenaOption>
+  <PPTE2_ArenaChooseOpponent>{0} の対戦相手を選択（同じマップの参加可能な囚人）。右クリックでキャンセル</PPTE2_ArenaChooseOpponent>
+  <PPTE2_ArenaInvalidOpponent>無効な対戦相手：同じマップの別の囚人を選んでください</PPTE2_ArenaInvalidOpponent>
+  <PPTE2_ArenaNA_InProgress>別の試合が進行中</PPTE2_ArenaNA_InProgress>
+  <PPTE2_ArenaNA_Disabled>設定で闘技場が無効</PPTE2_ArenaNA_Disabled>
+  <PPTE2_ArenaNA_Generic>参加不可能</PPTE2_ArenaNA_Generic>
+  <PPTE2_ArenaNA_NotPrisoner>コロニーの囚人ではない</PPTE2_ArenaNA_NotPrisoner>
+  <PPTE2_ArenaNA_Incapable>ダウン中または行動不能</PPTE2_ArenaNA_Incapable>
+  <PPTE2_ArenaNA_Mental>精神崩壊中</PPTE2_ArenaNA_Mental>
+  <PPTE2_ArenaNA_Break>脱獄中</PPTE2_ArenaNA_Break>
+  <PPTE2_ArenaNA_Nonviolent>暴力行為が不可能</PPTE2_ArenaNA_Nonviolent>
+  <PPTE2_ArenaNA_Cooldown>{0} は出場クールダウン中</PPTE2_ArenaNA_Cooldown>
+
+  <!-- ルール選択 -->
+  <PPTE2_ArenaModeTitle>ルールを選択</PPTE2_ArenaModeTitle>
+  <PPTE2_ArenaModeText>{0} 対 {1}。スパーリング：どちらかがダウンしたら終了。デスマッチ：どちらかが死ぬまで。勝者は敗者の食券残高をすべて奪います。</PPTE2_ArenaModeText>
+  <PPTE2_ArenaModeSpar>スパーリング</PPTE2_ArenaModeSpar>
+  <PPTE2_ArenaModeDeath>デスマッチ</PPTE2_ArenaModeDeath>
+
+  <!-- 試合メッセージ -->
+  <PPTE2_ArenaStartMsg>{0} と {1} の闘技試合が始まった（{2}）！</PPTE2_ArenaStartMsg>
+  <PPTE2_ArenaWinMsg>{0} が {1} を倒し、{2} {3} を奪った。</PPTE2_ArenaWinMsg>
+  <PPTE2_ArenaDrawMsg>{0} と {1} の試合は引き分けに終わった。誰も得をしない。</PPTE2_ArenaDrawMsg>
+
+  <!-- 殺意の警告（仲が悪い） -->
+  <PPTE2_ArenaLethalWarnLabel>囚人が殺意を見せた</PPTE2_ArenaLethalWarnLabel>
+  <PPTE2_ArenaLethalWarnText>{0} はスパーリングの約束を守る気がない——ダウンした {1} にとどめを刺そうとしている！止めるなら今のうちです。</PPTE2_ArenaLethalWarnText>
+
+  <!-- 戦闘拒否（仲が良い） -->
+  <PPTE2_ArenaRefuseFightTitle>囚人が戦闘を拒否</PPTE2_ArenaRefuseFightTitle>
+  <PPTE2_ArenaRefuseFightText>{0} と {1} は手を出し合うことを拒否した——二人は仲が良く、命令に背くことを選んだ。見せしめに一人を処刑する（派閥の友好度への影響あり）か、見逃すかを選べます。</PPTE2_ArenaRefuseFightText>
+  <PPTE2_ArenaExecuteOne>一人を処刑する</PPTE2_ArenaExecuteOne>
+  <PPTE2_ArenaSpareThem>見逃す</PPTE2_ArenaSpareThem>
+  <PPTE2_ArenaExecuteWhoTitle>誰を処刑するか</PPTE2_ArenaExecuteWhoTitle>
+  <PPTE2_ArenaExecuteWhoText>処刑する囚人を選択（このウィンドウを閉じる = 誰も殺さない）。</PPTE2_ArenaExecuteWhoText>
+  <PPTE2_ArenaExecutedMsg>{0} が処刑された。</PPTE2_ArenaExecutedMsg>
+
+  <!-- デスマッチ拒否（仲が良い） -->
+  <PPTE2_ArenaRefuseKillTitle>囚人がデスマッチを拒否</PPTE2_ArenaRefuseKillTitle>
+  <PPTE2_ArenaRefuseKillText>{0} は {1} を倒したが、二人は密かに殺さない約束を交わしていた——このデスマッチはここで終わりだ。一人を処刑して強制終了する（生存者が勝者として精算される）か、二人とも見逃してスパーリング扱いにするかを選べます。</PPTE2_ArenaRefuseKillText>
+
+  <!-- 略奪拒否（仲が良い） -->
+  <PPTE2_ArenaRefusePlunderTitle>勝者が略奪を拒否</PPTE2_ArenaRefusePlunderTitle>
+  <PPTE2_ArenaRefusePlunderText>{0} は試合に勝ったが、友人の {1} から {2} {3} を奪う気はないようだ。強制的に移すか、放っておくかを選べます。</PPTE2_ArenaRefusePlunderText>
+  <PPTE2_ArenaForceTransfer>食券を強制移動</PPTE2_ArenaForceTransfer>
+  <PPTE2_ArenaLetItGo>放っておく</PPTE2_ArenaLetItGo>
+
+
+  <!-- ===== v2.5.0 · Arena 闘技ポイント追加 ===== -->
+  <PPTE2_ArenaNA_NoSpot>先に闘技ポイントを建設してください（建築 → 雑多）</PPTE2_ArenaNA_NoSpot>
+  <PPTE2_ArenaUnreachableMsg>囚人が闘技ポイントに到達できません（扉の施錠または活動区域外）。試合を開催できません。</PPTE2_ArenaUnreachableMsg>
+  <PPTE2_ArenaAssemblingMsg>{0} と {1} が闘技ポイントへ向かっている…</PPTE2_ArenaAssemblingMsg>
+  <PPTE2_ArenaAssembleFailMsg>{0} と {1} は時間内に闘技ポイントへ到着できず、試合は中止になった。</PPTE2_ArenaAssembleFailMsg>
+
 </LanguageData>

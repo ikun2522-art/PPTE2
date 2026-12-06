@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 斗兽胜利：胜者心情加成（含对败者的好感变化——打赢朋友会掉点好感） -->
+  <ThoughtDef>
+    <defName>PPTE2_ArenaWinner</defName>
+    <label>arena victory</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stages>
+      <li>
+        <label>arena victory</label>
+        <description>I won the arena fight and took their tickets. Victory tastes sweet.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+        <baseOpinionOffset>-10</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 斗兽失败：败者心情减益（对胜者好感下降） -->
+  <ThoughtDef>
+    <defName>PPTE2_ArenaLoser</defName>
+    <label>arena defeat</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stages>
+      <li>
+        <label>arena defeat</label>
+        <description>I lost the arena fight and everything I had. Humiliating.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+        <baseOpinionOffset>-15</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+  <!-- 围观斗兽：囚犯与殖民者共用的娱乐心情 -->
+  <ThoughtDef>
+    <defName>PPTE2_ArenaSpectator</defName>
+    <label>watched an arena fight</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stages>
+      <li>
+        <label>watched an arena fight</label>
+        <description>We watched two prisoners fight it out. What a show!</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

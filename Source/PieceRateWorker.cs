@@ -141,7 +141,10 @@ namespace PrisonersPayToEat2
             var settings = PrisonersPayToEat2Mod.Settings;
             var mgr = PrisonersPayToEat2Manager.Current;
             if (mgr == null) return;
-            float amount = units * wage * settings.wageMultiplier * mgr.EffectiveWageMultiplier(pawn);
+            // v2.5.0 技能工资：按工种相关技能平均等级放大（系数 0 / 无相关技能时 Multiplier 返回 1f）。
+            // Credit 已持有完整 WorkTypeDef（wt），无需再按 defName 反查 DefDatabase。
+            float amount = units * wage * settings.wageMultiplier * mgr.EffectiveWageMultiplier(pawn)
+                           * WageSkillHelper.Multiplier(pawn, wt);
             if (amount <= 0f) return;
 
             int id = pawn.thingIDNumber;

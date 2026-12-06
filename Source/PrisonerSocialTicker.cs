@@ -260,6 +260,8 @@ namespace PrisonersPayToEat2
         {
             var s = PrisonersPayToEat2Mod.Settings;
             if (!s.enableRobbery || mgr.FeatureSetting(data, SocialFeatureKind.Robbery) == PPTE2SocialSetting.Deny) return;
+            // v2.5.0 狱霸整合：狱霸靠保护费吃饭，不下场抢劫
+            if (s.enablePrisonBoss && mgr.IsBoss(robber)) return;
             if (!CooldownReady(data.lastRobAttemptTick, now, s.robberyCooldownDays)) return;
             if (mgr.AvailableBalance(robber) >= s.loanTriggerBalance) return; // 有钱不抢（儿童可算上父母代付）
             if (robber.needs?.food == null || robber.needs.food.CurLevel >= s.robberyHungerThreshold) return; // 不够饿不抢
@@ -271,8 +273,12 @@ namespace PrisonersPayToEat2
             // 目标：有票 + 格斗弱 + 无暴力（更好欺负）优先
             // 分数 = 余额加成 - 格斗等级 + 无暴力加成 + 随机
             // v2.4.3：躺在医疗床上等待治疗的受害者排除在外（抢劫会把伤员强行拽下床）
+            // v2.5.0 狱霸整合：该图有狱霸时，抢劫目标排除狱霸本人与保护费在保的囚犯
+            // （protectionPaidUntilTick > now）。保护期内的囚犯受地下秩序庇护，抢他们等于打狱霸的脸。
+            Pawn boss = s.enablePrisonBoss ? mgr.GetBoss(robber.Map) : null;
             var victim = PickTarget(robber, robber.Map, prisoners, other =>
                 mgr.Balance(other) <= 0.01f ? float.NegativeInfinity
+                : boss != null && (other == boss || mgr.DataFor(other).protectionPaidUntilTick > now) ? float.NegativeInfinity
                 : other.InBed() && HealthAIUtility.ShouldBeTendedNowByPlayer(other) ? float.NegativeInfinity
                 : mgr.Balance(other) * 0.2f
                   - (other.skills?.GetSkill(SkillDefOf.Melee)?.Level ?? 5f)

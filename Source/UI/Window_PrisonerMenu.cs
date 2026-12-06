@@ -16,7 +16,8 @@ namespace PrisonersPayToEat2
     {
         private readonly Pawn _prisoner;
 
-        public override Vector2 InitialSize => new Vector2(460f, 470f);
+        // v2.5.0：加高以容纳「策反为线人」一行
+        public override Vector2 InitialSize => new Vector2(460f, 506f);
 
         public Window_PrisonerMenu(Pawn prisoner)
         {
@@ -123,6 +124,9 @@ namespace PrisonersPayToEat2
                 Find.WindowStack.Add(new Window_PrisonerConfig(_prisoner));
             y += 40f;
 
+            // ===== 策反为线人（v2.5.0 二五仔系统；不满足条件时显示状态文本） =====
+            DrawInformantRow(ref y, x, w, mgr, d, settings);
+
             // ===== 赎身状态（有待批赎身时已在上面显示，这里不重复） =====
             DrawRansomSection(ref y, x, w, mgr, d, settings);
         }
@@ -142,6 +146,63 @@ namespace PrisonersPayToEat2
             if (Widgets.ButtonText(new Rect(x + w - btnW, y, btnW, 28f), rejectText))
                 onReject();
             y += 34f;
+        }
+
+        /// <summary>
+        /// 「策反为线人」一行（v2.5.0 F0 二五仔系统）。条件：功能开启、在押、非线人、
+        /// 非暴露过、非狱霸（狱霸统治地下秩序，不会当二五仔）。已是线人/已暴露/不可策反时
+        /// 显示对应状态文本（不画可点按钮）。点击弹确认：花费 = 把饭票直接发给该囚犯。
+        /// </summary>
+        private void DrawInformantRow(ref float y, float x, float w,
+            PrisonersPayToEat2Manager mgr, PrisonerTicketData d, PrisonersPayToEat2Settings settings)
+        {
+            if (settings == null || !settings.enableInformants) return;
+            if (_prisoner == null || !_prisoner.IsPrisonerOfColony) return;
+
+            // 不可策反的各种状态：显示状态文本而非禁用按钮（本窗口风格：状态用文字行）
+            string status = null;
+            Color statusColor = new Color(0.7f, 0.7f, 0.65f);
+            if (d.informantExposed)
+                status = "PPTE2_InformantStatusExposed".Translate();
+            else if (d.isInformant)
+            {
+                status = "PPTE2_InformantStatusActive".Translate();
+                statusColor = new Color(1f, 0.85f, 0.45f); // 金色：在职线人
+            }
+            else if (mgr.IsBoss(_prisoner))
+                status = "PPTE2_InformantBossDenied".Translate();
+
+            if (status != null)
+            {
+                GUI.color = statusColor;
+                Widgets.Label(new Rect(x, y, w, 20f), status);
+                GUI.color = Color.white;
+                y += 24f;
+                return;
+            }
+
+            float cost = settings.informantRecruitCost;
+            if (Widgets.ButtonText(new Rect(x, y, w, 30f),
+                    "PPTE2_RecruitInformant".Translate(cost.ToString("0.##"), PPTEName.Ticket)))
+            {
+                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                    "PPTE2_RecruitInformantConfirm".Translate(_prisoner.LabelShortCap,
+                        cost.ToString("0.##"), PPTEName.Ticket),
+                    () => RecruitInformant(mgr, d, cost)));
+            }
+            y += 36f;
+        }
+
+        /// <summary>确认策反：把策反费发给该囚犯并标记为线人（确认框弹出期间状态可能变化，二次校验）。</summary>
+        private void RecruitInformant(PrisonersPayToEat2Manager mgr, PrisonerTicketData d, float cost)
+        {
+            if (_prisoner == null || _prisoner.Dead || !_prisoner.IsPrisonerOfColony) return;
+            if (d.isInformant || d.informantExposed) return;
+            if (mgr.IsBoss(_prisoner)) return;
+            mgr.AddTickets(_prisoner, cost); // 策反费直接发给囚犯本人（他要用这笔钱在监狱里活下去）
+            d.isInformant = true;
+            Messages.Message("PPTE2_RecruitInformantDone".Translate(_prisoner.LabelShortCap),
+                _prisoner, MessageTypeDefOf.PositiveEvent);
         }
 
         /// <summary>赎身需求与资格状态（赎身请求待批时不显示——已在上面的待批区）。</summary>

@@ -10,11 +10,11 @@ namespace PrisonersPayToEat2
     /// <summary>
     /// Geneva Checklist（战争罪清单，packageId ThatHitmann.GenevaChecklist）软兼容：全反射，不引用其程序集。
     ///
-    /// 联动内容：本 MOD 的四种行为会登记为日内瓦战争罪（带受害者名字，罪行定义见
+    /// 联动内容：本 MOD 的五种行为会登记为日内瓦战争罪（带受害者名字，罪行定义见
     /// Defs/WarCrimeDefs/PPTE2_WarCrimes.xml，仅在日内瓦清单安装后加载）：
     ///   - 器官买卖：卖器官手术成功付款时登记（一次性罪行）；
     ///   - 纵容监狱暴力：囚犯抢劫得手结算时登记（一次性罪行）；
-    ///   - 强迫劳动 / 债务饥饿：每日巡检，持续性罪行。
+    ///   - 强迫劳动 / 债务饥饿 / 纵容狱霸欺凌（v2.5.0）：每日巡检，持续性罪行。
     ///
     /// 持续性罪行在登记前调用其 tracker 的 HasVictimBeenRecentVictimOfCrime 做 quadrant 级去重
     /// （与日内瓦自有每日检查同一语义：同一受害者同一罪行 15 天内只记一次）。
@@ -35,6 +35,7 @@ namespace PrisonersPayToEat2
         public const string CrimeForcedLabor = "PPTE2_WarCrime_ForcedLabor";
         public const string CrimeDebtStarvation = "PPTE2_WarCrime_DebtStarvation";
         public const string CrimePrisonerViolence = "PPTE2_WarCrime_PrisonerViolence";
+        public const string CrimePrisonBoss = "PPTE2_WarCrime_PrisonBoss"; // v2.5.0 纵容狱霸欺凌
 
         private static bool? _present;
         public static bool Present
@@ -172,6 +173,8 @@ namespace PrisonersPayToEat2
         ///   - 强迫劳动：内置劳工系统开启且该囚犯被纳入工作编制；
         ///   - 债务饥饿：囚犯处于饥饿状态且因饭票经济吃不起饭（负债，或赊账关闭时余额买不起
         ///     全图最便宜食物）；吃饭免费豁免的囚犯不算（他们饿不是饭票造成的）。
+        ///   - 纵容狱霸欺凌（v2.5.0）：图上有狱霸且当天收过保护费（任一囚犯的保护
+        ///     仍在有效期内即视为当日缴过费），受害者取其中一名缴费囚犯。
         /// </summary>
         public static void DailyCheck(PrisonersPayToEat2Manager mgr)
         {
@@ -207,6 +210,28 @@ namespace PrisonersPayToEat2
                     }
                     if (starvingByTickets)
                         RegisterOngoingCrime(CrimeDebtStarvation, pawn);
+                }
+
+                // v2.5.0 纵容狱霸欺凌：狱霸存在且当天收到了保护费才登记。
+                // 保护费在每天 TicksGame%60000==4000 收取、有效期 1 天（protectionPaidUntilTick =
+                // 缴费时刻 + 60000）；本巡检在每日边界（%60000==0）跑，故"protectionPaidUntilTick
+                // 仍 > now"恰好等价于"最近一天内缴过费"。沿用 RegisterOngoingCrime 的
+                // quadrant 去重（同一受害者 15 天内不重复）。
+                var boss = mgr.GetBoss(map);
+                if (boss != null)
+                {
+                    int now = Find.TickManager.TicksGame;
+                    for (int i = 0; i < prisoners.Count; i++)
+                    {
+                        var payer = prisoners[i];
+                        if (payer == null || payer.Dead || payer == boss) continue;
+                        var pd = mgr.DataFor(payer);
+                        if (pd != null && pd.protectionPaidUntilTick > now)
+                        {
+                            RegisterOngoingCrime(CrimePrisonBoss, payer); // 受害者取一名当日缴费囚犯
+                            break; // 每图每天只记一笔（去重机制保证同一受害者 15 天一次）
+                        }
+                    }
                 }
             }
         }

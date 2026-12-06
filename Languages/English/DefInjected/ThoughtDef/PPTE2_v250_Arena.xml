@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ArenaWinner.label>arena victory</PPTE2_ArenaWinner.label>
+  <PPTE2_ArenaWinner.stages.0.label>arena victory</PPTE2_ArenaWinner.stages.0.label>
+  <PPTE2_ArenaWinner.stages.0.description>I won the arena fight and took everything they had. Victory tastes sweet.</PPTE2_ArenaWinner.stages.0.description>
+  <PPTE2_ArenaLoser.label>arena defeat</PPTE2_ArenaLoser.label>
+  <PPTE2_ArenaLoser.stages.0.label>arena defeat</PPTE2_ArenaLoser.stages.0.label>
+  <PPTE2_ArenaLoser.stages.0.description>I lost the arena fight and lost everything. Humiliating.</PPTE2_ArenaLoser.stages.0.description>
+  <PPTE2_ArenaSpectator.label>watched an arena fight</PPTE2_ArenaSpectator.label>
+  <PPTE2_ArenaSpectator.stages.0.label>watched an arena fight</PPTE2_ArenaSpectator.stages.0.label>
+  <PPTE2_ArenaSpectator.stages.0.description>We watched two prisoners fight it out. What a show!</PPTE2_ArenaSpectator.stages.0.description>
+</LanguageData>

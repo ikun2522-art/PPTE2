@@ -17,6 +17,8 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 - 囚犯进食必须支付饭票，价格由食物的**市场价值**决定（精致食物贵，简单食物便宜，营养膏按营养值折算）
 - 支持小数饭票（如 0.01 张），价格与余额精确到百分位
 - 支持**逐种食物单独定价**：设置页可对每种食物单独设置饭票价格
+- **伙食标准（v2.5.0）**：给囚犯设单餐饭票上限（全局默认 + 个人覆盖），超标食物自动换成标准内的便宜货，绝不因此饿死
+- **Meal budget (v2.5.0)**: cap the ticket price of a single meal (global default + per-prisoner override); over-budget food falls back to in-budget affordable meals — nobody starves because of a budget.
 - **赊账机制**（默认开启）：余额不足时囚犯仍可吃饭，余额扣成负数（欠款），之后工资等收入优先还债；健康页会以红字显示欠款。关闭赊账后，余额不足的囚犯将吃不到饭（食物保留不浪费）
 - Prisoners must pay meal tickets to eat. Price is based on the food's **market value**.
 - Fractional tickets supported (e.g. 0.01); prices and balances work down to two decimals.
@@ -33,6 +35,8 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 - 按**工作种类**分别设置每小时饭票；**按时 / 按量双计费**，按产出发饭票——生产台按批次、采矿按矿脉、建造按建筑、种植/砍伐/播种按株、搬运按次、清洁按块、研究按科技（多人按贡献比例分）
 - **未知工种通用兜底**：其他 MOD 新增的工种自动支持按量（按完成一次工作计费），无需额外配置
 - 每个囚犯可单独覆盖计费方式（跟随全局 / 按时 / 按量）；全局工资倍率 + 个人工资倍率可叠加
+- **技能工资（v2.5.0）**：工资按工种相关技能等级加成（默认 5%/级，时薪计件都生效），熟练囚犯更值钱
+- **Skill wages (v2.5.0)**: wages scale with the work type's relevant skill levels (default +5%/level, hourly and piece-rate alike) — skilled prisoners earn more.
 - **Built-in prisoner labour system (v2.3+)**: prisoners work without Prison Labor! Dumb labour (mining/construction/growing/cutting/hauling/cleaning) is on by default; more work types can be enabled in settings; warden/doctor/handling/firefighting/hunting are never available.
 - New **"Prisoners" main tab**: **Overview** (per-prisoner work toggle, motivation bar, ticket balance, status) · **Work** (1-4 priorities) · **Schedule** (timetable + allowed area) · **Assign** (medical/outfit/food/drugs).
 - **Motivation system**: unsupervised or starving prisoners lose motivation and refuse to work below a threshold; supervision, full bellies and wages raise it (toggleable).
@@ -66,8 +70,12 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 ### 🎛️ 玩家管理 / Player Controls
 - 选中囚犯：一个**「囚犯饭票」按钮**整合全部操作——饭票余额、发放/扣除饭票、配置囚犯、赎身批准
 - 囚犯的**健康标签页**会以「健康状态」形式直接显示饭票余额，颜色随余额变化（绿/黄/橙/红），悬停可见具体数量；欠款显示为红字
-- 每个囚犯单独配置：个人食物倍率、个人工资倍率、计费方式（按时/按量）、是否允许贩卖器官、赎身所需饭票与最短囚禁天数、**借款/抢劫/乞讨/强制工作各自允许/禁止**
+- 每个囚犯单独配置：个人食物倍率、个人工资倍率、计费方式（按时/按量）、是否允许贩卖器官、赎身所需饭票与最短囚禁天数、**借款/抢劫/乞讨/强制工作各自允许/禁止**、医疗费三态豁免与伙食标准（v2.5.0）
 - 手动发放/扣除支持小数
+- **批量操作与经济流水（v2.5.0）**：「囚犯」标签页一键打开批量窗口——勾选多名囚犯批量发放/扣除饭票、批量设置个人倍率；总览新增收支流水列，「配置囚犯」窗口显示该囚犯累计进账/支出/罚款
+- **自动救济（v2.5.0，默认关）**：余额见底的囚犯自动发放救济饭票，阈值/金额/间隔可调
+- **Batch actions & ledger (v2.5.0)**: open the batch window from the Prisoners tab — give/deduct tickets or set multipliers for any checked prisoners; a new income/expense ledger column; lifetime earned/spent/fined in the config window.
+- **Auto-relief (v2.5.0, off by default)**: broke prisoners automatically receive relief tickets; threshold/amount/cooldown adjustable.
 - One **"Prisoner tickets" button** on a selected prisoner gathers every control — balance, give/take tickets, configure, ransom approval.
 - The prisoner's **health tab** shows the ticket balance as a "health status" row, colored by how much is left (green/yellow/orange/red); debt shows in red; hover for details.
 - Per-prisoner settings: food multiplier, wage multiplier, billing mode (hourly/piece-rate), organ-sale permission, ransom ticket count & minimum imprisonment time, and **per-feature allow/deny for loans, robbery, begging and forced work**.
@@ -120,24 +128,80 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 - Those who can't pay hold it in until they burst, or skip bathing; if a river is reachable from the cell they can still **wash for free**.
 
 ### 🆓 免付费 / Fee Exemptions
-- 「配置囚犯」窗口可按类别给单个囚犯设置免费（食物/娱乐/卫生，三态：跟随全局 / 免费 / 收费）
+- 「配置囚犯」窗口可按类别给单个囚犯设置免费（食物/娱乐/卫生/医疗，三态：跟随全局 / 免费 / 收费）
 - 设置里可一键全免某类费用；指定食物免费在「食物价格」页勾选（尸体、营养膏等任意食物都行）
-- The prisoner config window can exempt individual prisoners per category (food / recreation / hygiene; three states: follow global / free / charged).
+- The prisoner config window can exempt individual prisoners per category (food / recreation / hygiene / medical; three states: follow global / free / charged).
 - Settings can make a whole category free for everyone; specific foods are exempted on the "Food prices" tab (anything works, even corpses or nutrient paste).
+
+### 💉 医疗费 / Medical Fees (v2.5.0)
+- 囚犯被治疗要付饭票：基础服务费 + 药品按市场价值折算（倍率可调）
+- 付不起且赊账关闭时由殖民地慈善买单（不会见死不救）；「配置囚犯」窗口可单独豁免，设置里可全员免费
+- Prisoners pay for treatment: a base service fee plus the market value of medicine used (multiplier adjustable).
+- Those who can't pay with meal credit disabled are treated for free (no leaving them to die); per-prisoner exemption in the config window, or free for all in settings.
+
+### ⚖️ 罚款与满勤奖 / Fines & Good-behavior Bonus (v2.5.0)
+- 参与越狱 / 袭击殖民者 / 精神发狂自动罚款（各项金额可调，0 = 不罚）
+- 全天有工作收入且无罚单的囚犯发放满勤奖——胡萝卜与大棒齐了
+- Automatic fines for joining prison breaks / assaulting colonists / violent mental breaks (each amount adjustable, 0 = off).
+- Prisoners who earned income all day without a single fine get a daily good-behavior bonus — carrot and stick.
+
+### 🕵️ 二五仔（线人）/ Informants (v2.5.0)
+- 策反囚犯当线人（发饭票收买）：解锁「囚犯」标签页情报列——崩溃风险 / 越狱倾向 / 借贷关系网 / 狱霸身份
+- 越狱发生时线人提前密报发起者；线人每天有小概率暴露，暴露会被围殴并失去线人身份
+- Turn a prisoner into an informant (paid in tickets): unlocks intel columns in the Prisoners tab — break risk / escape risk / loan web / boss identity.
+- Informants tip you off about who started a prison break; every day carries a small exposure chance — an exposed informant gets beaten and burns.
+
+### 👑 狱霸 / Prison Boss (v2.5.0)
+- 同图成年囚犯够多时自动产生狱霸：每天向其他囚犯收保护费（缴费者免遭抢劫，狱霸不下场）
+- 狱霸攒够钱也会赎身走人，权力真空后新狱霸自动上位；纵容狱霸会被 Geneva Checklist 登记战争罪
+- With enough adult prisoners on a map a boss emerges: collects daily protection fees (payers are safe from robbery; the boss never fights).
+- A boss who saves enough will ransom himself out — after a power vacuum a new boss rises. Tolerating a boss is registered as a war crime (Geneva Checklist).
+
+### 🥊 斗兽场 / Prisoner Arena (v2.5.0)
+- 先在建筑规划 → 杂项里建一个**斗兽点**；选中殖民者右键囚犯「组织斗兽」，点选对手并选择赛制：**点到为止**（倒地即停）或**死斗**（打到一方死亡）
+- 两名囚犯各自走到斗兽点，到齐才开打（仿文化 DLC 仪式）；附近够得着的囚犯会围过来观赛
+- 赢家**掠夺输家的全部饭票余额**；围观囚犯与殖民者获得娱乐与心情；同一囚犯有参赛间隔
+- 关系差的囚犯有小概率抗命：点到为止打成下死手——倒地瞬间会来信提醒，留有及时制止的时间
+- 关系好的也会抗命：拒绝开打 / 拒绝死斗 / 赢了拒绝抢朋友饭票——你可以处死立威、强制转移，或网开一面
+- Build an **arena spot** first (Architect → Misc); right-click a prisoner with a colonist selected, pick the opponent and the rules: **sparring** (stops at first knockdown) or **deathmatch** (until someone dies).
+- Both fighters walk to the arena spot and the bout starts once they arrive (Ideology-ritual style); nearby prisoners who can reach it gather to watch.
+- The winner **plunders the loser's entire ticket balance**; watching prisoners and colonists gain recreation and mood; per-fighter cooldown applies.
+- Fighters on bad terms may disobey: a sparring match can turn lethal — a letter warns you the moment someone goes down, leaving time to intervene.
+- Fighters on good terms disobey too: refusing to fight / refusing a deathmatch / refusing to plunder a friend's tickets — execute to make an example, force the transfer, or let them off.
 
 ### ⚙️ 其他 / Extras
 - **自定义饭票名称**（如改成"代币""劳动券"）
-- 设置页七个标签页：通用设置 / 按工种饭票 / 食物价格（带搜索）/ 囚犯社会 / 囚犯工作 / 派系索要 / 娱乐与卫生
+- 设置页八个标签页：通用设置 / 按工种饭票 / 食物价格（带搜索）/ 囚犯社会 / 囚犯工作 / 派系索要 / 娱乐与卫生 / v2.5（医疗费、罚款、伙食标准、技能工资、自动救济、二五仔、狱霸、斗兽场）
 - 越狱 / 精神崩溃期间跳过饭票检查（可关闭）
 - 中英双语
 - Custom ticket name (e.g. "token", "labor voucher").
-- Settings tabs: General / Work-type wages / Food prices (searchable) / Prisoner social / Prisoner work / Faction requests / Recreation & hygiene.
+- Settings tabs: General / Work-type wages / Food prices (searchable) / Prisoner social / Prisoner work / Faction requests / Recreation & hygiene / v2.5 (medical fees, fines, meal budget, skill wages, auto-relief, informants, boss, arena).
 - Ticket check skipped during prison breaks / mental breaks (toggleable).
 - Bilingual UI (简体中文 / English).
 
 ---
 
 ## 🐛 更新日志 / Changelog
+
+### v2.5.0 · 二百五纪念版 / The "250" Anniversary Edition
+- ✨ **新收费支柱「医疗费」**：囚犯被治疗按「基础服务费 + 药品市价」收费（倍率可调）；付不起且赊账关闭时由殖民地慈善买单；支持三态豁免与全员免费。
+- ✨ **罚款与满勤奖**：参与越狱 / 袭击殖民者 / 精神发狂自动罚款（金额可调）；全天有收入且无罚单的囚犯发满勤奖。
+- ✨ **伙食标准**：单餐饭票上限（全局默认 + 个人覆盖），超标自动改吃标准内的便宜货；标准内没得吃时仍买负担得起的，绝不饿死。
+- ✨ **技能工资**：工资按工种相关技能等级加成（默认 5%/级，时薪与计件都生效）。
+- ✨ **自动救济**：余额见底的囚犯自动发救济（默认关；阈值/金额/间隔可调）。
+- ✨ **经济流水与批量操作**：「囚犯」总览新增收支流水列；新增批量操作窗口（批量发放/扣除/设倍率）；「配置囚犯」窗口显示累计进账/支出/罚款。
+- ✨ **二五仔系统**：策反线人解锁情报列（崩溃风险/越狱倾向/借贷网/狱霸身份）+ 越狱密报；线人每天小概率暴露并被围殴。
+- ✨ **狱霸系统**：自动产生狱霸，每日收保护费（缴费免抢）；狱霸攒够钱会赎身，权力真空后新人上位；Geneva 登记「纵容狱霸欺凌」。
+- ✨ **斗兽场**：右键组织两名囚犯真打（点到为止 / 死斗两种赛制），赢家掠夺输家全部饭票余额，观众获得娱乐与心情；关系差者可能抗命下死手（倒地即来信提醒），关系好者可能拒斗/拒杀/拒掠夺（可处死立威或网开一面）。
+- ✨ **Medical fees**: treatment costs a base fee plus the market value of medicine (multiplier adjustable); charity care when broke with credit off; tri-state exemption per prisoner or free for all.
+- ✨ **Fines & bonus**: automatic fines for prison breaks / assaulting colonists / violent breaks; daily good-behavior bonus for a full day of honest work without fines.
+- ✨ **Meal budget**: per-meal ticket cap (global default + per-prisoner override); over-budget food falls back to affordable in-budget meals, never starving anyone.
+- ✨ **Skill wages**: wages scale with the work type's relevant skill levels (default +5%/level, hourly and piece-rate alike).
+- ✨ **Auto-relief**: broke prisoners automatically receive relief tickets (off by default; threshold/amount/cooldown adjustable).
+- ✨ **Ledger & batch actions**: income/expense column in the Prisoners tab; batch window for giving/deducting tickets and setting multipliers; per-prisoner lifetime earned/spent/fined in the config window.
+- ✨ **Informants**: recruit a prisoner to unlock intel columns (break risk / escape risk / loan web / boss) and prison-break tip-offs; small daily exposure chance — exposed informants get beaten and burn.
+- ✨ **Prison boss**: a boss emerges among adult prisoners, collecting daily protection fees (payers are safe from robbery); bosses ransom themselves out and get replaced; tolerating a boss is a Geneva war crime.
+- ✨ **Arena**: order two prisoners into a real fight (sparring or deathmatch); the winner plunders the loser's entire balance, spectators gain recreation and mood; fighters on bad terms may go lethal (letter warns you in time), fighters on good terms may refuse to fight / refuse to kill / refuse to plunder (execute them or let them off).
 
 ### v2.4.6
 - ⚡ **性能极致化**：所有周期扫描改用原版持续维护的「已生成囚犯」缓存列表（工资结算每 10 tick、囚犯社会行为每 250 tick、器官贩卖每 500 tick、杀鸡儆猴每 600 tick、警报与概览条）——原先每次调用都要清空并全图重建囚犯列表（其内部还会递归扫描全图容器），是本 MOD 稳态开销的最大头。

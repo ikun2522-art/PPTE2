@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ColLedger.label>収支</PPTE2_ColLedger.label>
+  <PPTE2_ColLedger.headerTip>食券の収支：累計収入 / 累計支出。セルにホバーすると罰金を含む内訳を表示します。</PPTE2_ColLedger.headerTip>
+</LanguageData>

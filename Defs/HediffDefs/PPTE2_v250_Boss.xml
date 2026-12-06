@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v2.5.0 F1 狱霸：纯标记 hediff（无实际健康效果），让囚犯健康页与线人情报列能认出狱霸。
+       由 PrisonBossTicker 维护（上/摘）。 -->
+  <HediffDef>
+    <defName>PPTE2_PrisonBoss</defName>
+    <label>prison boss</label>
+    <description>This prisoner is the boss of the prison underworld, collecting protection fees from other prisoners.</description>
+    <isBad>false</isBad>
+    <everCurableByItem>false</everCurableByItem>
+    <tendable>false</tendable>
+    <makesAlert>false</makesAlert>
+    <initialSeverity>0.01</initialSeverity>
+    <minSeverity>0.01</minSeverity>
+    <maxSeverity>1</maxSeverity>
+    <stages>
+      <li>
+        <becomeVisible>true</becomeVisible>
+      </li>
+    </stages>
+  </HediffDef>
+
+</Defs>

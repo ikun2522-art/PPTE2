@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ColInformantMark.label>線人</PPTE2_ColInformantMark.label>
+  <PPTE2_ColInformantMark.headerTip>線人の配置状況：活動中の線人と暴露済みの線人。（情報源：線人）</PPTE2_ColInformantMark.headerTip>
+  <PPTE2_ColBossMark.label>獄霸</PPTE2_ColBossMark.label>
+  <PPTE2_ColBossMark.headerTip>現任の獄霸（線人による特定）。</PPTE2_ColBossMark.headerTip>
+  <PPTE2_ColBreakRisk.label>崩壊リスク</PPTE2_ColBreakRisk.label>
+  <PPTE2_ColBreakRisk.headerTip>線人が推定する精神崩壊リスク：現在の気分と崩壊閾値の比較。</PPTE2_ColBreakRisk.headerTip>
+  <PPTE2_ColEscapeRisk.label>脱獄傾向</PPTE2_ColEscapeRisk.label>
+  <PPTE2_ColEscapeRisk.headerTip>線人が推定する脱獄傾向：脱獄適格・移動能力・気分。</PPTE2_ColEscapeRisk.headerTip>
+  <PPTE2_ColDebtWeb.label>貸借網</PPTE2_ColDebtWeb.label>
+  <PPTE2_ColDebtWeb.headerTip>線人が報告した貸借関係：この囚人の借り / 貸し。</PPTE2_ColDebtWeb.headerTip>
+</LanguageData>

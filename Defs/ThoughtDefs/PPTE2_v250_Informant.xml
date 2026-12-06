@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+  <!-- v2.5.0 F0 二五仔：线人暴露后，同图其他囚犯对 TA 的恶感记忆
+       （对 otherPawn=线人 的好感度大幅下降，轻微心情减益）。 -->
+  <ThoughtDef>
+    <defName>PPTE2_SnitchExposed</defName>
+    <label>snitch exposed</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>6</durationDays>
+    <stages>
+      <li>
+        <label>snitch exposed</label>
+        <description>That one was feeding information to the wardens all along. A rat like that deserves what's coming.</description>
+        <baseMoodEffect>-2</baseMoodEffect>
+        <baseOpinionOffset>-40</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+
+</Defs>

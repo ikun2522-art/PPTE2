@@ -15,8 +15,8 @@ namespace PrisonersPayToEat2
     /// <summary>儿童饭票扣费模式：先自己的 / 先父母的 / 合并钱包。</summary>
     public enum ChildPayMode { OwnFirst, ParentFirst, MergedPool }
 
-    /// <summary>收费类别（免付费判定用）：食物 / 娱乐 / 卫生。</summary>
-    public enum FeeCategory { Food, Joy, Hygiene }
+    /// <summary>收费类别（免付费判定用）：食物 / 娱乐 / 卫生 / 医疗（v2.5.0）。</summary>
+    public enum FeeCategory { Food, Joy, Hygiene, Medical }
 
     /// <summary>
     /// 一条未还清的囚犯间借款记录。还款由借方收入自动触发（见
@@ -77,6 +77,19 @@ namespace PrisonersPayToEat2
         public int lastRobAttemptTick = -1;
         public int lastBegAttemptTick = -1;
 
+        // ===== v2.5.0 =====
+        public PPTE2SocialSetting medicalFeeSetting = PPTE2SocialSetting.Follow; // 医疗费三态
+        public float mealMaxPriceOverride;      // 单餐饭票上限（0 = 跟随全局 defaultMealMaxPrice）
+        public float lifetimeEarned;            // 累计进账（工资/器官/索要/乞讨/借款/发放等）
+        public float lifetimeSpent;             // 累计支出（吃饭/娱乐/卫生/医疗/赎身/罚款等）
+        public float lifetimeFines;             // 累计罚款（lifetimeSpent 的子集，单列展示）
+        public int lastAutoReliefTick = -1;     // 上次自动救济（TicksGame）
+        public int lastFineTick = -1;           // 上次被罚（满勤奖"今日无罚单"判定）
+        public bool isInformant;                // 二五仔（线人）；出狱/死亡自动失效（IsInformantActive）
+        public bool informantExposed;           // 线人已暴露：失效并留档
+        public int protectionPaidUntilTick = -1; // 狱霸保护费已缴至（TicksGame）
+        public int lastArenaFightTick = -1;     // 上次参加斗兽（参赛间隔冷却）
+
         public void ExposeData()
         {
             Scribe_Values.Look(ref ticketBalance, "ticketBalance", 0f);
@@ -107,6 +120,18 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref lastLoanAttemptTick, "lastLoanAttemptTick", -1);
             Scribe_Values.Look(ref lastRobAttemptTick, "lastRobAttemptTick", -1);
             Scribe_Values.Look(ref lastBegAttemptTick, "lastBegAttemptTick", -1);
+            // v2.5.0
+            Scribe_Values.Look(ref medicalFeeSetting, "medicalFeeSetting", PPTE2SocialSetting.Follow);
+            Scribe_Values.Look(ref mealMaxPriceOverride, "mealMaxPriceOverride", 0f);
+            Scribe_Values.Look(ref lifetimeEarned, "lifetimeEarned", 0f);
+            Scribe_Values.Look(ref lifetimeSpent, "lifetimeSpent", 0f);
+            Scribe_Values.Look(ref lifetimeFines, "lifetimeFines", 0f);
+            Scribe_Values.Look(ref lastAutoReliefTick, "lastAutoReliefTick", -1);
+            Scribe_Values.Look(ref lastFineTick, "lastFineTick", -1);
+            Scribe_Values.Look(ref isInformant, "isInformant", false);
+            Scribe_Values.Look(ref informantExposed, "informantExposed", false);
+            Scribe_Values.Look(ref protectionPaidUntilTick, "protectionPaidUntilTick", -1);
+            Scribe_Values.Look(ref lastArenaFightTick, "lastArenaFightTick", -1);
         }
     }
 
@@ -132,6 +157,10 @@ namespace PrisonersPayToEat2
         // Tick (TicksGame) at which each pawn became a prisoner of the colony, keyed by
         // pawn.thingIDNumber. Used for the ransom minimum-imprisonment-time requirement.
         private Dictionary<int, int> prisonStartTick = new Dictionary<int, int>();
+
+        // v2.5.0 狱霸：每张地图的在任狱霸（map.uniqueID → pawn.thingIDNumber）。
+        // 有效性由 PrisonBossTicker 周期校验（GetBoss 查不到/不再合格 → 重新推选）。
+        public Dictionary<int, int> bossByMap = new Dictionary<int, int>();
 
         // 未还清的囚犯间借款（借方还清后移除；坏账由 PrisonerSocialTicker 清扫）。
         public List<LoanRecord> loans = new List<LoanRecord>();
@@ -196,6 +225,9 @@ namespace PrisonersPayToEat2
                 d.ticketBalance = 0f;
                 return;
             }
+            // v2.5.0 经济流水：正=进账，负=支出。囚犯间转账（还款/抢劫分成）直接改余额不经过
+            // 本方法，不会重复计数；借款/抢劫到手经过本方法，按"进账"记（文档注明流水含借贷）。
+            if (amount > 0f) d.lifetimeEarned += amount; else d.lifetimeSpent += -amount;
             // 赊账开启时允许余额为负（欠款由之后工资/卖器官等收入自动优先偿还，
             // 因为收入只是加到余额上，负数先被填平）；关闭时保持旧行为：余额不低于 0。
             if (d.ticketBalance < 0f)
@@ -414,6 +446,8 @@ namespace PrisonersPayToEat2
         {
             if (cost <= 0f) return;
             var d = DataFor(p);
+            // v2.5.0 流水：儿童的父母代付部分一并记在孩子头上（简化统计，避免拆账噪音）
+            d.lifetimeSpent += cost;
             float remaining = cost;
             if (!ChildParentPayActive(p))
             {
@@ -490,6 +524,7 @@ namespace PrisonersPayToEat2
             {
                 FeeCategory.Food => d.foodFeeSetting,
                 FeeCategory.Joy => d.joyFeeSetting,
+                FeeCategory.Medical => d.medicalFeeSetting,
                 _ => d.hygieneFeeSetting
             };
             if (setting == PPTE2SocialSetting.Allow) return true;   // 强制免费
@@ -502,8 +537,85 @@ namespace PrisonersPayToEat2
                     if (foodDef == null) return false;
                     return s.FreeFoodSet.Contains(foodDef.defName); // v2.4.4：HashSet 缓存，替换 List 线性扫描
                 case FeeCategory.Joy: return s.freeJoyAll;
+                case FeeCategory.Medical: return s.freeMedicalAll;
                 default: return s.freeHygieneAll;
             }
+        }
+
+        // ================= v2.5.0 新系统辅助 API =================
+
+        /// <summary>罚款：扣饭票并计入累计罚款/最近被罚时刻（满勤奖据此判断"今日无罚单"）。
+        /// 罚款不接受"付不起"——余额可成负数（赊账关闭时 AddTickets 触底为 0）。</summary>
+        public void RecordFine(Pawn p, float amount)
+        {
+            if (p == null || amount <= 0f || float.IsNaN(amount) || float.IsInfinity(amount)) return;
+            var d = DataFor(p);
+            d.lifetimeFines += amount;
+            d.lastFineTick = Find.TickManager.TicksGame;
+            AddTickets(p, -amount);
+        }
+
+        /// <summary>v2.5.0 伙食标准：该囚犯的单餐饭票上限。0 = 不限。个人覆盖 &gt; 全局默认。</summary>
+        public float EffectiveMealMaxPrice(Pawn p)
+        {
+            var d = DataFor(p);
+            if (d != null && d.mealMaxPriceOverride > 0f) return d.mealMaxPriceOverride;
+            return Mathf.Max(0f, PrisonersPayToEat2Mod.Settings?.defaultMealMaxPrice ?? 0f);
+        }
+
+        // ---- 狱霸（PrisonBossTicker 驱动） ----
+
+        /// <summary>该地图现任狱霸（失效返回 null：死亡/出狱/被招募/不在本图）。</summary>
+        public Pawn GetBoss(Map map)
+        {
+            if (map == null || bossByMap.Count == 0) return null;
+            if (!bossByMap.TryGetValue(map.uniqueID, out int id)) return null;
+            var p = FindPawnById(id);
+            if (p == null || p.Dead || !p.IsPrisonerOfColony || p.Map != map) return null;
+            return p;
+        }
+
+        public int GetBossId(Map map)
+            => map != null && bossByMap.TryGetValue(map.uniqueID, out int id) ? id : -1;
+
+        public bool IsBoss(Pawn p)
+        {
+            if (p == null || bossByMap.Count == 0) return false;
+            foreach (var kv in bossByMap)
+                if (kv.Value == p.thingIDNumber) return true;
+            return false;
+        }
+
+        public void SetBoss(Map map, Pawn boss)
+        {
+            if (map == null || boss == null) return;
+            bossByMap[map.uniqueID] = boss.thingIDNumber;
+        }
+
+        public void ClearBoss(Map map)
+        {
+            if (map != null && bossByMap.Count > 0) bossByMap.Remove(map.uniqueID);
+        }
+
+        // ---- 二五仔/线人（InformantTicker 驱动） ----
+
+        /// <summary>该囚犯是否是在职线人。暴露/出狱/死亡即失效。</summary>
+        public bool IsInformantActive(Pawn p)
+        {
+            if (p == null || p.Dead || !p.IsPrisonerOfColony) return false;
+            var d = DataFor(p);
+            return d != null && d.isInformant && !d.informantExposed;
+        }
+
+        /// <summary>该地图上是否有在职线人（情报列显示与越狱预警的总闸门）。</summary>
+        public bool HasActiveInformant(Map map)
+        {
+            if (map == null || !PrisonersPayToEat2Mod.Settings.enableInformants) return false;
+            var prisoners = map.mapPawns?.PrisonersOfColony;
+            if (prisoners == null) return false;
+            for (int i = 0; i < prisoners.Count; i++)
+                if (IsInformantActive(prisoners[i])) return true;
+            return false;
         }
 
         // ================= 囚犯社会行为（借款/抢劫/乞讨） =================
@@ -955,6 +1067,10 @@ namespace PrisonersPayToEat2
             d.organSaleRequested = false;
             d.organSaleRequestedKey = null;
             d.organSaleDeniedUntilTick = -1;
+            // v2.5.0：线人身份与狱霸保护费同样属于"上一段关押"的会话状态，重新入狱时清零
+            d.isInformant = false;
+            d.informantExposed = false;
+            d.protectionPaidUntilTick = -1;
         }
 
         /// <summary>The prisoner asks to buy freedom; the player must approve before release.
@@ -1028,6 +1144,9 @@ namespace PrisonersPayToEat2
             // （Scribe_Values 直接报错返回），借款记录会在存读档后全部丢失。
             Scribe_Collections.Look(ref loans, "loans", LookMode.Deep);
             if (loans == null) loans = new List<LoanRecord>();
+            // v2.5.0 狱霸表（map.uniqueID → pawn.thingIDNumber）
+            Scribe_Collections.Look(ref bossByMap, "bossByMap", LookMode.Value, LookMode.Value);
+            if (bossByMap == null) bossByMap = new Dictionary<int, int>();
             Scribe_Values.Look(ref tutorialLetterSent, "tutorialLetterSent", false);
             // research contributions are transient; drop stale refs on load
             if (Scribe.mode == LoadSaveMode.LoadingVars)
@@ -1042,6 +1161,12 @@ namespace PrisonersPayToEat2
             OrganSaleTicker.Tick();
             PrisonerSocialTicker.Tick();
             TortureFearBridge.Tick(); // v2.4.5：COF Execute 联动（杀鸡儆猴恐惧窗口扫描，内部自带节流）
+            // v2.5.0：新周期任务（全部自带节流/开关守卫）
+            AutoReliefTicker.Tick();      // 自动救济（每 1500 tick）
+            FinesBonusTracker.Tick();     // 满勤奖（每日）
+            PrisonBossTicker.Tick();      // 狱霸推选/保护费（每 5000 tick + 每日）
+            InformantTicker.Tick();       // 二五仔暴露判定（每 30000 tick）
+            ArenaFightTracker.Tick();     // 斗兽场巡检（每 60 tick，无比赛时零开销）
             EnsureTicketHediffs();
             // v2.4.3：每日清理 data 里人已彻底消失（死亡/被世界 GC）的条目，防长线存档膨胀。
             // 独立于此处的各 ticker 开关（赎身关闭时也要清）。
@@ -1075,6 +1200,15 @@ namespace PrisonersPayToEat2
             // v2.4.5：联动模块的进程级状态（RimTalk 对话节流、COF 恐惧窗口）
             RimTalkBridge.ResetTransientState();
             TortureFearBridge.ResetTransientState();
+            // v2.5.0：新系统的进程级状态（消息节流/基线表/空缺计时/进行中的比赛/列缓存）
+            AutoReliefTicker.ResetTransientState();
+            Harmony_MedicalFees.ResetTransientState();
+            FinesBonusTracker.ResetTransientState();
+            PrisonBossTicker.ResetTransientState();
+            InformantTicker.ResetTransientState();
+            IntelColumnCache.ResetTransientState();
+            PawnColumnWorker_Ledger.ResetTransientState();
+            ArenaFightTracker.ResetTransientState();
         }
 
         /// <summary>

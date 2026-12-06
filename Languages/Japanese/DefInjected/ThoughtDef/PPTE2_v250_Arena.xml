@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <PPTE2_ArenaWinner.label>闘技勝利</PPTE2_ArenaWinner.label>
+  <PPTE2_ArenaWinner.stages.0.label>闘技勝利</PPTE2_ArenaWinner.stages.0.label>
+  <PPTE2_ArenaWinner.stages.0.description>闘技試合に勝って、相手の全財産を奪った。勝利は甘美だ。</PPTE2_ArenaWinner.stages.0.description>
+  <PPTE2_ArenaLoser.label>闘技敗北</PPTE2_ArenaLoser.label>
+  <PPTE2_ArenaLoser.stages.0.label>闘技敗北</PPTE2_ArenaLoser.stages.0.label>
+  <PPTE2_ArenaLoser.stages.0.description>闘技試合に負けて、すべてを失った。屈辱だ。</PPTE2_ArenaLoser.stages.0.description>
+  <PPTE2_ArenaSpectator.label>闘技観戦</PPTE2_ArenaSpectator.label>
+  <PPTE2_ArenaSpectator.stages.0.label>闘技観戦</PPTE2_ArenaSpectator.stages.0.label>
+  <PPTE2_ArenaSpectator.stages.0.description>囚人同士の決闘を観戦した。いい見物だった！</PPTE2_ArenaSpectator.stages.0.description>
+</LanguageData>
