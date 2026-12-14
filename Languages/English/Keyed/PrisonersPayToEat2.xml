@@ -173,7 +173,7 @@
   <PPTE2_OrganSaleRejected>You rejected {0}'s organ-sale request.</PPTE2_OrganSaleRejected>
   <PPTE2_OrganSaleNoLongerPossible>{0} can no longer undergo that surgery (organ already removed or condition changed); request voided.</PPTE2_OrganSaleNoLongerPossible>
 
-  <!-- Built-in prisoner labour system (v2.3+) -->
+  <!-- Built-in prisoner labour system (+) -->
   <PPTE2_TabPrisonWork>Prisoner work</PPTE2_TabPrisonWork>
   <PPTE2_EnableBuiltinLabor>Enable built-in prisoner labour (used when Prison Labor is not installed)</PPTE2_EnableBuiltinLabor>
   <PPTE2_BuiltinLaborDisabledByPL>Prison Labor detected: the built-in labour system is disabled and prisoner work assignment is managed by Prison Labor. Ticket wages are unaffected.</PPTE2_BuiltinLaborDisabledByPL>
@@ -204,7 +204,7 @@
   <PPTE2_WorkSettingsTitle>Work</PPTE2_WorkSettingsTitle>
   <PPTE2_FeatureWork>Forced work</PPTE2_FeatureWork>
 
-  <!-- v2.3.1: faction requests -->
+  <!-- : faction requests -->
   <PPTE2_TabRequest>Requests</PPTE2_TabRequest>
   <PPTE2_EnableFactionRequest>Enable faction requests (comms console)</PPTE2_EnableFactionRequest>
   <PPTE2_EnableCellAutoRequest>Broke prisoners request automatically when a comms console is in their cell</PPTE2_EnableCellAutoRequest>
@@ -231,7 +231,7 @@
   <PPTE2_RequestSucceededLetter>Faction sent upkeep</PPTE2_RequestSucceededLetter>
   <PPTE2_RequestSucceededText>{0}'s faction ({1}) agreed to the request and drop-podded {2} silver; {0} also received {3} {4}.</PPTE2_RequestSucceededText>
 
-  <!-- v2.3.1: joy -->
+  <!-- : joy -->
   <PPTE2_TabJoyHygiene>Joy &amp; hygiene</PPTE2_TabJoyHygiene>
   <PPTE2_EnablePrisonerJoyNeed>Enable prisoner recreation need</PPTE2_EnablePrisonerJoyNeed>
   <PPTE2_EnableJoyFees>Charge prisoners for using joy buildings</PPTE2_EnableJoyFees>
@@ -242,7 +242,7 @@
   <PPTE2_JoyOnCredit>{0} ran up {1} {2} of entertainment debt.</PPTE2_JoyOnCredit>
   <PPTE2_JoyBlocked>{0} cannot afford entertainment (needs {1} {2}, has {3}) and skipped it.</PPTE2_JoyBlocked>
 
-  <!-- v2.3.1: hygiene -->
+  <!-- : hygiene -->
   <PPTE2_EnableHygieneFees>Enable hygiene fees (toilets/showers billed by water &amp; power use)</PPTE2_EnableHygieneFees>
   <PPTE2_WaterPricePerLiter>Water: {0} {1} per liter</PPTE2_WaterPricePerLiter>
   <PPTE2_PowerPricePerWd>Power: {0} {1} per Wd</PPTE2_PowerPricePerWd>
@@ -250,7 +250,7 @@
   <PPTE2_HygieneHint>Only active with Dubs Bad Hygiene installed: prisoners pay {0} for the water and power consumed when using toilets or showers. Prisoners who cannot pay are banned from using them — they will hold it in until they have an accident, or stay dirty; if their cell can reach a river they can still wash there for free. Hygiene fees never go on credit.</PPTE2_HygieneHint>
   <PPTE2_HygieneBlocked>{0} cannot afford hygiene fees (needs {1} {2}, has {3}) and has to hold it in.</PPTE2_HygieneBlocked>
 
-  <!-- v2.3.1: fee exemptions -->
+  <!-- : fee exemptions -->
   <PPTE2_FeeExemptTitle>Fee exemptions</PPTE2_FeeExemptTitle>
   <PPTE2_FreeAllFood>All food is free</PPTE2_FreeAllFood>
   <PPTE2_FreeJoyAll>Joy fees waived for all prisoners</PPTE2_FreeJoyAll>
@@ -261,11 +261,11 @@
   <PPTE2_FeeJoy>Joy fee</PPTE2_FeeJoy>
   <PPTE2_FeeHygiene>Hygiene fee</PPTE2_FeeHygiene>
 
-  <!-- v2.4.4: first-capture tutorial letter -->
+  <!-- : first-capture tutorial letter -->
   <PPTE2_TutorialLabel>New prisoner: the {0} economy</PPTE2_TutorialLabel>
   <PPTE2_TutorialText>From now on this prisoner pays for colony food — every meal is deducted from their {0} balance, and an empty balance means hunger (or debt, if enabled in the settings).\n\nWhere {0} come from: put prisoners to work to earn wages (the built-in labour system is on by default; Prison Labor works too), or grant tickets manually. Prisoners may also offer a kidney or a lung lobe in exchange for {0}.\n\nWhere to manage it: the "Prisoners" main tab lists every prisoner's balance and work; select a prisoner and use the "Prisoner tickets" button to grant/deduct {0} and approve requests such as ransom. Balances also appear on the prisoner's Health tab.\n\nWant to reserve work for prisoners? Paint a "Prisoner labor area" under Architect → Zones and colonists will stay out of it.</PPTE2_TutorialText>
 
-  <!-- v2.4.4: Prisoners tab economy summary bar -->
+  <!-- : Prisoners tab economy summary bar -->
   <PPTE2_SummaryPrisoners>{0} imprisoned</PPTE2_SummaryPrisoners>
   <PPTE2_SummaryTickets>{0} {1} in circulation</PPTE2_SummaryTickets>
   <PPTE2_SummaryCantAfford>{0} can't afford food</PPTE2_SummaryCantAfford>
@@ -275,16 +275,16 @@
   <PPTE2_PendingOrgan>organ sale</PPTE2_PendingOrgan>
   <PPTE2_PendingLoan>loan</PPTE2_PendingLoan>
 
-  <!-- v2.4.4: prisoner menu / alert -->
+  <!-- : prisoner menu / alert -->
   <PPTE2_MenuPendingHeader>Pending requests</PPTE2_MenuPendingHeader>
   <PPTE2_AlertNoFoodAdvice>What to do:\n• Select the prisoner and grant some {0} via the "Prisoner tickets" button;\n• Make sure their work toggle is on and a reachable work spot exists, so they can earn {0};\n• Or enable meal credit in the mod settings so prisoners can eat on debt.</PPTE2_AlertNoFoodAdvice>
 
-  <!-- v2.4.4: letter labels for pending requests -->
+  <!-- : letter labels for pending requests -->
   <PPTE2_PlayerLoanRequestLetterLabel>Prisoner loan request</PPTE2_PlayerLoanRequestLetterLabel>
   <PPTE2_OrganSaleRequestLetterLabel>Prisoner organ sale request</PPTE2_OrganSaleRequestLetterLabel>
   <PPTE2_RansomRequestLetterLabel>Prisoner ransom request</PPTE2_RansomRequestLetterLabel>
 
-  <!-- v2.4.5: mod integration settings -->
+  <!-- : mod integration settings -->
   <PPTE2_ModCompatTitle>Mod integration (active only when the target mod is installed)</PPTE2_ModCompatTitle>
   <PPTE2_EnableGenevaCompat>Geneva Checklist: register war crimes (organ sales / forced labor / debt starvation / prison violence)</PPTE2_EnableGenevaCompat>
   <PPTE2_EnableRimTalkCompat>RimTalk: prisoner AI dialogue (speaks up when denied food, pleading ransom, selling organs, begging, borrowing, robbing)</PPTE2_EnableRimTalkCompat>
@@ -293,30 +293,30 @@
   <PPTE2_ModCompatHint>All integrations are soft-compat: they disable automatically when the target mod is absent and never affect other features. RimTalk dialogue consumes its API quota on each accepted trigger; cooldowns apply per prisoner per event type.</PPTE2_ModCompatHint>
 
 
-  <!-- ===== v2.5.0 · Medical ===== -->
+  <!-- =====  · Medical ===== -->
 
-  <!-- ===== v2.5.0 Medical fees (U1) ===== -->
+  <!-- =====  Medical fees (U1) ===== -->
   <!-- {0}=patient name {1}=cost {2}=currency name -->
   <PPTE2_MedicalFeeCharged>{0} received treatment and paid {1} {2}(s).</PPTE2_MedicalFeeCharged>
   <!-- Charity-care mote: {0}=waived cost {1}=currency name -->
   <PPTE2_MedicalCharityMote>charity care ({0} {1} waived)</PPTE2_MedicalCharityMote>
 
-  <!-- ===== v2.5.0 Auto relief (U5) ===== -->
+  <!-- =====  Auto relief (U5) ===== -->
   <!-- {0}=prisoner name {1}=amount granted {2}=currency name -->
   <PPTE2_AutoReliefGiven>Auto-relief: {0} ran out of funds, granted {1} {2}(s).</PPTE2_AutoReliefGiven>
 
-  <!-- ===== v2.5.0 · Fines ===== -->
+  <!-- =====  · Fines ===== -->
 
-  <!-- v2.5.0 fines (U2). Args: {0}=prisoner name {1}=amount {2}=ticket name (PPTEName.Ticket, player-customizable) -->
+  <!--  fines (U2). Args: {0}=prisoner name {1}=amount {2}=ticket name (PPTEName.Ticket, player-customizable) -->
   <PPTE2_FineEscapeMsg>{0} attempted a prison break and was fined {1} {2}.</PPTE2_FineEscapeMsg>
   <PPTE2_FineAssaultMsg>{0} assaulted a colonist and was fined {1} {2}.</PPTE2_FineAssaultMsg>
   <PPTE2_FineBerserkMsg>{0} went berserk (mental break) and was fined {1} {2}.</PPTE2_FineBerserkMsg>
 
-  <!-- ===== v2.5.0 · Settings ===== -->
+  <!-- =====  · Settings ===== -->
 
-  <!-- ============ v2.5.0 settings window: 8th tab + short tab labels ============ -->
+  <!-- ============  settings window: 8th tab + short tab labels ============ -->
   <!-- Eight tabs share the bar width, so short labels are provided here; the old long keys stay unused by the tab bar -->
-  <PPTE2_TabV250>v2.5</PPTE2_TabV250>
+  <PPTE2_TabManagement>Prison management</PPTE2_TabManagement>
   <PPTE2_TabShort_General>General</PPTE2_TabShort_General>
   <PPTE2_TabShort_WorkWages>Wages</PPTE2_TabShort_WorkWages>
   <PPTE2_TabShort_FoodPrices>Food</PPTE2_TabShort_FoodPrices>
@@ -326,87 +326,87 @@
   <PPTE2_TabShort_JoyHygiene>Joy/Hyg.</PPTE2_TabShort_JoyHygiene>
 
   <!-- Section headers -->
-  <PPTE2_V250_SecMedical>Medical fees</PPTE2_V250_SecMedical>
-  <PPTE2_V250_SecFines>Fines &amp; good-behavior bonus</PPTE2_V250_SecFines>
-  <PPTE2_V250_SecMealWage>Meals &amp; wages</PPTE2_V250_SecMealWage>
-  <PPTE2_V250_SecRelief>Auto relief</PPTE2_V250_SecRelief>
-  <PPTE2_V250_SecUnderground>Underground order (informants / prison boss)</PPTE2_V250_SecUnderground>
-  <PPTE2_V250_SecArena>Arena</PPTE2_V250_SecArena>
+  <PPTE2_Management_SecMedical>Medical fees</PPTE2_Management_SecMedical>
+  <PPTE2_Management_SecFines>Fines &amp; good-behavior bonus</PPTE2_Management_SecFines>
+  <PPTE2_Management_SecMealWage>Meals &amp; wages</PPTE2_Management_SecMealWage>
+  <PPTE2_Management_SecRelief>Auto relief</PPTE2_Management_SecRelief>
+  <PPTE2_Management_SecUnderground>Underground order (informants / prison boss)</PPTE2_Management_SecUnderground>
+  <PPTE2_Management_SecArena>Arena</PPTE2_Management_SecArena>
 
   <!-- Section 1: medical fees ({0} = ticket name / current value) -->
-  <PPTE2_V250_EnableMedicalFees>Enable medical fees</PPTE2_V250_EnableMedicalFees>
-  <PPTE2_V250_EnableMedicalFeesTip>Prisoners are charged when tended: a base service fee plus medicine converted to {0} at market value. If they cannot pay and meal debt is off, treatment is free (colony charity). Default: on.</PPTE2_V250_EnableMedicalFeesTip>
-  <PPTE2_V250_MedicalFeeMultiplier>Medical fee multiplier: {0}x</PPTE2_V250_MedicalFeeMultiplier>
-  <PPTE2_V250_MedicalFeeMultiplierTip>All medical fees (service fee + medicine) are multiplied by this. Range 0-3, default: 1.0.</PPTE2_V250_MedicalFeeMultiplierTip>
-  <PPTE2_V250_MedicalTendFee>Service fee per tend ({0})</PPTE2_V250_MedicalTendFee>
-  <PPTE2_V250_MedicalTendFeeTip>Base fee charged per tend; medicine cost is extra. Default: 1. 0 = charge medicine only.</PPTE2_V250_MedicalTendFeeTip>
-  <PPTE2_V250_FreeMedicalAll>Free medical care for all</PPTE2_V250_FreeMedicalAll>
-  <PPTE2_V250_FreeMedicalAllTip>All prisoners are treated for free. Per-prisoner exemptions are set in the prisoner config window. Default: off.</PPTE2_V250_FreeMedicalAllTip>
+  <PPTE2_Management_EnableMedicalFees>Enable medical fees</PPTE2_Management_EnableMedicalFees>
+  <PPTE2_Management_EnableMedicalFeesTip>Prisoners are charged when tended: a base service fee plus medicine converted to {0} at market value. If they cannot pay and meal debt is off, treatment is free (colony charity). Default: on.</PPTE2_Management_EnableMedicalFeesTip>
+  <PPTE2_Management_MedicalFeeMultiplier>Medical fee multiplier: {0}x</PPTE2_Management_MedicalFeeMultiplier>
+  <PPTE2_Management_MedicalFeeMultiplierTip>All medical fees (service fee + medicine) are multiplied by this. Range 0-3, default: 1.0.</PPTE2_Management_MedicalFeeMultiplierTip>
+  <PPTE2_Management_MedicalTendFee>Service fee per tend ({0})</PPTE2_Management_MedicalTendFee>
+  <PPTE2_Management_MedicalTendFeeTip>Base fee charged per tend; medicine cost is extra. Default: 1. 0 = charge medicine only.</PPTE2_Management_MedicalTendFeeTip>
+  <PPTE2_Management_FreeMedicalAll>Free medical care for all</PPTE2_Management_FreeMedicalAll>
+  <PPTE2_Management_FreeMedicalAllTip>All prisoners are treated for free. Per-prisoner exemptions are set in the prisoner config window. Default: off.</PPTE2_Management_FreeMedicalAllTip>
 
   <!-- Section 2: fines &amp; bonus ({0} = ticket name) -->
-  <PPTE2_V250_EnableFines>Enable fines</PPTE2_V250_EnableFines>
-  <PPTE2_V250_EnableFinesTip>Prisoners are fined {0} for escape attempts, assaulting colonists, or going berserk. Unpayable fines become debt. Default: on.</PPTE2_V250_EnableFinesTip>
-  <PPTE2_V250_FineEscapeAttempt>Fine: escape attempt ({0})</PPTE2_V250_FineEscapeAttempt>
-  <PPTE2_V250_FineEscapeAttemptTip>Fine for taking part in a prison break (starting or joining one). Default: 30. 0 = no fine.</PPTE2_V250_FineEscapeAttemptTip>
-  <PPTE2_V250_FineAssaultColonist>Fine: assaulting colonists ({0})</PPTE2_V250_FineAssaultColonist>
-  <PPTE2_V250_FineAssaultColonistTip>Fine for attacking a colonist or slave. Default: 20. 0 = no fine.</PPTE2_V250_FineAssaultColonistTip>
-  <PPTE2_V250_FineBerserk>Fine: going berserk ({0})</PPTE2_V250_FineBerserk>
-  <PPTE2_V250_FineBerserkTip>Fine for a berserk mental break. Default: 10. 0 = no fine.</PPTE2_V250_FineBerserkTip>
-  <PPTE2_V250_EnableGoodBehaviorBonus>Enable good-behavior bonus</PPTE2_V250_EnableGoodBehaviorBonus>
-  <PPTE2_V250_EnableGoodBehaviorBonusTip>Prisoners who earned work income all day and received no fines get a bonus of {0} the next day. Default: on.</PPTE2_V250_EnableGoodBehaviorBonusTip>
-  <PPTE2_V250_GoodBehaviorBonusPerDay>Bonus per day ({0})</PPTE2_V250_GoodBehaviorBonusPerDay>
-  <PPTE2_V250_GoodBehaviorBonusPerDayTip>Amount paid for each qualifying day. Default: 5.</PPTE2_V250_GoodBehaviorBonusPerDayTip>
+  <PPTE2_Management_EnableFines>Enable fines</PPTE2_Management_EnableFines>
+  <PPTE2_Management_EnableFinesTip>Prisoners are fined {0} for escape attempts, assaulting colonists, or going berserk. Unpayable fines become debt. Default: on.</PPTE2_Management_EnableFinesTip>
+  <PPTE2_Management_FineEscapeAttempt>Fine: escape attempt ({0})</PPTE2_Management_FineEscapeAttempt>
+  <PPTE2_Management_FineEscapeAttemptTip>Fine for taking part in a prison break (starting or joining one). Default: 30. 0 = no fine.</PPTE2_Management_FineEscapeAttemptTip>
+  <PPTE2_Management_FineAssaultColonist>Fine: assaulting colonists ({0})</PPTE2_Management_FineAssaultColonist>
+  <PPTE2_Management_FineAssaultColonistTip>Fine for attacking a colonist or slave. Default: 20. 0 = no fine.</PPTE2_Management_FineAssaultColonistTip>
+  <PPTE2_Management_FineBerserk>Fine: going berserk ({0})</PPTE2_Management_FineBerserk>
+  <PPTE2_Management_FineBerserkTip>Fine for a berserk mental break. Default: 10. 0 = no fine.</PPTE2_Management_FineBerserkTip>
+  <PPTE2_Management_EnableGoodBehaviorBonus>Enable good-behavior bonus</PPTE2_Management_EnableGoodBehaviorBonus>
+  <PPTE2_Management_EnableGoodBehaviorBonusTip>Prisoners who earned work income all day and received no fines get a bonus of {0} the next day. Default: on.</PPTE2_Management_EnableGoodBehaviorBonusTip>
+  <PPTE2_Management_GoodBehaviorBonusPerDay>Bonus per day ({0})</PPTE2_Management_GoodBehaviorBonusPerDay>
+  <PPTE2_Management_GoodBehaviorBonusPerDayTip>Amount paid for each qualifying day. Default: 5.</PPTE2_Management_GoodBehaviorBonusPerDayTip>
 
   <!-- Section 3: meals &amp; wages (label {0} = ticket name or percent) -->
-  <PPTE2_V250_DefaultMealMaxPrice>Default max meal price ({0})</PPTE2_V250_DefaultMealMaxPrice>
-  <PPTE2_V250_DefaultMealMaxPriceTip>Maximum {0} a prisoner may spend on one meal; pricier food is skipped. 0 = no limit. Per-prisoner overrides are set in the prisoner config window. Default: 0.</PPTE2_V250_DefaultMealMaxPriceTip>
-  <PPTE2_V250_SkillWageBonus>Skill wage bonus: {0}%/level</PPTE2_V250_SkillWageBonus>
-  <PPTE2_V250_SkillWageBonusTip>Work wages are boosted by this percentage per level of the relevant skill. Range 0-20%/level, 0 = off. Default: 5%/level.</PPTE2_V250_SkillWageBonusTip>
+  <PPTE2_Management_DefaultMealMaxPrice>Default max meal price ({0})</PPTE2_Management_DefaultMealMaxPrice>
+  <PPTE2_Management_DefaultMealMaxPriceTip>Maximum {0} a prisoner may spend on one meal; pricier food is skipped. 0 = no limit. Per-prisoner overrides are set in the prisoner config window. Default: 0.</PPTE2_Management_DefaultMealMaxPriceTip>
+  <PPTE2_Management_SkillWageBonus>Skill wage bonus: {0}%/level</PPTE2_Management_SkillWageBonus>
+  <PPTE2_Management_SkillWageBonusTip>Work wages are boosted by this percentage per level of the relevant skill. Range 0-20%/level, 0 = off. Default: 5%/level.</PPTE2_Management_SkillWageBonusTip>
 
   <!-- Section 4: auto relief ({0} = ticket name / days) -->
-  <PPTE2_V250_EnableAutoRelief>Enable auto relief (auto-grants {0})</PPTE2_V250_EnableAutoRelief>
-  <PPTE2_V250_EnableAutoReliefTip>Prisoners below the balance threshold automatically receive relief {0}. Default: off (handing out money should be a deliberate choice).</PPTE2_V250_EnableAutoReliefTip>
-  <PPTE2_V250_AutoReliefThreshold>Relief trigger balance ({0})</PPTE2_V250_AutoReliefThreshold>
-  <PPTE2_V250_AutoReliefThresholdTip>Relief triggers when a prisoner's balance falls below this. Default: 3.</PPTE2_V250_AutoReliefThresholdTip>
-  <PPTE2_V250_AutoReliefAmount>Relief amount ({0})</PPTE2_V250_AutoReliefAmount>
-  <PPTE2_V250_AutoReliefAmountTip>{0} granted each time. Default: 5.</PPTE2_V250_AutoReliefAmountTip>
-  <PPTE2_V250_AutoReliefCooldown>Relief cooldown: {0} days</PPTE2_V250_AutoReliefCooldown>
-  <PPTE2_V250_AutoReliefCooldownTip>Minimum interval between two relief grants for the same prisoner. Range 0.5-5 days, default: 1 day.</PPTE2_V250_AutoReliefCooldownTip>
+  <PPTE2_Management_EnableAutoRelief>Enable auto relief (auto-grants {0})</PPTE2_Management_EnableAutoRelief>
+  <PPTE2_Management_EnableAutoReliefTip>Prisoners below the balance threshold automatically receive relief {0}. Default: off (handing out money should be a deliberate choice).</PPTE2_Management_EnableAutoReliefTip>
+  <PPTE2_Management_AutoReliefThreshold>Relief trigger balance ({0})</PPTE2_Management_AutoReliefThreshold>
+  <PPTE2_Management_AutoReliefThresholdTip>Relief triggers when a prisoner's balance falls below this. Default: 3.</PPTE2_Management_AutoReliefThresholdTip>
+  <PPTE2_Management_AutoReliefAmount>Relief amount ({0})</PPTE2_Management_AutoReliefAmount>
+  <PPTE2_Management_AutoReliefAmountTip>{0} granted each time. Default: 5.</PPTE2_Management_AutoReliefAmountTip>
+  <PPTE2_Management_AutoReliefCooldown>Relief cooldown: {0} days</PPTE2_Management_AutoReliefCooldown>
+  <PPTE2_Management_AutoReliefCooldownTip>Minimum interval between two relief grants for the same prisoner. Range 0.5-5 days, default: 1 day.</PPTE2_Management_AutoReliefCooldownTip>
 
   <!-- Section 5: underground order ({0} = ticket name / percent) -->
-  <PPTE2_V250_EnableInformants>Enable informants</PPTE2_V250_EnableInformants>
-  <PPTE2_V250_EnableInformantsTip>Spend {0} to turn a prisoner into an informant who periodically reports plots (breakouts, riots). Default: on.</PPTE2_V250_EnableInformantsTip>
-  <PPTE2_V250_InformantRecruitCost>Recruitment cost ({0})</PPTE2_V250_InformantRecruitCost>
-  <PPTE2_V250_InformantRecruitCostTip>Cost of recruiting one informant (paid directly to that prisoner). Default: 50.</PPTE2_V250_InformantRecruitCostTip>
-  <PPTE2_V250_InformantExposeChance>Exposure chance: {0}%/day</PPTE2_V250_InformantExposeChance>
-  <PPTE2_V250_InformantExposeChanceTip>Daily chance an informant is exposed; exposed informants stop working and may be beaten up. Range 0-20%/day, default: 4%/day.</PPTE2_V250_InformantExposeChanceTip>
-  <PPTE2_V250_EnablePrisonBoss>Enable prison boss</PPTE2_V250_EnablePrisonBoss>
-  <PPTE2_V250_EnablePrisonBossTip>With enough prisoners, a boss emerges and collects protection money from the others. Default: on.</PPTE2_V250_EnablePrisonBossTip>
-  <PPTE2_V250_BossMinPrisoners>Prisoners needed for a boss</PPTE2_V250_BossMinPrisoners>
-  <PPTE2_V250_BossMinPrisonersTip>A boss only emerges once this many adult prisoners are on the same map. Range 2-20, default: 4.</PPTE2_V250_BossMinPrisonersTip>
-  <PPTE2_V250_ProtectionFeePerDay>Protection fee ({0}/day)</PPTE2_V250_ProtectionFeePerDay>
-  <PPTE2_V250_ProtectionFeePerDayTip>{0} each prisoner pays the boss per day. Default: 3.</PPTE2_V250_ProtectionFeePerDayTip>
-  <PPTE2_V250_BossEmergeDelay>New boss delay: {0} days</PPTE2_V250_BossEmergeDelay>
-  <PPTE2_V250_BossEmergeDelayTip>Waiting time before a new boss emerges after the old one is gone. Range 0-5 days, default: 1 day.</PPTE2_V250_BossEmergeDelayTip>
+  <PPTE2_Management_EnableInformants>Enable informants</PPTE2_Management_EnableInformants>
+  <PPTE2_Management_EnableInformantsTip>Spend {0} to turn a prisoner into an informant who periodically reports plots (breakouts, riots). Default: on.</PPTE2_Management_EnableInformantsTip>
+  <PPTE2_Management_InformantRecruitCost>Recruitment cost ({0})</PPTE2_Management_InformantRecruitCost>
+  <PPTE2_Management_InformantRecruitCostTip>Cost of recruiting one informant (paid directly to that prisoner). Default: 50.</PPTE2_Management_InformantRecruitCostTip>
+  <PPTE2_Management_InformantExposeChance>Exposure chance: {0}%/day</PPTE2_Management_InformantExposeChance>
+  <PPTE2_Management_InformantExposeChanceTip>Daily chance an informant is exposed; exposed informants stop working and may be beaten up. Range 0-20%/day, default: 4%/day.</PPTE2_Management_InformantExposeChanceTip>
+  <PPTE2_Management_EnablePrisonBoss>Enable prison boss</PPTE2_Management_EnablePrisonBoss>
+  <PPTE2_Management_EnablePrisonBossTip>With enough prisoners, a boss emerges and collects protection money from the others. Default: on.</PPTE2_Management_EnablePrisonBossTip>
+  <PPTE2_Management_BossMinPrisoners>Prisoners needed for a boss</PPTE2_Management_BossMinPrisoners>
+  <PPTE2_Management_BossMinPrisonersTip>A boss only emerges once this many adult prisoners are on the same map. Range 2-20, default: 4.</PPTE2_Management_BossMinPrisonersTip>
+  <PPTE2_Management_ProtectionFeePerDay>Protection fee ({0}/day)</PPTE2_Management_ProtectionFeePerDay>
+  <PPTE2_Management_ProtectionFeePerDayTip>{0} each prisoner pays the boss per day. Default: 3.</PPTE2_Management_ProtectionFeePerDayTip>
+  <PPTE2_Management_BossEmergeDelay>New boss delay: {0} days</PPTE2_Management_BossEmergeDelay>
+  <PPTE2_Management_BossEmergeDelayTip>Waiting time before a new boss emerges after the old one is gone. Range 0-5 days, default: 1 day.</PPTE2_Management_BossEmergeDelayTip>
 
   <!-- Section 6: arena ({0} = ticket name / hours) -->
-  <PPTE2_V250_EnableArena>Enable arena</PPTE2_V250_EnableArena>
-  <PPTE2_V250_EnableArenaTip>Periodically hosts prisoner duels; the winner takes a purse of {0}. Default: on.</PPTE2_V250_EnableArenaTip>
-  <PPTE2_V250_ArenaPurseTickets>Winner's bonus ({0})</PPTE2_V250_ArenaPurseTickets>
-  <PPTE2_V250_ArenaPurseTicketsTip>Extra tickets granted to each arena winner. Default: 0 = pure plunder — the winner takes the loser's entire balance, no tickets are printed.</PPTE2_V250_ArenaPurseTicketsTip>
-  <PPTE2_V250_ArenaCooldownHours>Fight cooldown: {0} hours</PPTE2_V250_ArenaCooldownHours>
-  <PPTE2_V250_ArenaCooldownHoursTip>Minimum interval between two fights for the same prisoner (whole hours). Range 0-48, default: 12.</PPTE2_V250_ArenaCooldownHoursTip>
+  <PPTE2_Management_EnableArena>Enable arena</PPTE2_Management_EnableArena>
+  <PPTE2_Management_EnableArenaTip>Periodically hosts prisoner duels; the winner takes a purse of {0}. Default: on.</PPTE2_Management_EnableArenaTip>
+  <PPTE2_Management_ArenaPurseTickets>Winner's bonus ({0})</PPTE2_Management_ArenaPurseTickets>
+  <PPTE2_Management_ArenaPurseTicketsTip>Extra tickets granted to each arena winner. Default: 0 = pure plunder — the winner takes the loser's entire balance, no tickets are printed.</PPTE2_Management_ArenaPurseTicketsTip>
+  <PPTE2_Management_ArenaCooldownHours>Fight cooldown: {0} hours</PPTE2_Management_ArenaCooldownHours>
+  <PPTE2_Management_ArenaCooldownHoursTip>Minimum interval between two fights for the same prisoner (whole hours). Range 0-48, default: 12.</PPTE2_Management_ArenaCooldownHoursTip>
 
-  <!-- ===== v2.5.0 · UI ===== -->
+  <!-- =====  · UI ===== -->
 
-  <!-- v2.5.0: Configure Prisoner window additions -->
+  <!-- : Configure Prisoner window additions -->
   <PPTE2_FeeMedical>Medical fee</PPTE2_FeeMedical>
   <PPTE2_MealMaxPriceTitle>Meal budget</PPTE2_MealMaxPriceTitle>
   <PPTE2_MealMaxPriceOverrideLabel>Max price per meal ({0}; 0/empty = follow global)</PPTE2_MealMaxPriceOverrideLabel>
   <PPTE2_MealMaxPriceEffective>Effective limit: {0}</PPTE2_MealMaxPriceEffective>
   <PPTE2_MealMaxPriceUnlimited>unlimited</PPTE2_MealMaxPriceUnlimited>
 
-  <!-- v2.5.0: Ledger (shared by the read-only section and the overview column tooltip) -->
+  <!-- : Ledger (shared by the read-only section and the overview column tooltip) -->
   <PPTE2_LedgerTitle>Ledger</PPTE2_LedgerTitle>
   <PPTE2_LedgerEarned>Lifetime earned: {0} {1}</PPTE2_LedgerEarned>
   <PPTE2_LedgerSpent>Lifetime spent: {0} {1}</PPTE2_LedgerSpent>
@@ -414,7 +414,7 @@
   <PPTE2_LedgerCellEarn>+{0}</PPTE2_LedgerCellEarn>
   <PPTE2_LedgerCellSpend>-{0}</PPTE2_LedgerCellSpend>
 
-  <!-- v2.5.0: Batch actions -->
+  <!-- : Batch actions -->
   <PPTE2_BatchActions>Batch actions</PPTE2_BatchActions>
   <PPTE2_BatchSelectAll>Select all</PPTE2_BatchSelectAll>
   <PPTE2_BatchSelectNone>Select none</PPTE2_BatchSelectNone>
@@ -433,9 +433,9 @@
   <PPTE2_BatchFoodMulDone>Set food multiplier of {0} prisoners to {1}.</PPTE2_BatchFoodMulDone>
   <PPTE2_BatchWageMulDone>Set wage multiplier of {0} prisoners to {1}.</PPTE2_BatchWageMulDone>
 
-  <!-- ===== v2.5.0 · Underworld ===== -->
+  <!-- =====  · Underworld ===== -->
 
-  <!-- ===== v2.5.0 F0 Informants (snitches) / F1 Prison boss ===== -->
+  <!-- =====  F0 Informants (snitches) / F1 Prison boss ===== -->
 
   <!-- Recruitment button and confirmation -->
   <PPTE2_RecruitInformant>Recruit as informant ({0} {1})</PPTE2_RecruitInformant>
@@ -474,7 +474,7 @@
   <PPTE2_ColEscapeRiskCannot>no</PPTE2_ColEscapeRiskCannot>
   <PPTE2_ColDebtWebTip>This prisoner's loan web (reported by informants). Owes = {0} owed to others; Owed = {0} others owe them.</PPTE2_ColDebtWebTip>
 
-  <!-- ===== v2.5.0 · Arena ===== -->
+  <!-- =====  · Arena ===== -->
 
   <!-- Right-click menu & target selection -->
   <PPTE2_ArenaOption>Organize arena fight…</PPTE2_ArenaOption>
@@ -512,7 +512,7 @@
   <PPTE2_ArenaSpareThem>Let them off</PPTE2_ArenaSpareThem>
   <PPTE2_ArenaExecuteWhoTitle>Execute whom</PPTE2_ArenaExecuteWhoTitle>
   <PPTE2_ArenaExecuteWhoText>Choose which prisoner to execute (closing this window spares both).</PPTE2_ArenaExecuteWhoText>
-  <PPTE2_ArenaExecutedMsg>{0} has been executed.</PPTE2_ArenaExecutedMsg>
+  <PPTE2_ArenaExecutedMsg>{0} has been ordered executed; a warden will carry it out.</PPTE2_ArenaExecutedMsg>
 
   <!-- Refuse deathmatch (good terms) -->
   <PPTE2_ArenaRefuseKillTitle>Prisoners refuse the deathmatch</PPTE2_ArenaRefuseKillTitle>
@@ -525,10 +525,188 @@
   <PPTE2_ArenaLetItGo>Let it go</PPTE2_ArenaLetItGo>
 
 
-  <!-- ===== v2.5.0 · Arena spot additions ===== -->
+  <!-- =====  · Arena spot additions ===== -->
   <PPTE2_ArenaNA_NoSpot>build an arena spot first (Architect → Misc)</PPTE2_ArenaNA_NoSpot>
   <PPTE2_ArenaUnreachableMsg>The prisoners cannot reach the arena spot (locked doors or outside their allowed area). Cannot organize a fight.</PPTE2_ArenaUnreachableMsg>
   <PPTE2_ArenaAssemblingMsg>{0} and {1} are walking to the arena spot…</PPTE2_ArenaAssemblingMsg>
   <PPTE2_ArenaAssembleFailMsg>{0} and {1} failed to reach the arena spot in time. The fight is cancelled.</PPTE2_ArenaAssembleFailMsg>
+
+  <!-- =====  ===== -->
+  <PPTE2_FeatureDrugPurchase>Buy drugs</PPTE2_FeatureDrugPurchase>
+  <PPTE2_DrugBuyMote>drugs -{0} {1}</PPTE2_DrugBuyMote>
+  <PPTE2_DrugPurchasedMsg>{0} paid {1} and used a purchased drug.</PPTE2_DrugPurchasedMsg>
+  <PPTE2_DrugPurchaseBlocked>{0} wanted drugs but could not pay {1} {2}.</PPTE2_DrugPurchaseBlocked>
+  <PPTE2_OrganSaleNoLongerNeeded>{0} no longer needs money; the organ-sale request was withdrawn.</PPTE2_OrganSaleNoLongerNeeded>
+  <PPTE2_Management_SecDrugs>Drug purchases</PPTE2_Management_SecDrugs>
+  <PPTE2_Management_EnableDrugs>Allow prisoners to buy drugs</PPTE2_Management_EnableDrugs>
+  <PPTE2_Management_EnableDrugsTip>Chemically dependent or interested prisoners buy drugs from colony stock with {0}. Default: on.</PPTE2_Management_EnableDrugsTip>
+  <PPTE2_Management_DrugPriceMul>Drug price multiplier: {0}</PPTE2_Management_DrugPriceMul>
+  <PPTE2_Management_DrugPriceMulTip>Market value × exchange rate × this multiplier. Default 1.0.</PPTE2_Management_DrugPriceMulTip>
+  <PPTE2_Management_DrugChance>Purchase chance: {0}</PPTE2_Management_DrugChance>
+  <PPTE2_Management_DrugChanceTip>Chance to buy after cooldown. Default 50%.</PPTE2_Management_DrugChanceTip>
+  <PPTE2_Management_DrugCooldown>Purchase cooldown: {0} days</PPTE2_Management_DrugCooldown>
+  <PPTE2_Management_DrugCooldownTip>Minimum interval per prisoner. Default 1 day.</PPTE2_Management_DrugCooldownTip>
+  <PPTE2_Management_DrugWhitelist>Drugs allowed for purchase</PPTE2_Management_DrugWhitelist>
+  <PPTE2_Management_SecOrgan>Organ sale fix</PPTE2_Management_SecOrgan>
+  <PPTE2_Management_OrganBalance>Organ sale balance threshold: {0}</PPTE2_Management_OrganBalance>
+  <PPTE2_Management_OrganBalanceTip>Prisoners with this much available balance will not request an organ sale. Default 10 {0}.</PPTE2_Management_OrganBalanceTip>
+  <PPTE2_Management_SecRoulette>Russian roulette</PPTE2_Management_SecRoulette>
+  <PPTE2_Management_EnableRoulette>Enable Russian roulette</PPTE2_Management_EnableRoulette>
+  <PPTE2_Management_EnableRouletteTip>Two prisoners share a revolver; the winner takes all of the loser's {0}; interested prisoners bet on their own. Default: on.</PPTE2_Management_EnableRouletteTip>
+  <PPTE2_Management_RoulettePurse>Bonus per bullet: {0}</PPTE2_Management_RoulettePurse>
+  <PPTE2_Management_RoulettePurseTip>Total bonus = value × bullets loaded; 0 = pure plunder. Default 20 {0}.</PPTE2_Management_RoulettePurseTip>
+  <PPTE2_Management_RouletteCooldown>Participation cooldown: {0} hours</PPTE2_Management_RouletteCooldown>
+  <PPTE2_Management_RouletteCooldownTip>Minimum interval per prisoner. Default 12 hours.</PPTE2_Management_RouletteCooldownTip>
+  <PPTE2_Management_RouletteReserve>Betting reserve: {0}</PPTE2_Management_RouletteReserve>
+  <PPTE2_Management_RouletteReserveTip>Amount each spectator keeps after betting. Default 10 {0}.</PPTE2_Management_RouletteReserveTip>
+  <PPTE2_Management_RouletteBetFraction>Bet cap: {0}% of balance</PPTE2_Management_RouletteBetFraction>
+  <PPTE2_Management_RouletteBetFractionTip>Maximum share of spendable balance per spectator. Default 25%.</PPTE2_Management_RouletteBetFractionTip>
+  <PPTE2_Management_SecRedemption>Faction redemption</PPTE2_Management_SecRedemption>
+  <PPTE2_Management_EnableRedemption>Enable faction redemption</PPTE2_Management_EnableRedemption>
+  <PPTE2_Management_EnableRedemptionTip>Use a comms console to ask a prisoner's faction to buy them back. Default: on.</PPTE2_Management_EnableRedemptionTip>
+  <PPTE2_Management_RedemptionMin>Minimum ransom: {0}× value</PPTE2_Management_RedemptionMin>
+  <PPTE2_Management_RedemptionMinTip>Minimum offer = market value × this factor. Default 0.50.</PPTE2_Management_RedemptionMinTip>
+  <PPTE2_Management_RedemptionMax>Maximum ransom: {0}× value</PPTE2_Management_RedemptionMax>
+  <PPTE2_Management_RedemptionMaxTip>Maximum offer = market value × this factor. Default 1.50.</PPTE2_Management_RedemptionMaxTip>
+  <PPTE2_Management_RedemptionBase>Base success chance: {0}</PPTE2_Management_RedemptionBase>
+  <PPTE2_Management_RedemptionBaseTip>Base chance before social and goodwill. Default 65%.</PPTE2_Management_RedemptionBaseTip>
+  <PPTE2_Management_RedemptionSocial>Social bonus per level: {0}%</PPTE2_Management_RedemptionSocial>
+  <PPTE2_Management_RedemptionSocialTip>Default 2% per Social level.</PPTE2_Management_RedemptionSocialTip>
+  <PPTE2_Management_RedemptionGoodwill>Goodwill bonus per point: {0}%</PPTE2_Management_RedemptionGoodwill>
+  <PPTE2_Management_RedemptionGoodwillTip>Default 0.2% per goodwill point.</PPTE2_Management_RedemptionGoodwillTip>
+  <PPTE2_Management_RedemptionPenalty>Offer penalty: {0}</PPTE2_Management_RedemptionPenalty>
+  <PPTE2_Management_RedemptionPenaltyTip>Success penalty scaled by offer/max. Default 0.35.</PPTE2_Management_RedemptionPenaltyTip>
+  <PPTE2_Management_RedemptionCooldown>Redemption cooldown: {0} days</PPTE2_Management_RedemptionCooldown>
+  <PPTE2_Management_RedemptionCooldownTip>Minimum interval per prisoner. Default 2 days.</PPTE2_Management_RedemptionCooldownTip>
+  <PPTE2_RouletteOption>Organize Russian roulette…</PPTE2_RouletteOption>
+  <PPTE2_RouletteChooseOpponent>Pick the other prisoner for {0}; right-click to cancel</PPTE2_RouletteChooseOpponent>
+  <PPTE2_RouletteInvalidOpponent>Invalid opponent: choose another prisoner on the same map</PPTE2_RouletteInvalidOpponent>
+  <PPTE2_RouletteNA_Disabled>Russian roulette is disabled in settings</PPTE2_RouletteNA_Disabled>
+  <PPTE2_RouletteNA_Generic>Cannot participate</PPTE2_RouletteNA_Generic>
+  <PPTE2_RouletteNA_Incapable>Downed or incapable</PPTE2_RouletteNA_Incapable>
+  <PPTE2_RouletteNA_Mental>Mental break or prison break</PPTE2_RouletteNA_Mental>
+  <PPTE2_RouletteNA_Armed>Must be unarmed before participating</PPTE2_RouletteNA_Armed>
+  <PPTE2_RouletteNA_InProgress>A match is already in progress</PPTE2_RouletteNA_InProgress>
+  <PPTE2_RouletteNA_Cooldown>{0} is still on cooldown</PPTE2_RouletteNA_Cooldown>
+  <PPTE2_RouletteNA_NoSpot>Build an arena spot first</PPTE2_RouletteNA_NoSpot>
+  <PPTE2_ArenaNA_RouletteInProgress>Russian roulette is in progress</PPTE2_ArenaNA_RouletteInProgress>
+  <PPTE2_RouletteSetupTitle>Russian roulette</PPTE2_RouletteSetupTitle>
+  <PPTE2_RouletteWarning>A live round will kill the loser on the spot. This cannot be stopped. Be sure you are willing to lose this prisoner.</PPTE2_RouletteWarning>
+  <PPTE2_RouletteMatchup>{0} versus {1}</PPTE2_RouletteMatchup>
+  <PPTE2_RouletteChooseGun>Choose a revolver:</PPTE2_RouletteChooseGun>
+  <PPTE2_RouletteBullets>Bullets loaded: {0} / 6</PPTE2_RouletteBullets>
+  <PPTE2_RoulettePursePreview>Winner's bonus: {0} {1}</PPTE2_RoulettePursePreview>
+  <PPTE2_RouletteBetExplain>Nearby gambling prisoners decide for themselves whether to watch, whom to back, and how much of their own tickets to stake.</PPTE2_RouletteBetExplain>
+  <PPTE2_RouletteCancel>Cancel</PPTE2_RouletteCancel>
+  <PPTE2_RouletteConfirm>Start roulette</PPTE2_RouletteConfirm>
+  <PPTE2_RouletteCannotStart>Could not start: check the prisoners, revolver and arena spot</PPTE2_RouletteCannotStart>
+  <PPTE2_RouletteAssemblingMsg>{0} and {1} prepare for roulette: {2} bullets, winner's bonus {3} {4}.</PPTE2_RouletteAssemblingMsg>
+  <PPTE2_RouletteBetMote>bet {0} → {1}</PPTE2_RouletteBetMote>
+  <PPTE2_RouletteStartMsg>{0} and {1} are in position. {2} takes the first turn and pulls the trigger…</PPTE2_RouletteStartMsg>
+  <PPTE2_RouletteClickMsg>{0} pulls chamber {1} — click.</PPTE2_RouletteClickMsg>
+  <PPTE2_RouletteShotMsg>{0} pulls chamber {1} — live round!</PPTE2_RouletteShotMsg>
+  <PPTE2_RouletteCancelledMsg>The roulette match has been cancelled.</PPTE2_RouletteCancelledMsg>
+  <PPTE2_RouletteRefundMsg>Refunded the betting pot: {0} {1}.</PPTE2_RouletteRefundMsg>
+  <PPTE2_RouletteWinMsg>{0} survived, took all {2} {4} from {1}, and earned {3} {4} in bonus; {5} prisoner bets settled.</PPTE2_RouletteWinMsg>
+
+  <!-- Roulette betrayal -->
+  <PPTE2_RouletteBetrayalLetterLabel>Roulette gone wrong</PPTE2_RouletteBetrayalLetterLabel>
+  <PPTE2_RouletteBetrayalLetterText>{0} suddenly turns the revolver on {1} and takes aim. You can stop it within about five seconds, or let it play out.</PPTE2_RouletteBetrayalLetterText>
+  <PPTE2_RouletteBetrayalStop>Stop it (end the match)</PPTE2_RouletteBetrayalStop>
+  <PPTE2_RouletteBetrayalAllow>Let it happen</PPTE2_RouletteBetrayalAllow>
+  <PPTE2_RouletteBetrayalWarnMsg>{0} has aimed the gun at {1}!</PPTE2_RouletteBetrayalWarnMsg>
+  <PPTE2_RouletteBetrayalStoppedMsg>You stopped {0}; the roulette match is void.</PPTE2_RouletteBetrayalStoppedMsg>
+  <PPTE2_RouletteBetrayalOverMsg>{0}'s betrayal turned the match into an out-of-bounds brawl.</PPTE2_RouletteBetrayalOverMsg>
+  <PPTE2_RouletteBetrayalRefundMsg>The match is void; refunded the betting pot: {0} {1}.</PPTE2_RouletteBetrayalRefundMsg>
+  <PPTE2_RouletteBetrayalSeizedKillMsg>{1} seizes the gun and pulls the trigger — live round! {0} drops dead on the spot.</PPTE2_RouletteBetrayalSeizedKillMsg>
+  <PPTE2_RouletteBetrayalSeizedClickMsg>{1} seizes the gun and pulls the trigger — a click; then beats {0} to the ground.</PPTE2_RouletteBetrayalSeizedClickMsg>
+  <PPTE2_RouletteBetrayalDisarmedMsg>{1} knocks the gun out of {0}'s hand and beats {0} down bare-handed.</PPTE2_RouletteBetrayalDisarmedMsg>
+  <PPTE2_RouletteBetrayalShotTargetMsg>{0} fires first — a live round hits {1}; {1} dies on the spot.</PPTE2_RouletteBetrayalShotTargetMsg>
+  <PPTE2_RouletteBrawlDisarmedMsg>{1} knocks the gun out of {0}'s hand; the two start brawling.</PPTE2_RouletteBrawlDisarmedMsg>
+  <PPTE2_RouletteBrawlSeizedClickMsg>{1} seizes the gun and pulls the trigger — a click; the two start brawling.</PPTE2_RouletteBrawlSeizedClickMsg>
+  <PPTE2_RouletteBrawlResultMsg>{0} beats {1} down.</PPTE2_RouletteBrawlResultMsg>
+  <PPTE2_RouletteBrawlKillMsg>{0} beats {1} to death.</PPTE2_RouletteBrawlKillMsg>
+  <PPTE2_RouletteBrawlDrawMsg>{0} and {1} brawl until both are down.</PPTE2_RouletteBrawlDrawMsg>
+  <PPTE2_RouletteBrawlTimeoutMsg>The brawl ends inconclusively.</PPTE2_RouletteBrawlTimeoutMsg>
+  <PPTE2_RouletteBetrayalExecutedMsg>You ordered {0} executed for firing out of turn; a warden will carry it out.</PPTE2_RouletteBetrayalExecutedMsg>
+  <PPTE2_RouletteBetrayalDispositionLabel>Deal with the offender</PPTE2_RouletteBetrayalDispositionLabel>
+  <PPTE2_RouletteBetrayalDispositionText>{0} fired out of turn during roulette. You may execute them or let them go.</PPTE2_RouletteBetrayalDispositionText>
+  <PPTE2_RouletteBetrayalExecute>Execute</PPTE2_RouletteBetrayalExecute>
+  <PPTE2_RouletteBetrayalSpare>Spare</PPTE2_RouletteBetrayalSpare>
+  <PPTE2_RedemptionOption>Contact faction to redeem prisoner…</PPTE2_RedemptionOption>
+  <PPTE2_RedemptionTitle>Faction redemption</PPTE2_RedemptionTitle>
+  <PPTE2_RedemptionSelectHint>Choose a prisoner and name a ransom to their original faction.</PPTE2_RedemptionSelectHint>
+  <PPTE2_RedemptionPrisoner>{0} ({1})</PPTE2_RedemptionPrisoner>
+  <PPTE2_RedemptionValue>Market value: {0} silver; offer range {1}–{2}</PPTE2_RedemptionValue>
+  <PPTE2_RedemptionAmount>Ransom offer: {0} silver</PPTE2_RedemptionAmount>
+  <PPTE2_RedemptionChance>Success chance: {0} (Social {1})</PPTE2_RedemptionChance>
+  <PPTE2_RedemptionInProgress>Redemption negotiation is already underway…</PPTE2_RedemptionInProgress>
+  <PPTE2_RedemptionCooldown>This prisoner's redemption cooldown has {0} days left.</PPTE2_RedemptionCooldown>
+  <PPTE2_RedemptionConfirm>Contact faction</PPTE2_RedemptionConfirm>
+  <PPTE2_RedemptionBlocked>{0} cannot start the call right now.</PPTE2_RedemptionBlocked>
+  <PPTE2_RedemptionFailed>{0}'s faction ({1}) rejected the {2} silver offer.</PPTE2_RedemptionFailed>
+  <PPTE2_RedemptionLetterLabel>Prisoner redeemed</PPTE2_RedemptionLetterLabel>
+  <PPTE2_RedemptionLetterText>{1} accepted {2} silver; {0} has been released to their faction. The silver was dropped near the console.</PPTE2_RedemptionLetterText>
+
+  <!-- Voluntary flesh / implant sale -->
+  <PPTE2_PendingFlesh>Flesh sale</PPTE2_PendingFlesh>
+  <PPTE2_PendingImplant>Implant sale</PPTE2_PendingImplant>
+  <PPTE2_FleshSaleRequestLetterLabel>Prisoner asks to sell flesh</PPTE2_FleshSaleRequestLetterLabel>
+  <PPTE2_FleshSaleRequestMsg>{0} is starving and wants to sell some flesh from their {1} for {2}. The surgery leaves a permanent scar but does not remove the part.</PPTE2_FleshSaleRequestMsg>
+  <PPTE2_FleshSaleRequestPending>{0} asks to sell flesh from their {1} for {2}</PPTE2_FleshSaleRequestPending>
+  <PPTE2_FleshSaleApprove>Approve sale</PPTE2_FleshSaleApprove>
+  <PPTE2_FleshSaleReject>Reject</PPTE2_FleshSaleReject>
+  <PPTE2_FleshSaleApproved>{0}'s flesh sale is approved; a doctor will operate on their {1}.</PPTE2_FleshSaleApproved>
+  <PPTE2_BodySaleRejected>{0}'s voluntary sale was rejected; they will not ask again soon.</PPTE2_BodySaleRejected>
+  <PPTE2_FleshSold>{0} sold a small cut of flesh from their {1}: you gain {2} {3}, {0} receives {4} {5}, and a permanent scar remains.</PPTE2_FleshSold>
+  <PPTE2_FleshSaleNoMeat>{0}'s race has no usable meat; the sale is cancelled.</PPTE2_FleshSaleNoMeat>
+  <PPTE2_ImplantSaleRequestLetterLabel>Prisoner asks to sell an implant</PPTE2_ImplantSaleRequestLetterLabel>
+  <PPTE2_ImplantSaleRequestMsg>{0} is starving and wants to sell their {1} to you for {2}.</PPTE2_ImplantSaleRequestMsg>
+  <PPTE2_ImplantSaleRequestPending>{0} asks to sell their {1} for {2}</PPTE2_ImplantSaleRequestPending>
+  <PPTE2_ImplantSaleApprove>Approve removal</PPTE2_ImplantSaleApprove>
+  <PPTE2_ImplantSaleReject>Reject</PPTE2_ImplantSaleReject>
+  <PPTE2_ImplantSaleApproved>{0}'s implant sale is approved; a doctor will remove the {1}.</PPTE2_ImplantSaleApproved>
+  <PPTE2_ImplantSold>{0} sold their {1}: you gain {2}, {0} receives {3} {4}.</PPTE2_ImplantSold>
+
+  <!-- v2.5.1 arena/roulette GUI and animation events -->
+  <PPTE2_PairSetupFighterA>Fighter A</PPTE2_PairSetupFighterA>
+  <PPTE2_PairSetupFighterB>Fighter B</PPTE2_PairSetupFighterB>
+  <PPTE2_PairSetupPool>Not participating</PPTE2_PairSetupPool>
+  <PPTE2_PairSetupCandidates>Eligible prisoners</PPTE2_PairSetupCandidates>
+  <PPTE2_PairSetupStart>Start</PPTE2_PairSetupStart>
+  <PPTE2_PairSetupCancel>Cancel</PPTE2_PairSetupCancel>
+  <PPTE2_PairSetupNoCandidates>No eligible prisoners</PPTE2_PairSetupNoCandidates>
+  <PPTE2_PairSetupMelee>Melee {0}</PPTE2_PairSetupMelee>
+  <PPTE2_PairSetupTicketLine>{0} {1}</PPTE2_PairSetupTicketLine>
+  <PPTE2_PairSetupNeedA>Choose fighter A</PPTE2_PairSetupNeedA>
+  <PPTE2_PairSetupNeedB>Choose fighter B</PPTE2_PairSetupNeedB>
+  <PPTE2_PairSetupSamePawn>Cannot choose the same prisoner twice</PPTE2_PairSetupSamePawn>
+  <PPTE2_PairSetupEmptyRole>Click a prisoner on the left</PPTE2_PairSetupEmptyRole>
+  <PPTE2_PairSetupAssignHint>Click to assign; right-click to remove.</PPTE2_PairSetupAssignHint>
+  <PPTE2_PairSetupRemove>Remove</PPTE2_PairSetupRemove>
+  <PPTE2_PairSetupRules>Rules</PPTE2_PairSetupRules>
+  <PPTE2_ArenaPanelTitle>Organize arena fight</PPTE2_ArenaPanelTitle>
+  <PPTE2_ArenaPanelHint>Choose two prisoners and a ruleset. They begin once both reach the arena spot; nearby prisoners gather to watch.</PPTE2_ArenaPanelHint>
+  <PPTE2_ArenaPanelMode>Ruleset</PPTE2_ArenaPanelMode>
+  <PPTE2_ArenaPanelDeathHint>Deathmatch: fight until one dies. The winner executes the downed loser and takes all of their meal tickets.</PPTE2_ArenaPanelDeathHint>
+  <PPTE2_ArenaPanelSparHint>Sparring: ends when one is downed. The winner takes all of the loser's meal tickets.</PPTE2_ArenaPanelSparHint>
+  <PPTE2_ArenaPanelMatchup>Matchup: {0} vs {1}</PPTE2_ArenaPanelMatchup>
+  <PPTE2_ArenaPanelRules>The winner takes all of the loser's meal tickets. A deathmatch executes the downed loser; prisoners who like each other may refuse orders.</PPTE2_ArenaPanelRules>
+  <PPTE2_ArenaRemoveSpot>Remove arena spot</PPTE2_ArenaRemoveSpot>
+  <PPTE2_ArenaSpotRemoved>The arena spot has been removed.</PPTE2_ArenaSpotRemoved>
+  <PPTE2_ArenaCannotStart>The arena fight cannot start; check the arena spot, fighter states, and ongoing matches.</PPTE2_ArenaCannotStart>
+  <PPTE2_RouletteNeedGun>The table has no revolver (a newly built roulette table comes with one)</PPTE2_RouletteNeedGun>
+  <PPTE2_RouletteNeedSeats>Place a free stool or chair on opposite sides of the table</PPTE2_RouletteNeedSeats>
+  <PPTE2_RoulettePanelTitle>Russian roulette</PPTE2_RoulettePanelTitle>
+  <PPTE2_RoulettePanelHint>Choose two prisoners and seat them on opposite sides of the table. On each turn the prisoner takes the revolver from the table and points it at their own head until a live round fires.</PPTE2_RoulettePanelHint>
+  <PPTE2_RoulettePanelBullets>Loaded rounds: {0} / 6</PPTE2_RoulettePanelBullets>
+  <PPTE2_RoulettePanelRisk>{0} live round(s), {1} empty chamber(s). A live round kills the prisoner who fires it.</PPTE2_RoulettePanelRisk>
+  <PPTE2_RoulettePanelTableHint>The table needs one free stool on each side. Nearby gambling prisoners may watch and bet. Destroying the table or the revolver cancels the match.</PPTE2_RoulettePanelTableHint>
+  <PPTE2_RoulettePanelRules>A live round kills the shooter; an empty chamber passes the turn. Betrayal, hesitation, and extra shots are rare events; an empty-chamber betrayal turns into a vanilla social fight.</PPTE2_RoulettePanelRules>
+  <PPTE2_RouletteHesitateMote>hesitates…</PPTE2_RouletteHesitateMote>
+  <PPTE2_RouletteReloadMsg>All six chambers are spent; reloading {0} live round(s) and continuing.</PPTE2_RouletteReloadMsg>
+  <PPTE2_RouletteExtraClickMsg>{0} pulls the trigger on chamber {1} — another click. They steady the gun and pull it again.</PPTE2_RouletteExtraClickMsg>
+  <PPTE2_RouletteExtraShotMsg>{0} takes an extra shot — chamber {1} is live!</PPTE2_RouletteExtraShotMsg>
+  <PPTE2_RouletteCancelUnreachable>{0} and {1} did not take their seats at the roulette table in time; the match was cancelled.</PPTE2_RouletteCancelUnreachable>
 
 </LanguageData>

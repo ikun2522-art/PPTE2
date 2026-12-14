@@ -112,6 +112,8 @@ namespace PrisonersPayToEat2
                 _data.robberySetting, v => _data.robberySetting = v);
             DrawSocialFeatureRow(list, inRect, "PPTE2_FeatureBegging".Translate(),
                 _data.beggingSetting, v => _data.beggingSetting = v);
+            DrawSocialFeatureRow(list, inRect, "PPTE2_FeatureDrugPurchase".Translate(),
+                _data.drugPurchaseSetting, v => _data.drugPurchaseSetting = v);
 
             // 免付费：每项三态（跟随全局 / 免费 / 收费）
             list.Gap(6f);
@@ -211,6 +213,7 @@ namespace PrisonersPayToEat2
                 _data.loanSetting = PPTE2SocialSetting.Follow;
                 _data.robberySetting = PPTE2SocialSetting.Follow;
                 _data.beggingSetting = PPTE2SocialSetting.Follow;
+                _data.drugPurchaseSetting = PPTE2SocialSetting.Follow;
                 _data.childPaySetting = PPTE2SocialSetting.Follow;
                 _data.workSetting = PPTE2SocialSetting.Follow;
                 _data.foodFeeSetting = PPTE2SocialSetting.Follow;

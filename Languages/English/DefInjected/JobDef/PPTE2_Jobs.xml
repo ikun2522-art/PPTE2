@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PPTE2_RequestTickets.reportString>requesting meal tickets</PPTE2_RequestTickets.reportString>
+  <PPTE2_RouletteSeat.reportString>sitting at the roulette table</PPTE2_RouletteSeat.reportString>
+  <PPTE2_RouletteTurn.reportString>taking a roulette turn</PPTE2_RouletteTurn.reportString>
+  <PPTE2_RouletteAimBetrayal.reportString>aiming at another prisoner</PPTE2_RouletteAimBetrayal.reportString>
+  <PPTE2_WatchRoulette.reportString>watching Russian roulette</PPTE2_WatchRoulette.reportString>
+  <PPTE2_ArenaCircle.reportString>circling an opponent</PPTE2_ArenaCircle.reportString>
+  <PPTE2_ArenaExecution.reportString>executing a downed opponent</PPTE2_ArenaExecution.reportString>
+  <PPTE2_RedeemPrisoner.reportString>negotiating a prisoner redemption</PPTE2_RedeemPrisoner.reportString>
 </LanguageData>

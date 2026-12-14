@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
 
   <!-- 設定 -->
@@ -173,7 +173,7 @@
   <PPTE2_OrganSaleRejected>你拒絕了 {0} 的賣器官請求。</PPTE2_OrganSaleRejected>
   <PPTE2_OrganSaleNoLongerPossible>{0} 已無法進行該手術（器官已摘除或狀態改變），請求失效。</PPTE2_OrganSaleNoLongerPossible>
 
-  <!-- 內建囚犯勞工系統（v2.3+） -->
+  <!-- 內建囚犯勞工系統（+） -->
   <PPTE2_TabPrisonWork>囚犯工作</PPTE2_TabPrisonWork>
   <PPTE2_EnableBuiltinLabor>啟用內建囚犯勞工系統（未安裝 Prison Labor 時生效）</PPTE2_EnableBuiltinLabor>
   <PPTE2_BuiltinLaborDisabledByPL>已偵測到 Prison Labor：內建勞工系統已停用，囚犯工作分配由 Prison Labor 管理。飯票工資結算不受影響。</PPTE2_BuiltinLaborDisabledByPL>
@@ -204,7 +204,7 @@
   <PPTE2_WorkSettingsTitle>工作</PPTE2_WorkSettingsTitle>
   <PPTE2_FeatureWork>強制工作</PPTE2_FeatureWork>
 
-  <!-- v2.3.1: 派系索要 -->
+  <!-- : 派系索要 -->
   <PPTE2_TabRequest>派系索要</PPTE2_TabRequest>
   <PPTE2_EnableFactionRequest>啟用派系索要（通訊台）</PPTE2_EnableFactionRequest>
   <PPTE2_EnableCellAutoRequest>牢房內沒錢的囚犯自動向派系索要</PPTE2_EnableCellAutoRequest>
@@ -231,7 +231,7 @@
   <PPTE2_RequestSucceededLetter>派系送來了生活費</PPTE2_RequestSucceededLetter>
   <PPTE2_RequestSucceededText>{0}的所屬派系（{1}）答應了請求，空投來 {2} 白銀，{0}同時獲得 {3} {4}。</PPTE2_RequestSucceededText>
 
-  <!-- v2.3.1: 娛樂 -->
+  <!-- : 娛樂 -->
   <PPTE2_TabJoyHygiene>娛樂與衛生</PPTE2_TabJoyHygiene>
   <PPTE2_EnablePrisonerJoyNeed>啟用囚犯娛樂需求條</PPTE2_EnablePrisonerJoyNeed>
   <PPTE2_EnableJoyFees>囚犯使用娛樂建築收費</PPTE2_EnableJoyFees>
@@ -242,7 +242,7 @@
   <PPTE2_JoyOnCredit>{0} 娛樂時欠下 {1} {2}。</PPTE2_JoyOnCredit>
   <PPTE2_JoyBlocked>{0} 付不起娛樂費（需要 {1} {2}，只有 {3}），沒有去娛樂。</PPTE2_JoyBlocked>
 
-  <!-- v2.3.1: 衛生 -->
+  <!-- : 衛生 -->
   <PPTE2_EnableHygieneFees>啟用衛生費（上廁所/洗澡按水電消耗收費）</PPTE2_EnableHygieneFees>
   <PPTE2_WaterPricePerLiter>水費：每公升 {0} {1}</PPTE2_WaterPricePerLiter>
   <PPTE2_PowerPricePerWd>電費：每 Wd {0} {1}</PPTE2_PowerPricePerWd>
@@ -250,7 +250,7 @@
   <PPTE2_HygieneHint>僅在安裝衛生與溫控模組後生效：囚犯上廁所、洗澡按實際水電消耗繳納{0}。付不起的囚犯會被禁止使用——會一直憋尿直到憋不住，或忍著不洗；如果牢房活動區能夠到河流，仍可去河裡免費洗澡。衛生費不走賒帳。</PPTE2_HygieneHint>
   <PPTE2_HygieneBlocked>{0} 付不起衛生費（需要 {1} {2}，只有 {3}），只能忍著。</PPTE2_HygieneBlocked>
 
-  <!-- v2.3.1: 免付費 -->
+  <!-- : 免付費 -->
   <PPTE2_FeeExemptTitle>免付費</PPTE2_FeeExemptTitle>
   <PPTE2_FreeAllFood>吃任何食物免費</PPTE2_FreeAllFood>
   <PPTE2_FreeJoyAll>所有囚犯免娛樂費</PPTE2_FreeJoyAll>
@@ -261,11 +261,11 @@
   <PPTE2_FeeJoy>娛樂費</PPTE2_FeeJoy>
   <PPTE2_FeeHygiene>衛生費</PPTE2_FeeHygiene>
 
-  <!-- v2.4.4: 首次捕獲教學信 -->
+  <!-- : 首次捕獲教學信 -->
   <PPTE2_TutorialLabel>新囚犯：{0}經濟</PPTE2_TutorialLabel>
   <PPTE2_TutorialText>這名囚犯從此要為殖民地的食物付費——每頓飯都會從其{0}餘額中扣除，餘額不足時會挨餓（或在設定中允許賒帳）。\n\n{0}從哪來：讓囚犯工作賺取工資（內建勞工系統預設開啟，也可安裝 Prison Labor），或由你手動發放。囚犯還會主動請求賣出一顆腎/一葉肺來換取{0}。\n\n在哪管理：底部「囚犯」分頁總覽所有囚犯的餘額與工作；選中單個囚犯後點其「囚犯{0}」按鈕，可發放/扣除{0}、批准贖身等請求。餘額也會顯示在囚犯的健康頁。\n\n想把活留給囚犯做？在「建築規劃→區域」裡劃定「囚犯勞作區」，殖民者就不會在區域內工作。</PPTE2_TutorialText>
 
-  <!-- v2.4.4: 囚犯分頁經濟概覽條 -->
+  <!-- : 囚犯分頁經濟概覽條 -->
   <PPTE2_SummaryPrisoners>在押 {0} 人</PPTE2_SummaryPrisoners>
   <PPTE2_SummaryTickets>流通 {0} {1}</PPTE2_SummaryTickets>
   <PPTE2_SummaryCantAfford>{0} 人吃不起飯</PPTE2_SummaryCantAfford>
@@ -275,16 +275,16 @@
   <PPTE2_PendingOrgan>賣器官</PPTE2_PendingOrgan>
   <PPTE2_PendingLoan>借款</PPTE2_PendingLoan>
 
-  <!-- v2.4.4: 囚犯選單 / 警報 -->
+  <!-- : 囚犯選單 / 警報 -->
   <PPTE2_MenuPendingHeader>待處理請求</PPTE2_MenuPendingHeader>
   <PPTE2_AlertNoFoodAdvice>解決辦法：\n• 選中囚犯，用「囚犯{0}」按鈕手動發放一些{0}；\n• 確認囚犯的工作開關已開啟、有可達的工作點，讓其打工賺{0}；\n• 或在 MOD 設定中開啟「允許賒帳吃飯」，讓囚犯先欠著。</PPTE2_AlertNoFoodAdvice>
 
-  <!-- v2.4.4: 待批請求的信封標題 -->
+  <!-- : 待批請求的信封標題 -->
   <PPTE2_PlayerLoanRequestLetterLabel>囚犯借款請求</PPTE2_PlayerLoanRequestLetterLabel>
   <PPTE2_OrganSaleRequestLetterLabel>囚犯賣器官請求</PPTE2_OrganSaleRequestLetterLabel>
   <PPTE2_RansomRequestLetterLabel>囚犯贖身請求</PPTE2_RansomRequestLetterLabel>
 
-  <!-- v2.4.5: 模組連動設定 -->
+  <!-- : 模組連動設定 -->
   <PPTE2_ModCompatTitle>模組連動（安裝對應 MOD 後生效）</PPTE2_ModCompatTitle>
   <PPTE2_EnableGenevaCompat>連動 Geneva Checklist：戰犯清單登記（賣器官/強迫勞動/債務飢餓/監獄暴力）</PPTE2_EnableGenevaCompat>
   <PPTE2_EnableRimTalkCompat>連動 RimTalk：囚犯 AI 對話（吃不起飯/贖身/賣器官/乞討/借款/搶劫時開口）</PPTE2_EnableRimTalkCompat>
@@ -293,30 +293,30 @@
   <PPTE2_ModCompatHint>連動均為軟相容：未安裝對應 MOD 時自動停用，不影響其他功能。RimTalk 對話每次觸發都會消耗其 API 額度，已按事件類型逐囚犯冷卻節流。</PPTE2_ModCompatHint>
 
 
-  <!-- ===== v2.5.0 · Medical ===== -->
+  <!-- =====  · Medical ===== -->
 
-  <!-- ===== v2.5.0 醫療費（U1） ===== -->
+  <!-- =====  醫療費（U1） ===== -->
   <!-- {0}=病人名 {1}=費用 {2}=貨幣名 -->
   <PPTE2_MedicalFeeCharged>{0} 接受了治療，支付 {1} 張{2}。</PPTE2_MedicalFeeCharged>
   <!-- 慈善放行飄字：{0}=被免除的費用 {1}=貨幣名 -->
   <PPTE2_MedicalCharityMote>慈善免單 {0} {1}</PPTE2_MedicalCharityMote>
 
-  <!-- ===== v2.5.0 自動救濟（U5） ===== -->
+  <!-- =====  自動救濟（U5） ===== -->
   <!-- {0}=囚犯名 {1}=發放額 {2}=貨幣名 -->
   <PPTE2_AutoReliefGiven>自動救濟：{0} 的餘額見底，發放了 {1} 張{2}。</PPTE2_AutoReliefGiven>
 
-  <!-- ===== v2.5.0 · Fines ===== -->
+  <!-- =====  · Fines ===== -->
 
-  <!-- v2.5.0 罰款系統（U2）。參數：{0}=囚犯名 {1}=金額 {2}=飯票名稱（PPTEName.Ticket，玩家可自訂） -->
+  <!--  罰款系統（U2）。參數：{0}=囚犯名 {1}=金額 {2}=飯票名稱（PPTEName.Ticket，玩家可自訂） -->
   <PPTE2_FineEscapeMsg>{0} 參與越獄，被罰款 {1} {2}。</PPTE2_FineEscapeMsg>
   <PPTE2_FineAssaultMsg>{0} 襲擊殖民者，被罰款 {1} {2}。</PPTE2_FineAssaultMsg>
   <PPTE2_FineBerserkMsg>{0} 精神崩潰發狂，被罰款 {1} {2}。</PPTE2_FineBerserkMsg>
 
-  <!-- ===== v2.5.0 · Settings ===== -->
+  <!-- =====  · Settings ===== -->
 
-  <!-- ============ v2.5.0 設定視窗：第 8 分頁 + 短標籤 ============ -->
+  <!-- ============  設定視窗：第 8 分頁 + 短標籤 ============ -->
   <!-- 8 個分頁平分寬度，舊的長標籤鍵保留不用，這裡統一提供短文案 -->
-  <PPTE2_TabV250>v2.5</PPTE2_TabV250>
+  <PPTE2_TabManagement>監獄管理</PPTE2_TabManagement>
   <PPTE2_TabShort_General>綜合</PPTE2_TabShort_General>
   <PPTE2_TabShort_WorkWages>工資</PPTE2_TabShort_WorkWages>
   <PPTE2_TabShort_FoodPrices>食物</PPTE2_TabShort_FoodPrices>
@@ -326,87 +326,87 @@
   <PPTE2_TabShort_JoyHygiene>娛樂衛生</PPTE2_TabShort_JoyHygiene>
 
   <!-- 分區標題 -->
-  <PPTE2_V250_SecMedical>醫療費</PPTE2_V250_SecMedical>
-  <PPTE2_V250_SecFines>罰款與滿勤獎</PPTE2_V250_SecFines>
-  <PPTE2_V250_SecMealWage>伙食與工資</PPTE2_V250_SecMealWage>
-  <PPTE2_V250_SecRelief>自動救濟</PPTE2_V250_SecRelief>
-  <PPTE2_V250_SecUnderground>地下秩序（線人 / 獄霸）</PPTE2_V250_SecUnderground>
-  <PPTE2_V250_SecArena>鬥獸場</PPTE2_V250_SecArena>
+  <PPTE2_Management_SecMedical>醫療費</PPTE2_Management_SecMedical>
+  <PPTE2_Management_SecFines>罰款與滿勤獎</PPTE2_Management_SecFines>
+  <PPTE2_Management_SecMealWage>伙食與工資</PPTE2_Management_SecMealWage>
+  <PPTE2_Management_SecRelief>自動救濟</PPTE2_Management_SecRelief>
+  <PPTE2_Management_SecUnderground>地下秩序（線人 / 獄霸）</PPTE2_Management_SecUnderground>
+  <PPTE2_Management_SecArena>鬥獸場</PPTE2_Management_SecArena>
 
   <!-- 分區 1：醫療費（{0} = 飯票名 / 目前數值） -->
-  <PPTE2_V250_EnableMedicalFees>啟用醫療費</PPTE2_V250_EnableMedicalFees>
-  <PPTE2_V250_EnableMedicalFeesTip>囚犯被治療時收費：基礎服務費 + 藥品按市價折算{0}。付不起且賒帳關閉時免費（殖民地慈善）。預設：開。</PPTE2_V250_EnableMedicalFeesTip>
-  <PPTE2_V250_MedicalFeeMultiplier>醫療費倍率：{0} 倍</PPTE2_V250_MedicalFeeMultiplier>
-  <PPTE2_V250_MedicalFeeMultiplierTip>所有醫療費（服務費 + 藥品費）乘以此倍率。範圍 0~3，預設 1.0。</PPTE2_V250_MedicalFeeMultiplierTip>
-  <PPTE2_V250_MedicalTendFee>每次治療服務費（{0}）</PPTE2_V250_MedicalTendFee>
-  <PPTE2_V250_MedicalTendFeeTip>每次治療（tend）收取的基礎服務費，藥品費用另計。預設 1。0 = 只收藥品費。</PPTE2_V250_MedicalTendFeeTip>
-  <PPTE2_V250_FreeMedicalAll>全員免醫療費</PPTE2_V250_FreeMedicalAll>
-  <PPTE2_V250_FreeMedicalAllTip>勾選後所有囚犯治療免費。按囚犯單獨豁免在「配置囚犯」視窗設定。預設：關。</PPTE2_V250_FreeMedicalAllTip>
+  <PPTE2_Management_EnableMedicalFees>啟用醫療費</PPTE2_Management_EnableMedicalFees>
+  <PPTE2_Management_EnableMedicalFeesTip>囚犯被治療時收費：基礎服務費 + 藥品按市價折算{0}。付不起且賒帳關閉時免費（殖民地慈善）。預設：開。</PPTE2_Management_EnableMedicalFeesTip>
+  <PPTE2_Management_MedicalFeeMultiplier>醫療費倍率：{0} 倍</PPTE2_Management_MedicalFeeMultiplier>
+  <PPTE2_Management_MedicalFeeMultiplierTip>所有醫療費（服務費 + 藥品費）乘以此倍率。範圍 0~3，預設 1.0。</PPTE2_Management_MedicalFeeMultiplierTip>
+  <PPTE2_Management_MedicalTendFee>每次治療服務費（{0}）</PPTE2_Management_MedicalTendFee>
+  <PPTE2_Management_MedicalTendFeeTip>每次治療（tend）收取的基礎服務費，藥品費用另計。預設 1。0 = 只收藥品費。</PPTE2_Management_MedicalTendFeeTip>
+  <PPTE2_Management_FreeMedicalAll>全員免醫療費</PPTE2_Management_FreeMedicalAll>
+  <PPTE2_Management_FreeMedicalAllTip>勾選後所有囚犯治療免費。按囚犯單獨豁免在「配置囚犯」視窗設定。預設：關。</PPTE2_Management_FreeMedicalAllTip>
 
   <!-- 分區 2：罰款與滿勤獎（{0} = 飯票名） -->
-  <PPTE2_V250_EnableFines>啟用罰款</PPTE2_V250_EnableFines>
-  <PPTE2_V250_EnableFinesTip>囚犯越獄 / 襲擊殖民者 / 發狂時扣除{0}；餘額不足記為欠款。預設：開。</PPTE2_V250_EnableFinesTip>
-  <PPTE2_V250_FineEscapeAttempt>越獄罰款（{0}）</PPTE2_V250_FineEscapeAttempt>
-  <PPTE2_V250_FineEscapeAttemptTip>參與越獄（發起或響應）的罰款。預設 30。0 = 該項不罰。</PPTE2_V250_FineEscapeAttemptTip>
-  <PPTE2_V250_FineAssaultColonist>襲擊殖民者罰款（{0}）</PPTE2_V250_FineAssaultColonist>
-  <PPTE2_V250_FineAssaultColonistTip>主動攻擊殖民者或奴隸的罰款。預設 20。0 = 該項不罰。</PPTE2_V250_FineAssaultColonistTip>
-  <PPTE2_V250_FineBerserk>發狂罰款（{0}）</PPTE2_V250_FineBerserk>
-  <PPTE2_V250_FineBerserkTip>精神崩潰發狂的罰款。預設 10。0 = 該項不罰。</PPTE2_V250_FineBerserkTip>
-  <PPTE2_V250_EnableGoodBehaviorBonus>啟用滿勤獎</PPTE2_V250_EnableGoodBehaviorBonus>
-  <PPTE2_V250_EnableGoodBehaviorBonusTip>全天有工作收入且當天無罰單的囚犯，次日發放{0}獎勵。預設：開。</PPTE2_V250_EnableGoodBehaviorBonusTip>
-  <PPTE2_V250_GoodBehaviorBonusPerDay>滿勤獎金額（{0}/天）</PPTE2_V250_GoodBehaviorBonusPerDay>
-  <PPTE2_V250_GoodBehaviorBonusPerDayTip>每個符合條件的滿勤日發放的金額。預設 5。</PPTE2_V250_GoodBehaviorBonusPerDayTip>
+  <PPTE2_Management_EnableFines>啟用罰款</PPTE2_Management_EnableFines>
+  <PPTE2_Management_EnableFinesTip>囚犯越獄 / 襲擊殖民者 / 發狂時扣除{0}；餘額不足記為欠款。預設：開。</PPTE2_Management_EnableFinesTip>
+  <PPTE2_Management_FineEscapeAttempt>越獄罰款（{0}）</PPTE2_Management_FineEscapeAttempt>
+  <PPTE2_Management_FineEscapeAttemptTip>參與越獄（發起或響應）的罰款。預設 30。0 = 該項不罰。</PPTE2_Management_FineEscapeAttemptTip>
+  <PPTE2_Management_FineAssaultColonist>襲擊殖民者罰款（{0}）</PPTE2_Management_FineAssaultColonist>
+  <PPTE2_Management_FineAssaultColonistTip>主動攻擊殖民者或奴隸的罰款。預設 20。0 = 該項不罰。</PPTE2_Management_FineAssaultColonistTip>
+  <PPTE2_Management_FineBerserk>發狂罰款（{0}）</PPTE2_Management_FineBerserk>
+  <PPTE2_Management_FineBerserkTip>精神崩潰發狂的罰款。預設 10。0 = 該項不罰。</PPTE2_Management_FineBerserkTip>
+  <PPTE2_Management_EnableGoodBehaviorBonus>啟用滿勤獎</PPTE2_Management_EnableGoodBehaviorBonus>
+  <PPTE2_Management_EnableGoodBehaviorBonusTip>全天有工作收入且當天無罰單的囚犯，次日發放{0}獎勵。預設：開。</PPTE2_Management_EnableGoodBehaviorBonusTip>
+  <PPTE2_Management_GoodBehaviorBonusPerDay>滿勤獎金額（{0}/天）</PPTE2_Management_GoodBehaviorBonusPerDay>
+  <PPTE2_Management_GoodBehaviorBonusPerDayTip>每個符合條件的滿勤日發放的金額。預設 5。</PPTE2_Management_GoodBehaviorBonusPerDayTip>
 
   <!-- 分區 3：伙食與工資（標籤 {0} = 飯票名或百分比） -->
-  <PPTE2_V250_DefaultMealMaxPrice>預設單餐價格上限（{0}）</PPTE2_V250_DefaultMealMaxPrice>
-  <PPTE2_V250_DefaultMealMaxPriceTip>囚犯單餐最多花費的{0}，超過則改選更便宜的食物。0 = 不限。個人覆蓋在「配置囚犯」視窗設定。預設 0。</PPTE2_V250_DefaultMealMaxPriceTip>
-  <PPTE2_V250_SkillWageBonus>技能工資加成：每級 {0}%</PPTE2_V250_SkillWageBonus>
-  <PPTE2_V250_SkillWageBonusTip>囚犯打工工資按其工作相關技能等級加成。範圍 0~20%/級，0 = 關閉。預設 5%/級。</PPTE2_V250_SkillWageBonusTip>
+  <PPTE2_Management_DefaultMealMaxPrice>預設單餐價格上限（{0}）</PPTE2_Management_DefaultMealMaxPrice>
+  <PPTE2_Management_DefaultMealMaxPriceTip>囚犯單餐最多花費的{0}，超過則改選更便宜的食物。0 = 不限。個人覆蓋在「配置囚犯」視窗設定。預設 0。</PPTE2_Management_DefaultMealMaxPriceTip>
+  <PPTE2_Management_SkillWageBonus>技能工資加成：每級 {0}%</PPTE2_Management_SkillWageBonus>
+  <PPTE2_Management_SkillWageBonusTip>囚犯打工工資按其工作相關技能等級加成。範圍 0~20%/級，0 = 關閉。預設 5%/級。</PPTE2_Management_SkillWageBonusTip>
 
   <!-- 分區 4：自動救濟（{0} = 飯票名 / 天數） -->
-  <PPTE2_V250_EnableAutoRelief>啟用自動救濟（自動發放{0}）</PPTE2_V250_EnableAutoRelief>
-  <PPTE2_V250_EnableAutoReliefTip>餘額低於門檻的囚犯自動發放救濟{0}。預設：關（自動發錢應由玩家主動選擇）。</PPTE2_V250_EnableAutoReliefTip>
-  <PPTE2_V250_AutoReliefThreshold>救濟觸發餘額（{0}）</PPTE2_V250_AutoReliefThreshold>
-  <PPTE2_V250_AutoReliefThresholdTip>囚犯餘額低於此值時觸發救濟。預設 3。</PPTE2_V250_AutoReliefThresholdTip>
-  <PPTE2_V250_AutoReliefAmount>每次救濟金額（{0}）</PPTE2_V250_AutoReliefAmount>
-  <PPTE2_V250_AutoReliefAmountTip>每次發放的{0}數量。預設 5。</PPTE2_V250_AutoReliefAmountTip>
-  <PPTE2_V250_AutoReliefCooldown>救濟冷卻：{0} 天</PPTE2_V250_AutoReliefCooldown>
-  <PPTE2_V250_AutoReliefCooldownTip>同一囚犯兩次救濟的最小間隔。範圍 0.5~5 天，預設 1 天。</PPTE2_V250_AutoReliefCooldownTip>
+  <PPTE2_Management_EnableAutoRelief>啟用自動救濟（自動發放{0}）</PPTE2_Management_EnableAutoRelief>
+  <PPTE2_Management_EnableAutoReliefTip>餘額低於門檻的囚犯自動發放救濟{0}。預設：關（自動發錢應由玩家主動選擇）。</PPTE2_Management_EnableAutoReliefTip>
+  <PPTE2_Management_AutoReliefThreshold>救濟觸發餘額（{0}）</PPTE2_Management_AutoReliefThreshold>
+  <PPTE2_Management_AutoReliefThresholdTip>囚犯餘額低於此值時觸發救濟。預設 3。</PPTE2_Management_AutoReliefThresholdTip>
+  <PPTE2_Management_AutoReliefAmount>每次救濟金額（{0}）</PPTE2_Management_AutoReliefAmount>
+  <PPTE2_Management_AutoReliefAmountTip>每次發放的{0}數量。預設 5。</PPTE2_Management_AutoReliefAmountTip>
+  <PPTE2_Management_AutoReliefCooldown>救濟冷卻：{0} 天</PPTE2_Management_AutoReliefCooldown>
+  <PPTE2_Management_AutoReliefCooldownTip>同一囚犯兩次救濟的最小間隔。範圍 0.5~5 天，預設 1 天。</PPTE2_Management_AutoReliefCooldownTip>
 
   <!-- 分區 5：地下秩序（{0} = 飯票名 / 百分比） -->
-  <PPTE2_V250_EnableInformants>啟用線人（二五仔）</PPTE2_V250_EnableInformants>
-  <PPTE2_V250_EnableInformantsTip>可花{0}策反囚犯當線人，定期匯報越獄 / 騷亂等陰謀。預設：開。</PPTE2_V250_EnableInformantsTip>
-  <PPTE2_V250_InformantRecruitCost>策反花費（{0}）</PPTE2_V250_InformantRecruitCost>
-  <PPTE2_V250_InformantRecruitCostTip>策反一名線人的花費（直接發給該囚犯）。預設 50。</PPTE2_V250_InformantRecruitCostTip>
-  <PPTE2_V250_InformantExposeChance>線人暴露機率：每天 {0}%</PPTE2_V250_InformantExposeChance>
-  <PPTE2_V250_InformantExposeChanceTip>線人每天被發現的機率；暴露後線人失效並可能被圍毆。範圍 0~20%/天，預設 4%/天。</PPTE2_V250_InformantExposeChanceTip>
-  <PPTE2_V250_EnablePrisonBoss>啟用獄霸</PPTE2_V250_EnablePrisonBoss>
-  <PPTE2_V250_EnablePrisonBossTip>囚犯夠多時會自然產生獄霸，向其他囚犯收保護費。預設：開。</PPTE2_V250_EnablePrisonBossTip>
-  <PPTE2_V250_BossMinPrisoners>獄霸產生人數門檻</PPTE2_V250_BossMinPrisoners>
-  <PPTE2_V250_BossMinPrisonersTip>同一張地圖上的成年囚犯達到此數才會產生獄霸。範圍 2~20，預設 4。</PPTE2_V250_BossMinPrisonersTip>
-  <PPTE2_V250_ProtectionFeePerDay>保護費（{0}/天）</PPTE2_V250_ProtectionFeePerDay>
-  <PPTE2_V250_ProtectionFeePerDayTip>每個囚犯每天交給獄霸的{0}。預設 3。</PPTE2_V250_ProtectionFeePerDayTip>
-  <PPTE2_V250_BossEmergeDelay>新獄霸上位延遲：{0} 天</PPTE2_V250_BossEmergeDelay>
-  <PPTE2_V250_BossEmergeDelayTip>舊獄霸消失後，新獄霸上位的等待時間。範圍 0~5 天，預設 1 天。</PPTE2_V250_BossEmergeDelayTip>
+  <PPTE2_Management_EnableInformants>啟用線人（二五仔）</PPTE2_Management_EnableInformants>
+  <PPTE2_Management_EnableInformantsTip>可花{0}策反囚犯當線人，定期匯報越獄 / 騷亂等陰謀。預設：開。</PPTE2_Management_EnableInformantsTip>
+  <PPTE2_Management_InformantRecruitCost>策反花費（{0}）</PPTE2_Management_InformantRecruitCost>
+  <PPTE2_Management_InformantRecruitCostTip>策反一名線人的花費（直接發給該囚犯）。預設 50。</PPTE2_Management_InformantRecruitCostTip>
+  <PPTE2_Management_InformantExposeChance>線人暴露機率：每天 {0}%</PPTE2_Management_InformantExposeChance>
+  <PPTE2_Management_InformantExposeChanceTip>線人每天被發現的機率；暴露後線人失效並可能被圍毆。範圍 0~20%/天，預設 4%/天。</PPTE2_Management_InformantExposeChanceTip>
+  <PPTE2_Management_EnablePrisonBoss>啟用獄霸</PPTE2_Management_EnablePrisonBoss>
+  <PPTE2_Management_EnablePrisonBossTip>囚犯夠多時會自然產生獄霸，向其他囚犯收保護費。預設：開。</PPTE2_Management_EnablePrisonBossTip>
+  <PPTE2_Management_BossMinPrisoners>獄霸產生人數門檻</PPTE2_Management_BossMinPrisoners>
+  <PPTE2_Management_BossMinPrisonersTip>同一張地圖上的成年囚犯達到此數才會產生獄霸。範圍 2~20，預設 4。</PPTE2_Management_BossMinPrisonersTip>
+  <PPTE2_Management_ProtectionFeePerDay>保護費（{0}/天）</PPTE2_Management_ProtectionFeePerDay>
+  <PPTE2_Management_ProtectionFeePerDayTip>每個囚犯每天交給獄霸的{0}。預設 3。</PPTE2_Management_ProtectionFeePerDayTip>
+  <PPTE2_Management_BossEmergeDelay>新獄霸上位延遲：{0} 天</PPTE2_Management_BossEmergeDelay>
+  <PPTE2_Management_BossEmergeDelayTip>舊獄霸消失後，新獄霸上位的等待時間。範圍 0~5 天，預設 1 天。</PPTE2_Management_BossEmergeDelayTip>
 
   <!-- 分區 6：鬥獸場（{0} = 飯票名 / 小時數） -->
-  <PPTE2_V250_EnableArena>啟用鬥獸場</PPTE2_V250_EnableArena>
-  <PPTE2_V250_EnableArenaTip>定期舉辦囚犯角鬥，勝者贏得{0}獎池。預設：開。</PPTE2_V250_EnableArenaTip>
-  <PPTE2_V250_ArenaPurseTickets>勝者額外獎勵（{0}）</PPTE2_V250_ArenaPurseTickets>
-  <PPTE2_V250_ArenaPurseTicketsTip>勝者額外獲得的飯票。預設 0 = 純掠奪制：贏家通吃輸家全部餘額，不增發飯票。</PPTE2_V250_ArenaPurseTicketsTip>
-  <PPTE2_V250_ArenaCooldownHours>參賽間隔：{0} 小時</PPTE2_V250_ArenaCooldownHours>
-  <PPTE2_V250_ArenaCooldownHoursTip>同一囚犯兩次參賽的最小間隔（整數小時）。範圍 0~48，預設 12。</PPTE2_V250_ArenaCooldownHoursTip>
+  <PPTE2_Management_EnableArena>啟用鬥獸場</PPTE2_Management_EnableArena>
+  <PPTE2_Management_EnableArenaTip>定期舉辦囚犯角鬥，勝者贏得{0}獎池。預設：開。</PPTE2_Management_EnableArenaTip>
+  <PPTE2_Management_ArenaPurseTickets>勝者額外獎勵（{0}）</PPTE2_Management_ArenaPurseTickets>
+  <PPTE2_Management_ArenaPurseTicketsTip>勝者額外獲得的飯票。預設 0 = 純掠奪制：贏家通吃輸家全部餘額，不增發飯票。</PPTE2_Management_ArenaPurseTicketsTip>
+  <PPTE2_Management_ArenaCooldownHours>參賽間隔：{0} 小時</PPTE2_Management_ArenaCooldownHours>
+  <PPTE2_Management_ArenaCooldownHoursTip>同一囚犯兩次參賽的最小間隔（整數小時）。範圍 0~48，預設 12。</PPTE2_Management_ArenaCooldownHoursTip>
 
-  <!-- ===== v2.5.0 · UI ===== -->
+  <!-- =====  · UI ===== -->
 
-  <!-- v2.5.0：配置囚犯窗口新增區 -->
+  <!-- ：配置囚犯窗口新增區 -->
   <PPTE2_FeeMedical>醫療費</PPTE2_FeeMedical>
   <PPTE2_MealMaxPriceTitle>伙食標準</PPTE2_MealMaxPriceTitle>
   <PPTE2_MealMaxPriceOverrideLabel>單餐{0}上限（0/留空 = 跟隨全局）</PPTE2_MealMaxPriceOverrideLabel>
   <PPTE2_MealMaxPriceEffective>當前生效上限：{0}</PPTE2_MealMaxPriceEffective>
   <PPTE2_MealMaxPriceUnlimited>不限</PPTE2_MealMaxPriceUnlimited>
 
-  <!-- v2.5.0：收支流水（配置窗口唯讀區 + 總覽表流水列 tooltip 共用） -->
+  <!-- ：收支流水（配置窗口唯讀區 + 總覽表流水列 tooltip 共用） -->
   <PPTE2_LedgerTitle>收支流水</PPTE2_LedgerTitle>
   <PPTE2_LedgerEarned>累計進賬：{0} {1}</PPTE2_LedgerEarned>
   <PPTE2_LedgerSpent>累計支出：{0} {1}</PPTE2_LedgerSpent>
@@ -414,7 +414,7 @@
   <PPTE2_LedgerCellEarn>收{0}</PPTE2_LedgerCellEarn>
   <PPTE2_LedgerCellSpend>支{0}</PPTE2_LedgerCellSpend>
 
-  <!-- v2.5.0：批量操作 -->
+  <!-- ：批量操作 -->
   <PPTE2_BatchActions>批量操作</PPTE2_BatchActions>
   <PPTE2_BatchSelectAll>全選</PPTE2_BatchSelectAll>
   <PPTE2_BatchSelectNone>全不選</PPTE2_BatchSelectNone>
@@ -433,9 +433,9 @@
   <PPTE2_BatchFoodMulDone>已將 {0} 名囚犯的個人食物倍率設為 {1}。</PPTE2_BatchFoodMulDone>
   <PPTE2_BatchWageMulDone>已將 {0} 名囚犯的個人工資倍率設為 {1}。</PPTE2_BatchWageMulDone>
 
-  <!-- ===== v2.5.0 · Underworld ===== -->
+  <!-- =====  · Underworld ===== -->
 
-  <!-- ===== v2.5.0 F0 二五仔（線人）/ F1 獄霸 ===== -->
+  <!-- =====  F0 二五仔（線人）/ F1 獄霸 ===== -->
 
   <!-- 策反按鈕與確認 -->
   <PPTE2_RecruitInformant>策反為線人（{0} {1}）</PPTE2_RecruitInformant>
@@ -474,7 +474,7 @@
   <PPTE2_ColEscapeRiskCannot>無</PPTE2_ColEscapeRiskCannot>
   <PPTE2_ColDebtWebTip>該囚犯的借貸關係（資料來源：線人）。欠 = 欠別人的{0}；放 = 別人欠他的{0}。</PPTE2_ColDebtWebTip>
 
-  <!-- ===== v2.5.0 · Arena ===== -->
+  <!-- =====  · Arena ===== -->
 
   <!-- 右鍵選單與目標選擇 -->
   <PPTE2_ArenaOption>組織鬥獸…</PPTE2_ArenaOption>
@@ -512,7 +512,8 @@
   <PPTE2_ArenaSpareThem>放過他們</PPTE2_ArenaSpareThem>
   <PPTE2_ArenaExecuteWhoTitle>處死誰</PPTE2_ArenaExecuteWhoTitle>
   <PPTE2_ArenaExecuteWhoText>選擇要處死的囚犯（關閉本視窗 = 誰都不殺）。</PPTE2_ArenaExecuteWhoText>
-  <PPTE2_ArenaExecutedMsg>{0} 已被處決。</PPTE2_ArenaExecutedMsg>
+  <PPTE2_ArenaExecutedMsg>你下令處決 {0}，典獄長會執行。</PPTE2_ArenaExecutedMsg>
+  <PPTE2_RouletteBetrayalExecutedMsg>你下令處決違規開槍的 {0}，典獄長會執行。</PPTE2_RouletteBetrayalExecutedMsg>
 
   <!-- 抗拒死鬥（關係好） -->
   <PPTE2_ArenaRefuseKillTitle>囚犯抗拒死鬥</PPTE2_ArenaRefuseKillTitle>
@@ -525,10 +526,57 @@
   <PPTE2_ArenaLetItGo>隨他去</PPTE2_ArenaLetItGo>
 
 
-  <!-- ===== v2.5.0 · Arena 鬥獸點補充 ===== -->
+  <!-- =====  · Arena 鬥獸點補充 ===== -->
   <PPTE2_ArenaNA_NoSpot>需要先建造鬥獸點（建築規劃 → 雜項）</PPTE2_ArenaNA_NoSpot>
   <PPTE2_ArenaUnreachableMsg>囚犯無法到達鬥獸點（門鎖著或不在活動區內），無法組織比賽。</PPTE2_ArenaUnreachableMsg>
   <PPTE2_ArenaAssemblingMsg>{0} 與 {1} 正在走向鬥獸點……</PPTE2_ArenaAssemblingMsg>
   <PPTE2_ArenaAssembleFailMsg>{0} 與 {1} 沒能在時限內到達鬥獸點，比賽取消。</PPTE2_ArenaAssembleFailMsg>
+
+  <!-- v2.5.1 鬥獸/輪盤 GUI 與動畫事件 -->
+  <PPTE2_PairSetupFighterA>參賽者 A</PPTE2_PairSetupFighterA>
+  <PPTE2_PairSetupFighterB>參賽者 B</PPTE2_PairSetupFighterB>
+  <PPTE2_PairSetupPool>未參加</PPTE2_PairSetupPool>
+  <PPTE2_PairSetupCandidates>可參加的囚犯</PPTE2_PairSetupCandidates>
+  <PPTE2_PairSetupStart>開始</PPTE2_PairSetupStart>
+  <PPTE2_PairSetupCancel>取消</PPTE2_PairSetupCancel>
+  <PPTE2_PairSetupNoCandidates>沒有符合條件的囚犯</PPTE2_PairSetupNoCandidates>
+  <PPTE2_PairSetupMelee>近戰 {0}</PPTE2_PairSetupMelee>
+  <PPTE2_PairSetupTicketLine>{0} {1}</PPTE2_PairSetupTicketLine>
+  <PPTE2_PairSetupNeedA>請選擇參賽者 A</PPTE2_PairSetupNeedA>
+  <PPTE2_PairSetupNeedB>請選擇參賽者 B</PPTE2_PairSetupNeedB>
+  <PPTE2_PairSetupSamePawn>不能選同一名囚犯</PPTE2_PairSetupSamePawn>
+  <PPTE2_PairSetupEmptyRole>點擊左側囚犯分配</PPTE2_PairSetupEmptyRole>
+  <PPTE2_PairSetupAssignHint>點擊分配；右鍵移除。</PPTE2_PairSetupAssignHint>
+  <PPTE2_PairSetupRemove>移除</PPTE2_PairSetupRemove>
+  <PPTE2_PairSetupRules>規則</PPTE2_PairSetupRules>
+  <PPTE2_ArenaPanelTitle>組織鬥獸</PPTE2_ArenaPanelTitle>
+  <PPTE2_ArenaPanelHint>選擇兩名囚犯和賽制。兩人到鬥獸點到齊後開打，附近夠得著的囚犯會來圍觀。</PPTE2_ArenaPanelHint>
+  <PPTE2_ArenaPanelMode>賽制</PPTE2_ArenaPanelMode>
+  <PPTE2_ArenaPanelDeathHint>死鬥：打到一方死亡。倒地的敗者會被勝者處決，勝者掠奪敗者的全部飯票。</PPTE2_ArenaPanelDeathHint>
+  <PPTE2_ArenaPanelSparHint>點到為止：一方倒地即停，勝者掠奪敗者的全部飯票。</PPTE2_ArenaPanelSparHint>
+  <PPTE2_ArenaPanelMatchup>對陣：{0} vs {1}</PPTE2_ArenaPanelMatchup>
+  <PPTE2_ArenaPanelRules>勝者掠奪敗者的全部飯票。死鬥會處決倒地的敗者；雙方關係好時可能抗命。</PPTE2_ArenaPanelRules>
+  <PPTE2_ArenaRemoveSpot>移除鬥獸點</PPTE2_ArenaRemoveSpot>
+  <PPTE2_ArenaSpotRemoved>鬥獸點已移除。</PPTE2_ArenaSpotRemoved>
+  <PPTE2_ArenaCannotStart>鬥獸無法開始，請檢查鬥獸點、參賽者狀態和是否已有比賽。</PPTE2_ArenaCannotStart>
+  <PPTE2_RouletteNeedGun>賭桌裡沒有左輪手槍（建造賭桌時會自帶一把）</PPTE2_RouletteNeedGun>
+  <PPTE2_RouletteNeedSeats>賭桌兩側需要各放一把沒人坐的凳子或椅子</PPTE2_RouletteNeedSeats>
+  <PPTE2_RoulettePanelTitle>輪盤賭</PPTE2_RoulettePanelTitle>
+  <PPTE2_RoulettePanelHint>選兩名囚犯坐到賭桌兩端。桌面上的左輪由當前回合的人拿起來對自己扣扳機；兩人輪流，直到實彈響起。</PPTE2_RoulettePanelHint>
+  <PPTE2_RoulettePanelBullets>裝彈數：{0} / 6</PPTE2_RoulettePanelBullets>
+  <PPTE2_RoulettePanelRisk>{0} 發實彈、{1} 個空倉。實彈會當場打死開槍的囚犯。</PPTE2_RoulettePanelRisk>
+  <PPTE2_RoulettePanelTableHint>賭桌兩側要各有一把空凳子。附近愛賭的囚犯會自行圍觀和下注；桌子被拆或槍被毀會中止比賽。</PPTE2_RoulettePanelTableHint>
+  <PPTE2_RoulettePanelRules>實彈會當場打死開槍者，空槍換人。反戈、遲疑、補槍都是小概率事件；反戈空槍後會演變成原版社交鬥毆。</PPTE2_RoulettePanelRules>
+  <PPTE2_RouletteHesitateMote>猶豫了…</PPTE2_RouletteHesitateMote>
+  <PPTE2_RouletteReloadMsg>六個彈倉都打空了，重新裝填 {0} 發實彈，繼續。</PPTE2_RouletteReloadMsg>
+  <PPTE2_RouletteExtraClickMsg>{0} 扣動第 {1} 倉，還是空槍——他對著自己又補了一下。</PPTE2_RouletteExtraClickMsg>
+  <PPTE2_RouletteExtraShotMsg>{0} 補了一槍，第 {1} 倉是實彈！</PPTE2_RouletteExtraShotMsg>
+  <PPTE2_RouletteCancelUnreachable>{0} 與 {1} 沒能在時限內坐到賭桌兩側，輪盤賭取消。</PPTE2_RouletteCancelUnreachable>
+  <PPTE2_RouletteBrawlDisarmedMsg>{1} 打落了 {0} 手裡的槍，兩人隨即扭打起來。</PPTE2_RouletteBrawlDisarmedMsg>
+  <PPTE2_RouletteBrawlSeizedClickMsg>{1} 奪過槍扣下扳機，卻是空槍；兩人隨即扭打起來。</PPTE2_RouletteBrawlSeizedClickMsg>
+  <PPTE2_RouletteBrawlResultMsg>{0} 把 {1} 打倒在地。</PPTE2_RouletteBrawlResultMsg>
+  <PPTE2_RouletteBrawlKillMsg>{0} 把 {1} 打死了。</PPTE2_RouletteBrawlKillMsg>
+  <PPTE2_RouletteBrawlDrawMsg>{0} 和 {1} 扭打成一團，最後都倒下了。</PPTE2_RouletteBrawlDrawMsg>
+  <PPTE2_RouletteBrawlTimeoutMsg>鬥毆遲遲沒有結果。</PPTE2_RouletteBrawlTimeoutMsg>
 
 </LanguageData>

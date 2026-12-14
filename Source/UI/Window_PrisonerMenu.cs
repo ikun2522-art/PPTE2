@@ -77,7 +77,8 @@ namespace PrisonersPayToEat2
             y += 6f;
 
             // ===== 待批请求（金色高亮置顶；没有则不占位） =====
-            bool hasPending = d.ransomRequested || d.organSaleRequested || d.playerLoanRequested;
+            bool hasPending = d.ransomRequested || d.organSaleRequested || d.playerLoanRequested
+                              || d.fleshSaleRequested || d.implantSaleRequested;
             if (hasPending)
             {
                 GUI.color = new Color(1f, 0.85f, 0.45f);
@@ -100,6 +101,22 @@ namespace PrisonersPayToEat2
                         "PPTE2_OrganSaleApprove".Translate(), "PPTE2_OrganSaleReject".Translate(),
                         () => mgr.TryApproveOrganSale(_prisoner),
                         () => mgr.RejectOrganSale(_prisoner));
+
+                if (d.fleshSaleRequested)
+                    DrawPendingRow(ref y, x, w,
+                        "PPTE2_FleshSaleRequestPending".Translate(_prisoner.LabelShortCap,
+                            BodySaleHelper.FleshPartLabel(mgr.FleshSaleRequestPart(_prisoner)), PPTEName.Ticket),
+                        "PPTE2_FleshSaleApprove".Translate(), "PPTE2_FleshSaleReject".Translate(),
+                        () => mgr.TryApproveFleshSale(_prisoner),
+                        () => mgr.RejectBodySale(_prisoner));
+
+                if (d.implantSaleRequested)
+                    DrawPendingRow(ref y, x, w,
+                        "PPTE2_ImplantSaleRequestPending".Translate(_prisoner.LabelShortCap,
+                            BodySaleHelper.ImplantLabel(_prisoner), PPTEName.Ticket),
+                        "PPTE2_ImplantSaleApprove".Translate(), "PPTE2_ImplantSaleReject".Translate(),
+                        () => mgr.TryApproveImplantSale(_prisoner),
+                        () => mgr.RejectBodySale(_prisoner));
 
                 if (d.playerLoanRequested)
                     DrawPendingRow(ref y, x, w,

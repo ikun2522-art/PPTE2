@@ -113,7 +113,7 @@ namespace PrisonersPayToEat2
         // 在"食物价格"页勾选）。例如加入 Corpse_Human 即"吃尸体免费"。
         public List<string> freeFoodItems = new List<string>();
 
-        // ============ v2.5.0 医疗费 ============
+        // ============ 医疗费 ============
         // 囚犯被治疗要付饭票：基础服务费 + 药品按市场价折饭票。付不起且赊账关闭时免费（ colony 慈善），
         // 赊账开启时记欠款。三态免付费与食物/娱乐/卫生一致（配置囚犯窗口）。
         public bool enableMedicalFees = true;
@@ -121,7 +121,7 @@ namespace PrisonersPayToEat2
         public float medicalTendFee = 1.0f;             // 每次治疗基础服务费（药品费用另计）
         public bool freeMedicalAll = false;             // 所有囚犯免医疗费
 
-        // ============ v2.5.0 罚款与满勤奖 ============
+        // ============ 罚款与满勤奖 ============
         public bool enableFines = true;
         public float fineEscapeAttempt = 30f;           // 参与越狱（发起/响应越狱）
         public float fineAssaultColonist = 20f;         // 主动攻击殖民者/奴隶
@@ -129,33 +129,56 @@ namespace PrisonersPayToEat2
         public bool enableGoodBehaviorBonus = true;
         public float goodBehaviorBonusPerDay = 5f;      // 全天有工作收入且无罚单
 
-        // ============ v2.5.0 伙食标准 ============
+        // ============ 伙食标准 ============
         public float defaultMealMaxPrice = 0f;          // 单餐饭票上限（0 = 不限；个人覆盖在配置囚犯窗口）
 
-        // ============ v2.5.0 技能工资 ============
+        // ============ 技能工资 ============
         public float skillWageBonusPerLevel = 0.05f;    // 每级相关技能的工资加成（0 = 关闭）
 
-        // ============ v2.5.0 自动救济 ============
+        // ============ 自动救济 ============
         public bool enableAutoRelief = false;           // 默认关：自动发钱应是玩家主动选择
         public float autoReliefThreshold = 3f;          // 余额低于此值触发
         public float autoReliefAmount = 5f;             // 每次发放
         public float autoReliefCooldownDays = 1f;       // 同一囚犯救济间隔
 
-        // ============ v2.5.0 二五仔（线人） ============
+        // ============ 二五仔（线人） ============
         public bool enableInformants = true;
         public float informantRecruitCost = 50f;        // 策反花费（直接发给该囚犯的饭票）
         public float informantExposeChancePerDay = 0.04f; // 每天暴露概率（暴露后线人失效并可能被围殴）
 
-        // ============ v2.5.0 狱霸 ============
+        // ============ 狱霸 ============
         public bool enablePrisonBoss = true;
         public int bossMinPrisoners = 4;                // 同图成年囚犯达到此数才会产生狱霸
         public float protectionFeePerDay = 3f;          // 保护费（每天，交给狱霸）
         public float bossEmergeDelayDays = 1f;          // 旧狱霸消失后新狱霸上位延迟
 
-        // ============ v2.5.0 斗兽场 ============
+        // ============ 斗兽场 ============
         public bool enableArena = true;
         public float arenaPurseTickets = 0f;            // 胜者额外奖励（默认 0 = 纯掠夺制：赢家通吃输家全部余额）
         public float arenaCooldownHours = 12f;          // 同一囚犯参赛间隔
+
+        // ============ 成瘾品 / 轮盘赌 / 派系赎回 ============
+        public bool enableDrugPurchases = true;
+        public float drugPriceMultiplier = 1f;
+        public float drugPurchaseCooldownDays = 1f;
+        public float drugPurchaseChance = 0.5f;
+        public List<string> disabledDrugDefs = new List<string> { "Luciferium" };
+        public float organSaleTriggerBalance = 10f;
+        public bool enableRoulette = true;
+        public float roulettePursePerBullet = 20f;
+        public float rouletteCooldownHours = 12f;
+        public float rouletteBetReserve = 10f;
+        public float rouletteMaxBetFraction = 0.25f;
+        public bool enableFactionRedemption = true;
+        public float redemptionSilverMinFactor = 0.5f;
+        public float redemptionSilverMaxFactor = 1.5f;
+        public float redemptionBaseChance = 0.65f;
+        public float redemptionChancePerSocial = 0.02f;
+        public float redemptionChancePerGoodwill = 0.002f;
+        public float redemptionAmountPenalty = 0.35f;
+        public float redemptionCooldownDays = 2f;
+        private HashSet<string> _disabledDrugSet;
+        public HashSet<string> DisabledDrugSet => _disabledDrugSet ?? (_disabledDrugSet = new HashSet<string>(disabledDrugDefs));
 
         // ============ 热路径查找缓存（List → HashSet，O(n) 字符串扫描 → O(1) 查找） ============
         // 这三个 List 出现在工作扫描内层循环 / 食物搜索 / 工资 ticker 等高频路径上。
@@ -177,6 +200,7 @@ namespace PrisonersPayToEat2
             _freeFoodSet = null;
             _pieceRateSet = null;
             _allowedWorkSet = null;
+            _disabledDrugSet = null;
         }
 
         public override void ExposeData()
@@ -259,7 +283,7 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref enableTortureFearIntegration, "enableTortureFearIntegration", true);
             Scribe_Collections.Look(ref freeFoodItems, "freeFoodItems", LookMode.Value);
             if (freeFoodItems == null) freeFoodItems = new List<string>();
-            // v2.5.0
+            // 经济管理
             Scribe_Values.Look(ref enableMedicalFees, "enableMedicalFees", true);
             Scribe_Values.Look(ref medicalFeeMultiplier, "medicalFeeMultiplier", 1.0f);
             Scribe_Values.Look(ref medicalTendFee, "medicalTendFee", 1.0f);
@@ -286,6 +310,27 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref enableArena, "enableArena", true);
             Scribe_Values.Look(ref arenaPurseTickets, "arenaPurseTickets", 0f);
             Scribe_Values.Look(ref arenaCooldownHours, "arenaCooldownHours", 12f);
+            // 成瘾品 / 轮盘赌 / 派系赎回
+            Scribe_Values.Look(ref enableDrugPurchases, "enableDrugPurchases", true);
+            Scribe_Values.Look(ref drugPriceMultiplier, "drugPriceMultiplier", 1f);
+            Scribe_Values.Look(ref drugPurchaseCooldownDays, "drugPurchaseCooldownDays", 1f);
+            Scribe_Values.Look(ref drugPurchaseChance, "drugPurchaseChance", 0.5f);
+            Scribe_Collections.Look(ref disabledDrugDefs, "disabledDrugDefs", LookMode.Value);
+            if (disabledDrugDefs == null) disabledDrugDefs = new List<string> { "Luciferium" };
+            Scribe_Values.Look(ref organSaleTriggerBalance, "organSaleTriggerBalance", 10f);
+            Scribe_Values.Look(ref enableRoulette, "enableRoulette", true);
+            Scribe_Values.Look(ref roulettePursePerBullet, "roulettePursePerBullet", 20f);
+            Scribe_Values.Look(ref rouletteCooldownHours, "rouletteCooldownHours", 12f);
+            Scribe_Values.Look(ref rouletteBetReserve, "rouletteBetReserve", 10f);
+            Scribe_Values.Look(ref rouletteMaxBetFraction, "rouletteMaxBetFraction", 0.25f);
+            Scribe_Values.Look(ref enableFactionRedemption, "enableFactionRedemption", true);
+            Scribe_Values.Look(ref redemptionSilverMinFactor, "redemptionSilverMinFactor", 0.5f);
+            Scribe_Values.Look(ref redemptionSilverMaxFactor, "redemptionSilverMaxFactor", 1.5f);
+            Scribe_Values.Look(ref redemptionBaseChance, "redemptionBaseChance", 0.65f);
+            Scribe_Values.Look(ref redemptionChancePerSocial, "redemptionChancePerSocial", 0.02f);
+            Scribe_Values.Look(ref redemptionChancePerGoodwill, "redemptionChancePerGoodwill", 0.002f);
+            Scribe_Values.Look(ref redemptionAmountPenalty, "redemptionAmountPenalty", 0.35f);
+            Scribe_Values.Look(ref redemptionCooldownDays, "redemptionCooldownDays", 2f);
             // 读档后 List 内容已变，丢弃 HashSet 缓存（下次访问重建）
             InvalidateLookupCaches();
         }
@@ -299,12 +344,11 @@ namespace PrisonersPayToEat2
 
         // ================= Settings window: self-drawn tab bar + per-tab scrolling =================
 
-        private int _curTab; // 0=General, 1=WorkTypeWages, 2=FoodPrices, 3=Social, 4=PrisonWork, 5=Request, 6=JoyHygiene, 7=V250
+        private int _curTab; // 0=General, 1=WorkTypeWages, 2=FoodPrices, 3=Social, 4=PrisonWork, 5=Request, 6=JoyHygiene, 7=Management
 
         public void DoWindowContents(Rect inRect)
         {
             const float tabBarH = 38f;
-            // 8 个标签平分宽度会变窄，统一用短文案键（PPTE2_TabShort_* / PPTE2_TabV250）
             string[] tabLabels =
             {
                 "PPTE2_TabShort_General".Translate(),
@@ -314,11 +358,10 @@ namespace PrisonersPayToEat2
                 "PPTE2_TabShort_PrisonWork".Translate(),
                 "PPTE2_TabShort_Request".Translate(),
                 "PPTE2_TabShort_JoyHygiene".Translate(),
-                "PPTE2_TabV250".Translate()
+                "PPTE2_TabManagement".Translate()
             };
 
             float tabW = inRect.width / tabLabels.Length;
-            // 小字号画标签按钮，保证 8 个标签不溢出
             GameFont savedFont = Text.Font;
             Text.Font = GameFont.Tiny;
             for (int i = 0; i < tabLabels.Length; i++)
@@ -351,7 +394,7 @@ namespace PrisonersPayToEat2
                 case 4: DrawPrisonWorkTab(content); break;
                 case 5: DrawRequestTab(content); break;
                 case 6: DrawJoyHygieneTab(content); break;
-                default: DrawV250Tab(content); break;
+                default: DrawManagementTab(content); break;
             }
         }
 
@@ -1030,11 +1073,11 @@ namespace PrisonersPayToEat2
                 string.CompareOrdinal(a.label ?? a.defName, b.label ?? b.defName));
         }
 
-        // ================= Tab 8: v2.5.0 新设置 =================
-        // 六个分区：医疗费 / 罚款与满勤奖 / 伙食与工资 / 自动救济 / 地下秩序 / 斗兽场。
-        // 每项设置配一条悬停 tooltip（说明单位与默认值），货币名一律走 PPTEName.Ticket。
+        // ================= Tab 8: 监狱管理 =================
+        // 医疗、罚款、伙食、救济、地下秩序、斗兽场、成瘾品、轮盘赌与派系赎回统一在一页，
+        // 设置按功能组织而不是按 MOD 版本号组织。
 
-        private Vector2 _v250Scroll = Vector2.zero;
+        private Vector2 _managementScroll = Vector2.zero;
         // TextFieldNumeric 需要逐字段一个持久字符串缓冲（输入中间态不会被立刻回写）
         private string _bufMedicalTendFee;
         private string _bufFineEscape;
@@ -1049,120 +1092,120 @@ namespace PrisonersPayToEat2
         private string _bufProtectionFee;
         private string _bufArenaPurse;
 
-        private void DrawV250Tab(Rect rect)
+        private void DrawManagementTab(Rect rect)
         {
-            // 内容估算：6 分区标题(约 44 each) + 6 总开关 + 12 数值框(32 each) + 6 滑杆(54 each) ≈ 1300
-            var view = new Rect(0f, 0f, rect.width - 20f, 1320f);
-            Widgets.BeginScrollView(rect, ref _v250Scroll, view);
+            var view = new Rect(0f, 0f, rect.width - 20f, 3600f);
+            Widgets.BeginScrollView(rect, ref _managementScroll, view);
             float colW = (view.width - 40f) / 2f;
             float ly = 4f;
 
             // —— 分区 1：医疗费 ——
-            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecMedical".Translate());
-            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableMedicalFees".Translate(), ref enableMedicalFees,
-                "PPTE2_V250_EnableMedicalFeesTip".Translate(PPTEName.Ticket));
+            DrawSettingsSection(ref ly, view.width, "PPTE2_Management_SecMedical".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableMedicalFees".Translate(), ref enableMedicalFees,
+                "PPTE2_Management_EnableMedicalFeesTip".Translate(PPTEName.Ticket));
             if (enableMedicalFees)
             {
                 DrawSliderRowTip(24f, ref ly, colW,
-                    "PPTE2_V250_MedicalFeeMultiplier".Translate(medicalFeeMultiplier.ToString("0.0")),
-                    ref medicalFeeMultiplier, 0f, 3f, "PPTE2_V250_MedicalFeeMultiplierTip".Translate());
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_MedicalTendFee".Translate(PPTEName.Ticket),
+                    "PPTE2_Management_MedicalFeeMultiplier".Translate(medicalFeeMultiplier.ToString("0.0")),
+                    ref medicalFeeMultiplier, 0f, 3f, "PPTE2_Management_MedicalFeeMultiplierTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_MedicalTendFee".Translate(PPTEName.Ticket),
                     ref medicalTendFee, ref _bufMedicalTendFee,
-                    "PPTE2_V250_MedicalTendFeeTip".Translate(PPTEName.Ticket));
-                DrawCheckboxRowTip(24f, ref ly, "PPTE2_V250_FreeMedicalAll".Translate(), ref freeMedicalAll,
-                    "PPTE2_V250_FreeMedicalAllTip".Translate());
+                    "PPTE2_Management_MedicalTendFeeTip".Translate(PPTEName.Ticket));
+                DrawCheckboxRowTip(24f, ref ly, "PPTE2_Management_FreeMedicalAll".Translate(), ref freeMedicalAll,
+                    "PPTE2_Management_FreeMedicalAllTip".Translate());
             }
 
             // —— 分区 2：罚款与满勤奖 ——
-            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecFines".Translate());
-            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableFines".Translate(), ref enableFines,
-                "PPTE2_V250_EnableFinesTip".Translate(PPTEName.Ticket));
+            DrawSettingsSection(ref ly, view.width, "PPTE2_Management_SecFines".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableFines".Translate(), ref enableFines,
+                "PPTE2_Management_EnableFinesTip".Translate(PPTEName.Ticket));
             if (enableFines)
             {
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_FineEscapeAttempt".Translate(PPTEName.Ticket),
-                    ref fineEscapeAttempt, ref _bufFineEscape, "PPTE2_V250_FineEscapeAttemptTip".Translate());
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_FineAssaultColonist".Translate(PPTEName.Ticket),
-                    ref fineAssaultColonist, ref _bufFineAssault, "PPTE2_V250_FineAssaultColonistTip".Translate());
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_FineBerserk".Translate(PPTEName.Ticket),
-                    ref fineBerserk, ref _bufFineBerserk, "PPTE2_V250_FineBerserkTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_FineEscapeAttempt".Translate(PPTEName.Ticket),
+                    ref fineEscapeAttempt, ref _bufFineEscape, "PPTE2_Management_FineEscapeAttemptTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_FineAssaultColonist".Translate(PPTEName.Ticket),
+                    ref fineAssaultColonist, ref _bufFineAssault, "PPTE2_Management_FineAssaultColonistTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_FineBerserk".Translate(PPTEName.Ticket),
+                    ref fineBerserk, ref _bufFineBerserk, "PPTE2_Management_FineBerserkTip".Translate());
             }
-            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableGoodBehaviorBonus".Translate(), ref enableGoodBehaviorBonus,
-                "PPTE2_V250_EnableGoodBehaviorBonusTip".Translate(PPTEName.Ticket));
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableGoodBehaviorBonus".Translate(), ref enableGoodBehaviorBonus,
+                "PPTE2_Management_EnableGoodBehaviorBonusTip".Translate(PPTEName.Ticket));
             if (enableGoodBehaviorBonus)
             {
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_GoodBehaviorBonusPerDay".Translate(PPTEName.Ticket),
-                    ref goodBehaviorBonusPerDay, ref _bufGoodBonus, "PPTE2_V250_GoodBehaviorBonusPerDayTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_GoodBehaviorBonusPerDay".Translate(PPTEName.Ticket),
+                    ref goodBehaviorBonusPerDay, ref _bufGoodBonus, "PPTE2_Management_GoodBehaviorBonusPerDayTip".Translate());
             }
 
             // —— 分区 3：伙食与工资 ——
-            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecMealWage".Translate());
-            DrawFloatFieldRow(0f, ref ly, "PPTE2_V250_DefaultMealMaxPrice".Translate(PPTEName.Ticket),
+            DrawSettingsSection(ref ly, view.width, "PPTE2_Management_SecMealWage".Translate());
+            DrawFloatFieldRow(0f, ref ly, "PPTE2_Management_DefaultMealMaxPrice".Translate(PPTEName.Ticket),
                 ref defaultMealMaxPrice, ref _bufMealMaxPrice,
-                "PPTE2_V250_DefaultMealMaxPriceTip".Translate(PPTEName.Ticket));
+                "PPTE2_Management_DefaultMealMaxPriceTip".Translate(PPTEName.Ticket));
             DrawSliderRowTip(0f, ref ly, colW,
-                "PPTE2_V250_SkillWageBonus".Translate((skillWageBonusPerLevel * 100f).ToString("0")),
-                ref skillWageBonusPerLevel, 0f, 0.2f, "PPTE2_V250_SkillWageBonusTip".Translate());
+                "PPTE2_Management_SkillWageBonus".Translate((skillWageBonusPerLevel * 100f).ToString("0")),
+                ref skillWageBonusPerLevel, 0f, 0.2f, "PPTE2_Management_SkillWageBonusTip".Translate());
 
             // —— 分区 4：自动救济 ——
-            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecRelief".Translate());
-            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableAutoRelief".Translate(PPTEName.Ticket), ref enableAutoRelief,
-                "PPTE2_V250_EnableAutoReliefTip".Translate(PPTEName.Ticket));
+            DrawSettingsSection(ref ly, view.width, "PPTE2_Management_SecRelief".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableAutoRelief".Translate(PPTEName.Ticket), ref enableAutoRelief,
+                "PPTE2_Management_EnableAutoReliefTip".Translate(PPTEName.Ticket));
             if (enableAutoRelief)
             {
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_AutoReliefThreshold".Translate(PPTEName.Ticket),
-                    ref autoReliefThreshold, ref _bufReliefThreshold, "PPTE2_V250_AutoReliefThresholdTip".Translate());
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_AutoReliefAmount".Translate(PPTEName.Ticket),
-                    ref autoReliefAmount, ref _bufReliefAmount, "PPTE2_V250_AutoReliefAmountTip".Translate(PPTEName.Ticket));
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_AutoReliefThreshold".Translate(PPTEName.Ticket),
+                    ref autoReliefThreshold, ref _bufReliefThreshold, "PPTE2_Management_AutoReliefThresholdTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_AutoReliefAmount".Translate(PPTEName.Ticket),
+                    ref autoReliefAmount, ref _bufReliefAmount, "PPTE2_Management_AutoReliefAmountTip".Translate(PPTEName.Ticket));
                 DrawSliderRowTip(24f, ref ly, colW,
-                    "PPTE2_V250_AutoReliefCooldown".Translate(autoReliefCooldownDays.ToString("0.0")),
-                    ref autoReliefCooldownDays, 0.5f, 5f, "PPTE2_V250_AutoReliefCooldownTip".Translate());
+                    "PPTE2_Management_AutoReliefCooldown".Translate(autoReliefCooldownDays.ToString("0.0")),
+                    ref autoReliefCooldownDays, 0.5f, 5f, "PPTE2_Management_AutoReliefCooldownTip".Translate());
             }
 
             // —— 分区 5：地下秩序（二五仔/狱霸） ——
-            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecUnderground".Translate());
-            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableInformants".Translate(), ref enableInformants,
-                "PPTE2_V250_EnableInformantsTip".Translate(PPTEName.Ticket));
+            DrawSettingsSection(ref ly, view.width, "PPTE2_Management_SecUnderground".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableInformants".Translate(), ref enableInformants,
+                "PPTE2_Management_EnableInformantsTip".Translate(PPTEName.Ticket));
             if (enableInformants)
             {
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_InformantRecruitCost".Translate(PPTEName.Ticket),
-                    ref informantRecruitCost, ref _bufInformantCost, "PPTE2_V250_InformantRecruitCostTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_InformantRecruitCost".Translate(PPTEName.Ticket),
+                    ref informantRecruitCost, ref _bufInformantCost, "PPTE2_Management_InformantRecruitCostTip".Translate());
                 DrawSliderRowTip(24f, ref ly, colW,
-                    "PPTE2_V250_InformantExposeChance".Translate((informantExposeChancePerDay * 100f).ToString("0")),
-                    ref informantExposeChancePerDay, 0f, 0.2f, "PPTE2_V250_InformantExposeChanceTip".Translate());
+                    "PPTE2_Management_InformantExposeChance".Translate((informantExposeChancePerDay * 100f).ToString("0")),
+                    ref informantExposeChancePerDay, 0f, 0.2f, "PPTE2_Management_InformantExposeChanceTip".Translate());
             }
-            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnablePrisonBoss".Translate(), ref enablePrisonBoss,
-                "PPTE2_V250_EnablePrisonBossTip".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnablePrisonBoss".Translate(), ref enablePrisonBoss,
+                "PPTE2_Management_EnablePrisonBossTip".Translate());
             if (enablePrisonBoss)
             {
-                DrawIntFieldRow(24f, ref ly, "PPTE2_V250_BossMinPrisoners".Translate(),
-                    ref bossMinPrisoners, ref _bufBossMinPrisoners, "PPTE2_V250_BossMinPrisonersTip".Translate(), 2, 20);
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_ProtectionFeePerDay".Translate(PPTEName.Ticket),
-                    ref protectionFeePerDay, ref _bufProtectionFee, "PPTE2_V250_ProtectionFeePerDayTip".Translate(PPTEName.Ticket));
+                DrawIntFieldRow(24f, ref ly, "PPTE2_Management_BossMinPrisoners".Translate(),
+                    ref bossMinPrisoners, ref _bufBossMinPrisoners, "PPTE2_Management_BossMinPrisonersTip".Translate(), 2, 20);
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_ProtectionFeePerDay".Translate(PPTEName.Ticket),
+                    ref protectionFeePerDay, ref _bufProtectionFee, "PPTE2_Management_ProtectionFeePerDayTip".Translate(PPTEName.Ticket));
                 DrawSliderRowTip(24f, ref ly, colW,
-                    "PPTE2_V250_BossEmergeDelay".Translate(bossEmergeDelayDays.ToString("0.0")),
-                    ref bossEmergeDelayDays, 0f, 5f, "PPTE2_V250_BossEmergeDelayTip".Translate());
+                    "PPTE2_Management_BossEmergeDelay".Translate(bossEmergeDelayDays.ToString("0.0")),
+                    ref bossEmergeDelayDays, 0f, 5f, "PPTE2_Management_BossEmergeDelayTip".Translate());
             }
 
             // —— 分区 6：斗兽场 ——
-            DrawV250Section(ref ly, view.width, "PPTE2_V250_SecArena".Translate());
-            DrawCheckboxRowTip(0f, ref ly, "PPTE2_V250_EnableArena".Translate(), ref enableArena,
-                "PPTE2_V250_EnableArenaTip".Translate(PPTEName.Ticket));
+            DrawSettingsSection(ref ly, view.width, "PPTE2_Management_SecArena".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableArena".Translate(), ref enableArena,
+                "PPTE2_Management_EnableArenaTip".Translate(PPTEName.Ticket));
             if (enableArena)
             {
-                DrawFloatFieldRow(24f, ref ly, "PPTE2_V250_ArenaPurseTickets".Translate(PPTEName.Ticket),
-                    ref arenaPurseTickets, ref _bufArenaPurse, "PPTE2_V250_ArenaPurseTicketsTip".Translate());
+                DrawFloatFieldRow(24f, ref ly, "PPTE2_Management_ArenaPurseTickets".Translate(PPTEName.Ticket),
+                    ref arenaPurseTickets, ref _bufArenaPurse, "PPTE2_Management_ArenaPurseTicketsTip".Translate());
                 DrawSliderRowTip(24f, ref ly, colW,
-                    "PPTE2_V250_ArenaCooldownHours".Translate(Mathf.RoundToInt(arenaCooldownHours)),
-                    ref arenaCooldownHours, 0f, 48f, "PPTE2_V250_ArenaCooldownHoursTip".Translate());
+                    "PPTE2_Management_ArenaCooldownHours".Translate(Mathf.RoundToInt(arenaCooldownHours)),
+                    ref arenaCooldownHours, 0f, 48f, "PPTE2_Management_ArenaCooldownHoursTip".Translate());
                 // 参赛间隔按整数小时显示，存档值也取整，避免出现 12.37 小时这种零头
                 arenaCooldownHours = Mathf.Round(arenaCooldownHours);
             }
 
+            DrawManagementExtra(ref ly, view.width, colW);
             Widgets.EndScrollView();
         }
 
-        /// <summary>v2.5 分区标题：金色大字 + 分隔线，段前留呼吸空间。</summary>
-        private static void DrawV250Section(ref float y, float width, string text)
+        /// <summary>设置分区标题：金色大字 + 分隔线，段前留呼吸空间。</summary>
+        private static void DrawSettingsSection(ref float y, float width, string text)
         {
             y += 8f;
             Color saved = GUI.color;
@@ -1215,6 +1258,93 @@ namespace PrisonersPayToEat2
             if (value > max) value = max;
             TooltipHandler.TipRegion(new Rect(x, y0, labelW + 116f, 30f), tip);
             y += 32f;
+        }
+
+        // ================= 监狱管理：经济风险与秩序扩展 =================
+        private void DrawManagementExtra(ref float ly, float width, float colW)
+        {
+            DrawSettingsSection(ref ly, width, "PPTE2_Management_SecDrugs".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableDrugs".Translate(), ref enableDrugPurchases,
+                "PPTE2_Management_EnableDrugsTip".Translate(PPTEName.Ticket));
+            if (enableDrugPurchases)
+            {
+                DrawSliderRowTip(24f, ref ly, colW, "PPTE2_Management_DrugPriceMul".Translate(drugPriceMultiplier.ToString("0.0")),
+                    ref drugPriceMultiplier, 0.1f, 5f, "PPTE2_Management_DrugPriceMulTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW, "PPTE2_Management_DrugChance".Translate(drugPurchaseChance.ToStringPercent()),
+                    ref drugPurchaseChance, 0.05f, 1f, "PPTE2_Management_DrugChanceTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW, "PPTE2_Management_DrugCooldown".Translate(drugPurchaseCooldownDays.ToString("0.0")),
+                    ref drugPurchaseCooldownDays, 0.25f, 7f, "PPTE2_Management_DrugCooldownTip".Translate());
+                Widgets.Label(new Rect(24f, ly, width - 24f, 24f), "PPTE2_Management_DrugWhitelist".Translate());
+                ly += 28f;
+                foreach (var def in DrugPurchaseSystem.EligibleDefs)
+                {
+                    bool allowed = !DisabledDrugSet.Contains(def.defName);
+                    bool next = allowed;
+                    Widgets.CheckboxLabeled(new Rect(42f, ly, width - 42f, 24f), def.LabelCap, ref next);
+                    if (next != allowed)
+                    {
+                        if (next) disabledDrugDefs.Remove(def.defName);
+                        else if (!disabledDrugDefs.Contains(def.defName)) disabledDrugDefs.Add(def.defName);
+                        InvalidateLookupCaches();
+                    }
+                    ly += 26f;
+                }
+            }
+
+            DrawSettingsSection(ref ly, width, "PPTE2_Management_SecOrgan".Translate());
+            DrawSliderRowTip(0f, ref ly, colW,
+                "PPTE2_Management_OrganBalance".Translate(organSaleTriggerBalance.ToString("0.##")),
+                ref organSaleTriggerBalance, 0f, 200f, "PPTE2_Management_OrganBalanceTip".Translate(PPTEName.Ticket));
+
+            DrawSettingsSection(ref ly, width, "PPTE2_Management_SecRoulette".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableRoulette".Translate(), ref enableRoulette,
+                "PPTE2_Management_EnableRouletteTip".Translate(PPTEName.Ticket));
+            if (enableRoulette)
+            {
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RoulettePurse".Translate(roulettePursePerBullet.ToString("0.##")),
+                    ref roulettePursePerBullet, 0f, 200f, "PPTE2_Management_RoulettePurseTip".Translate(PPTEName.Ticket));
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RouletteCooldown".Translate(Mathf.RoundToInt(rouletteCooldownHours)),
+                    ref rouletteCooldownHours, 0f, 72f, "PPTE2_Management_RouletteCooldownTip".Translate());
+                rouletteCooldownHours = Mathf.Round(rouletteCooldownHours);
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RouletteReserve".Translate(rouletteBetReserve.ToString("0.##")),
+                    ref rouletteBetReserve, 0f, 100f, "PPTE2_Management_RouletteReserveTip".Translate(PPTEName.Ticket));
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RouletteBetFraction".Translate((rouletteMaxBetFraction * 100f).ToString("0")),
+                    ref rouletteMaxBetFraction, 0.05f, 1f, "PPTE2_Management_RouletteBetFractionTip".Translate());
+            }
+
+            DrawSettingsSection(ref ly, width, "PPTE2_Management_SecRedemption".Translate());
+            DrawCheckboxRowTip(0f, ref ly, "PPTE2_Management_EnableRedemption".Translate(), ref enableFactionRedemption,
+                "PPTE2_Management_EnableRedemptionTip".Translate());
+            if (enableFactionRedemption)
+            {
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RedemptionMin".Translate(redemptionSilverMinFactor.ToString("0.00")),
+                    ref redemptionSilverMinFactor, 0.1f, 2f, "PPTE2_Management_RedemptionMinTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RedemptionMax".Translate(redemptionSilverMaxFactor.ToString("0.00")),
+                    ref redemptionSilverMaxFactor, 0.1f, 3f, "PPTE2_Management_RedemptionMaxTip".Translate());
+                if (redemptionSilverMaxFactor < redemptionSilverMinFactor) redemptionSilverMaxFactor = redemptionSilverMinFactor;
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RedemptionBase".Translate(redemptionBaseChance.ToStringPercent()),
+                    ref redemptionBaseChance, 0.05f, 1f, "PPTE2_Management_RedemptionBaseTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RedemptionSocial".Translate((redemptionChancePerSocial * 100f).ToString("0.0")),
+                    ref redemptionChancePerSocial, 0f, 0.1f, "PPTE2_Management_RedemptionSocialTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RedemptionGoodwill".Translate((redemptionChancePerGoodwill * 100f).ToString("0.00")),
+                    ref redemptionChancePerGoodwill, 0f, 0.01f, "PPTE2_Management_RedemptionGoodwillTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RedemptionPenalty".Translate(redemptionAmountPenalty.ToString("0.00")),
+                    ref redemptionAmountPenalty, 0f, 1f, "PPTE2_Management_RedemptionPenaltyTip".Translate());
+                DrawSliderRowTip(24f, ref ly, colW,
+                    "PPTE2_Management_RedemptionCooldown".Translate(redemptionCooldownDays.ToString("0.0")),
+                    ref redemptionCooldownDays, 0.5f, 14f, "PPTE2_Management_RedemptionCooldownTip".Translate());
+            }
+
         }
     }
 }

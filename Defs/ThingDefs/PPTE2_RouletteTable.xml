@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 轮盘赌桌：原版 2x2 桌子贴图；建造材料额外包含一把左轮，建成后枪存在桌内并画在桌面上。 -->
+  <ThingDef ParentName="TableBase">
+    <defName>PPTE2_RouletteTable</defName>
+    <label>roulette table</label>
+    <description>A sturdy table for settling debts with a revolver. Building it requires a handgun, which is kept on the table and used for the match. Place a stool or chair on opposite sides for the two players.</description>
+    <thingClass>PrisonersPayToEat2.Building_RouletteTable</thingClass>
+    <graphicData>
+      <texPath>Things/Building/Furniture/Table2x2</texPath>
+      <graphicClass>Graphic_Multi</graphicClass>
+      <drawSize>(4,4)</drawSize>
+      <damageData>
+        <cornerTL>Damage/Corner</cornerTL>
+        <cornerTR>Damage/Corner</cornerTR>
+        <cornerBL>Damage/Corner</cornerBL>
+        <cornerBR>Damage/Corner</cornerBR>
+      </damageData>
+    </graphicData>
+    <uiIconScale>0.8</uiIconScale>
+    <statBases>
+      <MaxHitPoints>100</MaxHitPoints>
+      <WorkToBuild>1500</WorkToBuild>
+      <Mass>10</Mass>
+      <Flammability>1.0</Flammability>
+      <Beauty>1</Beauty>
+      <StyleDominance MayRequire="Ludeon.RimWorld.Ideology">10</StyleDominance>
+    </statBases>
+    <size>(2,2)</size>
+    <rotatable>false</rotatable>
+    <!-- 桌面容器里的左轮需要动态绘制，所以桌子不能只烘进地图网格。 -->
+    <drawerType>MapMeshAndRealTime</drawerType>
+    <costStuffCount>50</costStuffCount>
+    <costList>
+      <Gun_Revolver>1</Gun_Revolver>
+    </costList>
+    <designationCategory>Furniture</designationCategory>
+    <uiOrder>2301</uiOrder>
+    <comps>
+      <li Class="CompProperties_ThingContainer">
+        <compClass>CompThingContainer</compClass>
+        <stackLimit>1</stackLimit>
+        <drawContainedThing>false</drawContainedThing>
+      </li>
+    </comps>
+  </ThingDef>
+</Defs>

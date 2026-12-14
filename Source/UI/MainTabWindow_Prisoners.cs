@@ -172,7 +172,8 @@ namespace PrisonersPayToEat2
                 if (bal > 0f) tickets += bal;
 
                 var d = mgr.DataFor(p);
-                if (d.ransomRequested || d.organSaleRequested || d.playerLoanRequested)
+                if (d.ransomRequested || d.organSaleRequested || d.playerLoanRequested
+                    || d.fleshSaleRequested || d.implantSaleRequested)
                     _pendingPrisoners.Add(p);
 
                 // 与挨饿警报同一判定：饿着 + 未豁免 + 买得起的最便宜餐也超过可用余额
@@ -251,6 +252,8 @@ namespace PrisonersPayToEat2
                 kinds.Clear();
                 if (d.ransomRequested) AppendKind(kinds, "PPTE2_PendingRansom".Translate());
                 if (d.organSaleRequested) AppendKind(kinds, "PPTE2_PendingOrgan".Translate());
+                if (d.fleshSaleRequested) AppendKind(kinds, "PPTE2_PendingFlesh".Translate());
+                if (d.implantSaleRequested) AppendKind(kinds, "PPTE2_PendingImplant".Translate());
                 if (d.playerLoanRequested) AppendKind(kinds, "PPTE2_PendingLoan".Translate());
                 if (kinds.Length == 0) continue;
                 var captured = p;

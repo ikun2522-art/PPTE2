@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <!-- 轮盘赌反戈：玩家可以阻止或放任的即时选项信 -->
+  <LetterDef>
+    <defName>PPTE2_RouletteBetrayalLetter</defName>
+    <letterClass>PrisonersPayToEat2.Letter_RouletteBetrayal</letterClass>
+    <label>roulette betrayal</label>
+    <color>(204, 155, 125)</color>
+    <flashColor>(255, 155, 95)</flashColor>
+    <flashInterval>16</flashInterval>
+    <bounce>true</bounce>
+    <arriveSound>LetterArrive_BadUrgent</arriveSound>
+    <pauseMode>AnyThreat</pauseMode>
+  </LetterDef>
+  <!-- 反戈收场：由玩家决定是否处置违规囚犯 -->
+  <LetterDef>
+    <defName>PPTE2_RouletteBetrayalDisposition</defName>
+    <letterClass>PrisonersPayToEat2.Letter_RouletteBetrayalDisposition</letterClass>
+    <label>roulette foul</label>
+    <color>(204, 155, 125)</color>
+    <flashColor>(255, 155, 95)</flashColor>
+    <flashInterval>16</flashInterval>
+    <bounce>true</bounce>
+    <arriveSound>LetterArrive_BadUrgent</arriveSound>
+    <pauseMode>AnyThreat</pauseMode>
+  </LetterDef>
+</Defs>

@@ -90,6 +90,25 @@ namespace PrisonersPayToEat2
         public int protectionPaidUntilTick = -1; // 狱霸保护费已缴至（TicksGame）
         public int lastArenaFightTick = -1;     // 上次参加斗兽（参赛间隔冷却）
 
+        // ===== v2.5.1 =====
+        public PPTE2SocialSetting drugPurchaseSetting = PPTE2SocialSetting.Follow;
+        public int lastDrugPurchaseTick = -1;
+        public int drugPurchaseThingId = -1;
+        public float drugPurchasePrice;
+        public int drugPurchaseExpireTick = -1;
+        public int lastRouletteTick = -1;
+        public int redemptionCooldownUntilTick = -1;
+        public bool redemptionInProgress;
+        // 卖肉 / 卖植入物（自愿交易请求；手术成功才结算）
+        public bool fleshSaleRequested;
+        public int fleshSaleRequestedPartIndex = -1;
+        public bool implantSaleRequested;
+        public string implantSaleRequestedDefName;
+        public int implantSaleRequestedPartIndex = -1;
+        public string implantSaleApprovedDefName;
+        public int implantSaleApprovedPartIndex = -1;
+        public int bodySaleDeniedUntilTick = -1;
+
         public void ExposeData()
         {
             Scribe_Values.Look(ref ticketBalance, "ticketBalance", 0f);
@@ -132,6 +151,23 @@ namespace PrisonersPayToEat2
             Scribe_Values.Look(ref informantExposed, "informantExposed", false);
             Scribe_Values.Look(ref protectionPaidUntilTick, "protectionPaidUntilTick", -1);
             Scribe_Values.Look(ref lastArenaFightTick, "lastArenaFightTick", -1);
+            // v2.5.1
+            Scribe_Values.Look(ref drugPurchaseSetting, "drugPurchaseSetting", PPTE2SocialSetting.Follow);
+            Scribe_Values.Look(ref lastDrugPurchaseTick, "lastDrugPurchaseTick", -1);
+            Scribe_Values.Look(ref drugPurchaseThingId, "drugPurchaseThingId", -1);
+            Scribe_Values.Look(ref drugPurchasePrice, "drugPurchasePrice", 0f);
+            Scribe_Values.Look(ref drugPurchaseExpireTick, "drugPurchaseExpireTick", -1);
+            Scribe_Values.Look(ref lastRouletteTick, "lastRouletteTick", -1);
+            Scribe_Values.Look(ref redemptionCooldownUntilTick, "redemptionCooldownUntilTick", -1);
+            Scribe_Values.Look(ref redemptionInProgress, "redemptionInProgress", false);
+            Scribe_Values.Look(ref fleshSaleRequested, "fleshSaleRequested", false);
+            Scribe_Values.Look(ref fleshSaleRequestedPartIndex, "fleshSaleRequestedPartIndex", -1);
+            Scribe_Values.Look(ref implantSaleRequested, "implantSaleRequested", false);
+            Scribe_Values.Look(ref implantSaleRequestedDefName, "implantSaleRequestedDefName", null);
+            Scribe_Values.Look(ref implantSaleRequestedPartIndex, "implantSaleRequestedPartIndex", -1);
+            Scribe_Values.Look(ref implantSaleApprovedDefName, "implantSaleApprovedDefName", null);
+            Scribe_Values.Look(ref implantSaleApprovedPartIndex, "implantSaleApprovedPartIndex", -1);
+            Scribe_Values.Look(ref bodySaleDeniedUntilTick, "bodySaleDeniedUntilTick", -1);
         }
     }
 
@@ -161,6 +197,9 @@ namespace PrisonersPayToEat2
         // v2.5.0 狱霸：每张地图的在任狱霸（map.uniqueID → pawn.thingIDNumber）。
         // 有效性由 PrisonBossTicker 周期校验（GetBoss 查不到/不再合格 → 重新推选）。
         public Dictionary<int, int> bossByMap = new Dictionary<int, int>();
+
+        // v2.5.1：进行中的轮盘赌（含弹仓、当前回合与已托管的观众注单），随存档保存。
+        public RouletteMatch rouletteMatch;
 
         // 未还清的囚犯间借款（借方还清后移除；坏账由 PrisonerSocialTicker 清扫）。
         public List<LoanRecord> loans = new List<LoanRecord>();
@@ -727,7 +766,10 @@ namespace PrisonersPayToEat2
         public float PlayerLoanAmountFor(Pawn p)
         {
             var s = PrisonersPayToEat2Mod.Settings;
-            return Mathf.Min(s.maxLoanAmount, Mathf.Max(1f, s.loanTriggerBalance - Balance(p)));
+            // 只有父母代付生效的儿童才按家庭可用余额计算；普通囚犯保留含欠款的原算法。
+            float available = ChildParentPayActive(p) ? AvailableBalance(p) : Balance(p);
+            return Mathf.Min(s.maxLoanAmount,
+                Mathf.Max(1f, s.loanTriggerBalance - available));
         }
 
         /// <summary>
@@ -844,7 +886,8 @@ namespace PrisonersPayToEat2
             {
                 var d = kv.Value;
                 if (d == null) { stale.Add(kv.Key); continue; }
-                if (d.organSaleRequested || d.ransomRequested || d.playerLoanRequested) continue;
+                if (d.organSaleRequested || d.ransomRequested || d.playerLoanRequested
+                    || d.fleshSaleRequested || d.implantSaleRequested) continue;
                 if (FindPawnById(kv.Key) != null) continue;
                 bool inLoans = false;
                 for (int i = 0; i < loans.Count; i++)
@@ -974,6 +1017,14 @@ namespace PrisonersPayToEat2
             var d = DataFor(p);
             if (d == null || !d.organSaleRequested) return false;
             string organKey = d.organSaleRequestedKey;
+            if (!OrganSaleTicker.WantsToSellOrgan(p, this))
+            {
+                d.organSaleRequested = false;
+                d.organSaleRequestedKey = null;
+                Messages.Message("PPTE2_OrganSaleNoLongerNeeded".Translate(p.LabelShortCap),
+                    p, MessageTypeDefOf.NeutralEvent);
+                return false;
+            }
             d.organSaleRequested = false;
             d.organSaleRequestedKey = null;
 
@@ -1003,6 +1054,175 @@ namespace PrisonersPayToEat2
                     p.LabelShortCap, OrganLabel(organKey), PPTEName.Ticket),
                 p, MessageTypeDefOf.PositiveEvent);
             return true;
+        }
+
+        // ================= 自愿卖肉 / 卖植入物 =================
+
+        public BodyPartRecord FleshSaleRequestPart(Pawn p)
+        {
+            var d = DataFor(p);
+            if (d == null || !d.fleshSaleRequested) return null;
+            return BodySaleHelper.PartByIndex(p, d.fleshSaleRequestedPartIndex);
+        }
+
+        public Hediff ImplantSaleRequestHediff(Pawn p)
+        {
+            var d = DataFor(p);
+            if (d == null || !d.implantSaleRequested) return null;
+            return BodySaleHelper.FindRequestedImplant(p, d.implantSaleRequestedDefName, d.implantSaleRequestedPartIndex);
+        }
+
+        /// <summary>当前还能卖肉的第一个部位（不设次数上限，只看部位血量是否大于 1）。</summary>
+        public bool CanSellFlesh(Pawn p, out BodyPartRecord part)
+        {
+            part = null;
+            if (p == null || p.Dead || !p.IsPrisonerOfColony) return false;
+            if (!CanHarvestOrgans(p)) return false;
+            if (p.health?.hediffSet == null) return false;
+            foreach (var candidate in p.health.hediffSet.GetNotMissingParts())
+            {
+                if (!BodySaleHelper.IsSellableFleshPart(p, candidate)) continue;
+                part = candidate;
+                return true;
+            }
+            return false;
+        }
+
+        public bool CanSellImplant(Pawn p, out Hediff hediff)
+        {
+            hediff = null;
+            if (p == null || p.Dead || !p.IsPrisonerOfColony) return false;
+            if (!CanHarvestOrgans(p)) return false;
+            if (p.health?.hediffSet == null) return false;
+            foreach (var h in p.health.hediffSet.hediffs)
+            {
+                if (!BodySaleHelper.IsSellableImplant(p, h)) continue;
+                hediff = h;
+                return true;
+            }
+            return false;
+        }
+
+        public void RequestFleshSale(Pawn p, BodyPartRecord part)
+        {
+            var d = DataFor(p);
+            if (d == null || d.fleshSaleRequested || part == null) return;
+            d.fleshSaleRequested = true;
+            d.fleshSaleRequestedPartIndex = BodySaleHelper.IndexOfPart(p, part);
+            Find.LetterStack.ReceiveLetter(
+                "PPTE2_FleshSaleRequestLetterLabel".Translate(),
+                "PPTE2_FleshSaleRequestMsg".Translate(
+                    p.LabelShortCap, BodySaleHelper.FleshPartLabel(part), PPTEName.Ticket),
+                LetterDefOf.NeutralEvent,
+                p.Spawned ? new LookTargets(p) : null);
+        }
+
+        public void RequestImplantSale(Pawn p, Hediff hediff)
+        {
+            var d = DataFor(p);
+            if (d == null || d.implantSaleRequested || hediff?.def == null) return;
+            d.implantSaleRequested = true;
+            d.implantSaleRequestedDefName = hediff.def.defName;
+            d.implantSaleRequestedPartIndex = BodySaleHelper.IndexOfPart(p, hediff.Part);
+            Find.LetterStack.ReceiveLetter(
+                "PPTE2_ImplantSaleRequestLetterLabel".Translate(),
+                "PPTE2_ImplantSaleRequestMsg".Translate(
+                    p.LabelShortCap, hediff.LabelCap, PPTEName.Ticket),
+                LetterDefOf.NeutralEvent,
+                p.Spawned ? new LookTargets(p) : null);
+        }
+
+        public void RejectBodySale(Pawn p)
+        {
+            var d = DataFor(p);
+            if (d == null) return;
+            ClearBodySaleRequest(d);
+            d.implantSaleApprovedDefName = null;
+            d.implantSaleApprovedPartIndex = -1;
+            d.bodySaleDeniedUntilTick = Find.TickManager.TicksGame + OrganSaleTicker.DenyCooldownTicks;
+            Messages.Message("PPTE2_BodySaleRejected".Translate(p.LabelShortCap),
+                p, MessageTypeDefOf.NeutralEvent);
+        }
+
+        public bool TryApproveFleshSale(Pawn p)
+        {
+            if (p == null) return false;
+            var d = DataFor(p);
+            if (d == null || !d.fleshSaleRequested) return false;
+            var part = BodySaleHelper.PartByIndex(p, d.fleshSaleRequestedPartIndex);
+            if (!OrganSaleTicker.WantsToSellBodyPart(p, this) || part == null
+                || !BodySaleHelper.IsSellableFleshPart(p, part))
+            {
+                ClearBodySaleRequest(d);
+                Messages.Message("PPTE2_OrganSaleNoLongerNeeded".Translate(p.LabelShortCap),
+                    p, MessageTypeDefOf.NeutralEvent);
+                return false;
+            }
+            ClearBodySaleRequest(d);
+
+            var recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(BodySaleHelper.RecipeDefFleshSale);
+            if (recipe?.Worker == null || p.BillStack == null
+                || !recipe.Worker.GetPartsToApplyOn(p, recipe).Contains(part))
+            {
+                Messages.Message("PPTE2_OrganSaleNoLongerPossible".Translate(p.LabelShortCap),
+                    p, MessageTypeDefOf.RejectInput);
+                return false;
+            }
+
+            var bill = new Bill_Medical(recipe, null);
+            p.BillStack.AddBill(bill);
+            bill.Part = part;
+            Messages.Message("PPTE2_FleshSaleApproved".Translate(
+                    p.LabelShortCap, BodySaleHelper.FleshPartLabel(part), PPTEName.Ticket),
+                p, MessageTypeDefOf.PositiveEvent);
+            return true;
+        }
+
+        public bool TryApproveImplantSale(Pawn p)
+        {
+            if (p == null) return false;
+            var d = DataFor(p);
+            if (d == null || !d.implantSaleRequested) return false;
+            var hediff = BodySaleHelper.FindRequestedImplant(
+                p, d.implantSaleRequestedDefName, d.implantSaleRequestedPartIndex);
+            if (!OrganSaleTicker.WantsToSellBodyPart(p, this) || hediff == null)
+            {
+                ClearBodySaleRequest(d);
+                Messages.Message("PPTE2_OrganSaleNoLongerNeeded".Translate(p.LabelShortCap),
+                    p, MessageTypeDefOf.NeutralEvent);
+                return false;
+            }
+            var part = hediff.Part;
+            d.implantSaleApprovedDefName = d.implantSaleRequestedDefName;
+            d.implantSaleApprovedPartIndex = d.implantSaleRequestedPartIndex;
+            ClearBodySaleRequest(d);
+
+            var recipe = DefDatabase<RecipeDef>.GetNamedSilentFail(BodySaleHelper.RecipeDefImplantSale);
+            if (recipe?.Worker == null || p.BillStack == null
+                || !recipe.Worker.GetPartsToApplyOn(p, recipe).Contains(part))
+            {
+                Messages.Message("PPTE2_OrganSaleNoLongerPossible".Translate(p.LabelShortCap),
+                    p, MessageTypeDefOf.RejectInput);
+                return false;
+            }
+
+            var bill = new Bill_Medical(recipe, null);
+            p.BillStack.AddBill(bill);
+            bill.Part = part;
+            Messages.Message("PPTE2_ImplantSaleApproved".Translate(
+                    p.LabelShortCap, hediff.LabelCap, PPTEName.Ticket),
+                p, MessageTypeDefOf.PositiveEvent);
+            return true;
+        }
+
+        private static void ClearBodySaleRequest(PrisonerTicketData d)
+        {
+            if (d == null) return;
+            d.fleshSaleRequested = false;
+            d.fleshSaleRequestedPartIndex = -1;
+            d.implantSaleRequested = false;
+            d.implantSaleRequestedDefName = null;
+            d.implantSaleRequestedPartIndex = -1;
         }
 
         // ================= Ransom (赎身) =================
@@ -1035,6 +1255,7 @@ namespace PrisonersPayToEat2
         public bool CanRansom(Pawn p)
         {
             if (p == null || !p.IsPrisonerOfColony) return false;
+            if (DataFor(p).redemptionInProgress) return false;
             if (AvailableBalance(p) < EffectiveRansomCost(p)) return false;
             if (HasOutstandingLoans(p)) return false; // 有未还清的借款不能赎身
             if (ImprisonedDays(p) < EffectiveRansomMinDays(p)) return false;
@@ -1067,6 +1288,14 @@ namespace PrisonersPayToEat2
             d.organSaleRequested = false;
             d.organSaleRequestedKey = null;
             d.organSaleDeniedUntilTick = -1;
+            d.fleshSaleRequested = false;
+            d.fleshSaleRequestedPartIndex = -1;
+            d.implantSaleRequested = false;
+            d.implantSaleRequestedDefName = null;
+            d.implantSaleRequestedPartIndex = -1;
+            d.implantSaleApprovedDefName = null;
+            d.implantSaleApprovedPartIndex = -1;
+            d.bodySaleDeniedUntilTick = -1;
             // v2.5.0：线人身份与狱霸保护费同样属于"上一段关押"的会话状态，重新入狱时清零
             d.isInformant = false;
             d.informantExposed = false;
@@ -1148,9 +1377,13 @@ namespace PrisonersPayToEat2
             Scribe_Collections.Look(ref bossByMap, "bossByMap", LookMode.Value, LookMode.Value);
             if (bossByMap == null) bossByMap = new Dictionary<int, int>();
             Scribe_Values.Look(ref tutorialLetterSent, "tutorialLetterSent", false);
+            Scribe_Deep.Look(ref rouletteMatch, "rouletteMatch");
             // research contributions are transient; drop stale refs on load
             if (Scribe.mode == LoadSaveMode.LoadingVars)
                 researchContrib.Clear();
+            // 渲染动画状态是临时的，读档后旧 pawn ID 的动画不能套到新存档上
+            if (Scribe.mode == LoadSaveMode.PostLoadInit)
+                PptAnim.ResetAll();
         }
 
         public override void GameComponentTick()
@@ -1167,6 +1400,8 @@ namespace PrisonersPayToEat2
             PrisonBossTicker.Tick();      // 狱霸推选/保护费（每 5000 tick + 每日）
             InformantTicker.Tick();       // 二五仔暴露判定（每 30000 tick）
             ArenaFightTracker.Tick();     // 斗兽场巡检（每 60 tick，无比赛时零开销）
+            DrugPurchaseSystem.Tick();
+            RouletteTracker.Tick();
             EnsureTicketHediffs();
             // v2.4.3：每日清理 data 里人已彻底消失（死亡/被世界 GC）的条目，防长线存档膨胀。
             // 独立于此处的各 ticker 开关（赎身关闭时也要清）。

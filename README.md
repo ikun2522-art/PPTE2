@@ -171,17 +171,63 @@ Prisoners can no longer freeload off your colony's food supply! Every meal a pri
 
 ### ⚙️ 其他 / Extras
 - **自定义饭票名称**（如改成"代币""劳动券"）
-- 设置页八个标签页：通用设置 / 按工种饭票 / 食物价格（带搜索）/ 囚犯社会 / 囚犯工作 / 派系索要 / 娱乐与卫生 / v2.5（医疗费、罚款、伙食标准、技能工资、自动救济、二五仔、狱霸、斗兽场）
+- 设置页八个标签页：通用设置 / 按工种饭票 / 食物价格（带搜索）/ 囚犯社会 / 囚犯工作 / 派系索要 / 娱乐与卫生 / 监狱管理（医疗费、罚款、伙食标准、技能工资、自动救济、二五仔、狱霸、斗兽场、成瘾品、器官、轮盘赌、派系赎回）
 - 越狱 / 精神崩溃期间跳过饭票检查（可关闭）
 - 中英双语
 - Custom ticket name (e.g. "token", "labor voucher").
-- Settings tabs: General / Work-type wages / Food prices (searchable) / Prisoner social / Prisoner work / Faction requests / Recreation & hygiene / v2.5 (medical fees, fines, meal budget, skill wages, auto-relief, informants, boss, arena).
+- Settings tabs: General / Work-type wages / Food prices (searchable) / Prisoner social / Prisoner work / Faction requests / Recreation & hygiene / Prison management (medical fees, fines, meal budget, skill wages, auto-relief, informants, boss, arena, drugs, organs, roulette, faction redemption).
 - Ticket check skipped during prison breaks / mental breaks (toggleable).
 - Bilingual UI (简体中文 / English).
 
 ---
 
 ## 🐛 更新日志 / Changelog
+
+### v2.5.1 · 成瘾品与轮盘赌 / Drugs & Russian Roulette
+- ✨ **囚犯购买成瘾品**：有化学依赖或对化学品感兴趣的囚犯会自主从殖民地库存找药，实际支付饭票后使用；价格、购买间隔、意愿和可购买药物可配置，自动购买不允许赊账。
+- ✨ **轮盘赌**：两名囚犯共用一把左轮，六个弹仓可装 1～5 发。输家当场死亡，赢家拿走输家全部饭票，并按装弹数获得额外奖金。
+- ✨ **囚犯自愿下注**：附近爱赌、贪婪、嗜血或追求刺激的囚犯会自主围观、选择支持对象并用自己的饭票下注；猜中者按注池比例分走猜错方的注池，比赛与注单随存档保存。
+- ✨ **器官贩卖修正**：主动卖器官检查余额，有钱囚犯不再主动卖；等待批准期间脱贫或吃饱后请求自动失效。
+- ✨ **派系赎回**：通讯台可联系囚犯原派系，由派系支付白银赎回囚犯；报价越高成功率越低，与索要生活费及囚犯自费赎身使用独立冷却。
+- ✨ **轮盘赌反戈**：小概率囚犯突然把枪转向对手，举枪瞄准约五秒并来信，玩家可阻止（比赛作废、赌注全退、可处置违规者）或放任；放任后对手可能夺枪回射、打落枪后动手，违规者也可能空枪或实弹击中对手。
+- ✨ **自愿卖肉**：手术不摘除部位，每次留下原版永久切伤疤痕、扣 1 点部位血量并产出该种族对应的肉；不设次数上限，部位血量降到 1 就不能再卖。
+- ✨ **自愿卖植入物**：囚犯可卖掉身上可回收的植入物，拆下后原样生成物品并按半价折算饭票；请求与账单锁定具体植入物与部位。
+- 🛠 **斗兽死斗修复与完整处决**：死斗不再出现「倒地后站着的人反复休息/闲逛/补刀」的卡死；攻击与拉开绕圈按原版文化 DLC 决斗节奏轮替，一方倒地后由胜者走完处决流程，按武器播放挥砍、枪决或空手处决动画，命中帧才杀死败者。
+- 🎛 **斗兽点 GUI**：右键斗兽点（或附近囚犯）打开完整继承文化 DLC 仪式窗口的组织面板：左侧肖像分组、右侧 A/B 角色卡、底部红色阻断提示，直接选两名囚犯与点到为止/死斗，无需目标器点选。
+- 🪑 **轮盘赌桌与入座流程**：新增 2×2 轮盘赌桌（原版桌子贴图，建造材料含一把左轮），枪存放在桌面并绘制在桌上；两名囚犯坐到桌子两侧的凳子，每回合由当前囚犯从桌面取枪、对自己扣扳机，空枪后放回桌面换人。右键赌桌打开同一套仪式窗口组织面板并选择装弹数。
+- 🎬 **小概率事件动画**：轮盘赌新增迟疑（举枪发抖迟迟不扣）、空枪后补枪（可能补出实弹）、反戈瞄准/夺枪/打落枪等专属程序化动作，自瞄时枪口顶在太阳穴而不是穿过后脑；处决也区分武器与空手。
+- 🤜 **反戈斗殴**：反戈空枪、夺枪空枪或打落枪后，不再是一瞬间的伤害结算，而是两人用原版社交斗殴互殴，每 60 tick 续挂一次，直到一方倒地或死亡才收场退款；把对手打死的违规者仍会收到处置信件。
+- 🥊 **原版决斗走位**：斗兽双方改为分站斗兽点东西/南北两侧的固定起点，每轮互砍 4～8 下后进入 6～10 秒的冲刺绕圈，目标点限制在斗兽点 3.1 格内、离对手至少 1.9 格，路径也会绕开对手，不再站着不动对打。
+- 🐛 **抢劫负余额修复**：抢劫只按受害者的非负饭票余额结算，欠款不会因为负数 `take` 反向转移给抢劫者。
+- 🎯 **自瞄枪口修正**：修正 RimWorld 平面角度约定（0°=北、90°=东）导致的自瞄枪横向穿脸问题；左轮现在竖持在太阳穴侧，枪口顶住头部，拿枪过程从桌面横放旋转到竖持。
+- 🐛 **轮盘实弹结算崩溃修复**：实弹致死不再发生在回合 job 的 finish action 内（会回收当前 job 并引发 `Toil.Cleanup` 空引用），改为下一 tick 在顶层执行死亡，随后正常结算。
+- 🐛 **父母代付儿童借款修复**：父母代付生效的儿童不再发起囚犯借款或玩家借款；借款金额与玩家借款额度改用含父母代付的家庭可用余额计算。
+- 🧱 **斗兽点可拆**：斗兽点显式标记为可拆除，并新增右键「移除斗兽点」。
+- 🖱 **建筑按钮**：选中斗兽点或轮盘赌桌后，检视面板直接出现「组织斗兽 / 组织轮盘赌」按钮，点击即可打开仪式窗口；不再必须先选殖民者再右键。
+- 🪓 **原版处决流程**：玩家在反戈或斗兽处置中选择处决后不再立即处死，而是把囚犯切换为原版「处决囚犯」互动，由典狱长走完原版处决；自动斗兽处决也改用原版 `ExecutionUtility.DoExecutionByCut`（颈/头优先、ExecutionCut 伤害与原版音效）。
+- 🎯 **实弹头部中弹**：轮盘实弹改为优先命中大脑/头部，命中时附带血渍与枪口闪光，不再是一般的全身枪伤。
+- ✨ **Drug purchases**: chemically dependent or interested prisoners buy from colony stock and pay with their own tickets; auto-purchases cannot go into debt.
+- ✨ **Russian roulette**: two prisoners share a revolver with 1–5 loaded chambers; the loser dies, the winner takes their tickets plus a per-bullet bonus.
+- ✨ **Voluntary betting**: nearby gambling-minded prisoners choose a side and wager their own tickets; bets and match state persist in saves.
+- ✨ **Organ-sale fix**: automatic organ-sale requests now require genuine poverty and are withdrawn if the prisoner recovers financially.
+- ✨ **Faction redemption**: contact a prisoner's faction via comms; higher offers lower the success chance, with independent cooldowns from other requests.
+- ✨ **Roulette betrayal**: a prisoner may suddenly aim at their opponent for about five seconds; the letter lets you stop it (match void, all bets refunded, offender left to you) or let it play out — the opponent may seize or knock away the gun, and the shot may be a click or a live round.
+- ✨ **Voluntary flesh sale**: surgery keeps the body part, adds a vanilla permanent cut scar, removes 1 part health and yields the race's meat; repeatable until only 1 health remains.
+- ✨ **Voluntary implant sale**: prisoners can sell recoverable implants; the item is spawned and paid at half market value, with the exact implant and part locked in the request.
+- 🛠 **Deathmatch fix & full executions**: deathmatches no longer stall with the standing fighter alternating rest/wander/attack; attack and circling stages follow the vanilla Ideology duel rhythm, and the winner plays a weapon-specific (melee, ranged, or unarmed) execution animation before the loser dies on the impact frame.
+- 🎛 **Arena spot GUI**: right-click the arena spot (or a nearby prisoner) to open a full Ideology ritual-style window — portrait groups on the left, A/B role cards on the right, red blocking issues at the bottom — and pick two fighters and sparring/deathmatch without a targeter.
+- 🪑 **Roulette table & seating**: a new 2×2 roulette table uses the vanilla table texture and costs a revolver; the gun sits on the tabletop, two prisoners sit on opposite stools, and each turn the current prisoner takes the gun, shoots at their own head, and returns it after a click. Right-click the table to open the same ritual-style window and choose the number of loaded chambers.
+- 🎬 **Rare-event animations**: roulette hesitation (trembling aim), an extra self-shot after a click (which may turn out live), and betrayal aim/seize/disarm animations; the self-aim pose now puts the muzzle at the temple instead of running through the back of the head. Executions also distinguish weapon and unarmed variants.
+- 🤜 **Betrayal brawl**: an empty-chamber betrayal, a seized-gun click, or a disarm now turns into a vanilla social fight instead of instant damage; jobs are reissued every 60 ticks until one fighter is downed or dead, then the match is voided and bets are refunded. A betrayer who kills their opponent still gets the disposition letter.
+- 🥊 **Vanilla duel movement**: fighters now assemble at fixed opposite cells west/east or north/south of the spot, trade 4–8 attacks per stage, then sprint around for 6–10 seconds. Move targets stay within 3.1 cells of the spot, at least 1.9 cells from the opponent, and paths avoid the opponent — no more standing still and swinging.
+- 🐛 **Robbery negative-balance fix**: robberies only settle against the victim's non-negative ticket balance, so debt can no longer transfer to the robber through a negative `take`.
+- 🎯 **Self-aim muzzle fix**: corrected the RimWorld flat-angle convention (0° = north, 90° = east) that left the gun lying horizontally across the face; the revolver is now held vertically at the temple with the muzzle against the head, rotating from the tabletop pose during the draw.
+- 🐛 **Roulette live-round crash fix**: the lethal shot no longer kills inside the turn job's finish action (which could recycle the current job and throw a `Toil.Cleanup` null reference); death is deferred to the next top-level tick, then the match settles normally.
+- 🐛 **Parent-paid child loan fix**: children with active parent payment no longer start prisoner or player loans; loan amounts and player-loan top-ups now use the family's available balance, including supporting parents.
+- 🧱 **Arena spot deconstruct**: the arena spot is explicitly deconstructible and has a right-click "Remove arena spot" option.
+- 🖱 **Building buttons**: selecting the arena spot or roulette table now shows an "Organize fight / Organize roulette" gizmo in the inspect pane; click it to open the ritual-style window without selecting a colonist first.
+- 🪓 **Vanilla execution flow**: choosing to execute in a betrayal or arena disposition no longer kills the prisoner on the spot; it switches them to the vanilla "Execution" prisoner interaction so a warden carries out the vanilla execution. Automatic arena executions now also use vanilla `ExecutionUtility.DoExecutionByCut` (neck/head priority, ExecutionCut damage and sound).
+- 🎯 **Live-round headshot**: the live roulette round now prioritizes a brain/head hit, with blood filth and a muzzle flash instead of a generic body gunshot wound.
 
 ### v2.5.0 · 二百五纪念版 / The "250" Anniversary Edition
 - ✨ **新收费支柱「医疗费」**：囚犯被治疗按「基础服务费 + 药品市价」收费（倍率可调）；付不起且赊账关闭时由殖民地慈善买单；支持三态豁免与全员免费。

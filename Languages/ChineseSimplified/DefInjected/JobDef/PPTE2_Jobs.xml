@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PPTE2_RequestTickets.reportString>正在向派系索要饭票</PPTE2_RequestTickets.reportString>
+  <PPTE2_RouletteSeat.reportString>坐在轮盘赌桌旁</PPTE2_RouletteSeat.reportString>
+  <PPTE2_RouletteTurn.reportString>进行轮盘赌回合</PPTE2_RouletteTurn.reportString>
+  <PPTE2_RouletteAimBetrayal.reportString>举枪瞄准另一名囚犯</PPTE2_RouletteAimBetrayal.reportString>
+  <PPTE2_WatchRoulette.reportString>围观轮盘赌</PPTE2_WatchRoulette.reportString>
+  <PPTE2_ArenaCircle.reportString>与对手拉开距离</PPTE2_ArenaCircle.reportString>
+  <PPTE2_ArenaExecution.reportString>处决倒地的对手</PPTE2_ArenaExecution.reportString>
+  <PPTE2_RedeemPrisoner.reportString>协商赎回囚犯</PPTE2_RedeemPrisoner.reportString>
 </LanguageData>

@@ -135,7 +135,7 @@ namespace PrisonersPayToEat2
         }
 
         /// <summary>把白银拆成不超过堆叠上限的若干堆，空投到指定位置附近（不破坏屋顶，落地即可拾取）。</summary>
-        private static void DropSilver(Map map, IntVec3 nearPos, int silverAmount)
+        internal static void DropSilver(Map map, IntVec3 nearPos, int silverAmount)
         {
             var things = new List<Thing>();
             int left = silverAmount;

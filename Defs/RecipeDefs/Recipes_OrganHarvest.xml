@@ -69,5 +69,64 @@
       </categories>
     </fixedIngredientFilter>
   </RecipeDef>
+  <!-- 卖肉：不摘除部位，只留永久切伤疤痕并按种族产肉；可重复，血量降到 1 为止。 -->
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>PPTE2_SellFlesh</defName>
+    <label>sell flesh for tickets</label>
+    <description>Surgically take a small cut of the prisoner's flesh. The prisoner earns meal tickets and keeps the body part, but gains a permanent scar. Can be repeated until the part is reduced to 1 health.</description>
+    <workerClass>PrisonersPayToEat2.RecipeWorker_MeatSale</workerClass>
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
+    <jobString>taking flesh for tickets</jobString>
+    <workAmount>1800</workAmount>
+    <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+    <surgerySuccessChanceFactor>2</surgerySuccessChanceFactor>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
+
+  <!-- 卖植入物：每个部位一项，拆下后生成该植入物原版定义的物品。 -->
+  <RecipeDef ParentName="SurgeryFlesh">
+    <defName>PPTE2_SellImplant</defName>
+    <label>sell implant for tickets</label>
+    <description>Remove one recoverable implant from the prisoner and hand it over. The prisoner earns meal tickets worth half its market value.</description>
+    <workerClass>PrisonersPayToEat2.RecipeWorker_ImplantSale</workerClass>
+    <recipeUsers>
+      <li>Human</li>
+    </recipeUsers>
+    <jobString>removing an implant for tickets</jobString>
+    <workAmount>2500</workAmount>
+    <developmentalStageFilter>Child, Adult</developmentalStageFilter>
+    <surgerySuccessChanceFactor>2</surgerySuccessChanceFactor>
+    <ingredients>
+      <li>
+        <filter>
+          <categories>
+            <li>Medicine</li>
+          </categories>
+        </filter>
+        <count>1</count>
+      </li>
+    </ingredients>
+    <fixedIngredientFilter>
+      <categories>
+        <li>Medicine</li>
+      </categories>
+    </fixedIngredientFilter>
+  </RecipeDef>
 
 </Defs>

@@ -201,6 +201,8 @@ namespace PrisonersPayToEat2
             if (!s.enableLoans || mgr.FeatureSetting(data, SocialFeatureKind.Loan) == PPTE2SocialSetting.Deny) return;
             if (!CooldownReady(data.lastLoanAttemptTick, now, s.loanCooldownDays)) return;
             if (mgr.AvailableBalance(borrower) >= s.loanTriggerBalance) return;
+            // 父母代付生效的儿童由父母承担饭费，不再以个人名义借款（囚犯借款或玩家借款都不发）。
+            if (mgr.ChildParentPayActive(borrower)) return;
             if (mgr.HasOutstandingLoans(borrower)) return; // 已有借款不能再借，防止债务链
             data.lastLoanAttemptTick = now;
 
@@ -239,7 +241,9 @@ namespace PrisonersPayToEat2
                 return;
             }
 
-            float amount = Mathf.Min(s.maxLoanAmount, Mathf.Max(1f, s.loanTriggerBalance - mgr.Balance(borrower)));
+            // 有父母代付的儿童已在上面直接跳过，这里保留普通囚犯按自身余额（含欠款）计算的老行为。
+            float amount = Mathf.Min(s.maxLoanAmount,
+                Mathf.Max(1f, s.loanTriggerBalance - mgr.Balance(borrower)));
             float interest = mgr.LoanInterestFor(lender, borrower);
             // MakeLoan 会在赊账关闭时按贷方可动用余额封顶，返回实际放款额（0 = 贷方出不起）
             float lent = mgr.MakeLoan(borrower, lender, amount, interest);
@@ -350,8 +354,11 @@ namespace PrisonersPayToEat2
                 }
                 else if (victimDown && !robberDown)
                 {
-                    // 受害者倒地/死亡：抢劫成功，拿走开局余额的一部分
-                    float take = Mathf.Min(f.victimBalanceAtStart * s.robberyTakePercent, mgr.Balance(victim));
+                    // 受害者倒地/死亡：抢劫成功，拿走开局余额的一部分。
+                    // 负余额（欠款）不能当成"可抢的钱"：否则负数会通过 -take 反向转移给抢劫者。
+                    float start = Mathf.Max(0f, f.victimBalanceAtStart);
+                    float current = Mathf.Max(0f, mgr.Balance(victim));
+                    float take = Mathf.Clamp(Mathf.Min(start * s.robberyTakePercent, current), 0f, current);
                     if (take > 0.01f)
                     {
                         mgr.AddTickets(victim, -take);

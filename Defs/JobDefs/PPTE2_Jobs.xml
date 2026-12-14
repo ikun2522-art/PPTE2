@@ -7,4 +7,45 @@
     <reportString>requesting meal tickets</reportString>
     <casualInterruptible>true</casualInterruptible>
   </JobDef>
+  <!-- v2.5.1 轮盘赌 -->
+  <JobDef>
+    <defName>PPTE2_RouletteSeat</defName>
+    <driverClass>PrisonersPayToEat2.JobDriver_RouletteSeat</driverClass>
+    <reportString>sitting at the roulette table</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>PPTE2_RouletteTurn</defName>
+    <driverClass>PrisonersPayToEat2.JobDriver_RouletteTurn</driverClass>
+    <reportString>taking a roulette turn</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+  </JobDef>
+  <!-- 斗兽场：拉开绕圈 / 倒地处决 -->
+  <JobDef>
+    <defName>PPTE2_ArenaCircle</defName>
+    <driverClass>PrisonersPayToEat2.JobDriver_ArenaCircle</driverClass>
+    <reportString>circling an opponent</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+  </JobDef>
+  <JobDef>
+    <defName>PPTE2_ArenaExecution</defName>
+    <driverClass>PrisonersPayToEat2.JobDriver_ArenaExecution</driverClass>
+    <reportString>executing a downed opponent</reportString>
+    <casualInterruptible>false</casualInterruptible>
+    <alwaysShowWeapon>true</alwaysShowWeapon>
+  </JobDef>
+  <JobDef>
+    <defName>PPTE2_RouletteAimBetrayal</defName>
+    <driverClass>PrisonersPayToEat2.JobDriver_RouletteBetrayalAim</driverClass>
+    <reportString>aiming at another prisoner</reportString>
+    <casualInterruptible>false</casualInterruptible>
+  </JobDef>
+  <JobDef>
+    <defName>PPTE2_RedeemPrisoner</defName>
+    <driverClass>PrisonersPayToEat2.JobDriver_RedeemPrisoner</driverClass>
+    <reportString>negotiating a prisoner redemption</reportString>
+    <casualInterruptible>true</casualInterruptible>
+  </JobDef>
 </Defs>

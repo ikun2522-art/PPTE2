@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <PPTE2_RequestTickets.reportString>派閥に食券を要求している</PPTE2_RequestTickets.reportString>
+  <PPTE2_RouletteSeat.reportString>ルーレットテーブルに座っている</PPTE2_RouletteSeat.reportString>
+  <PPTE2_RouletteTurn.reportString>ルーレットの手番を行っている</PPTE2_RouletteTurn.reportString>
+  <PPTE2_RouletteAimBetrayal.reportString>別の囚人に銃を向けている</PPTE2_RouletteAimBetrayal.reportString>
+  <PPTE2_WatchRoulette.reportString>ルーレットを見物している</PPTE2_WatchRoulette.reportString>
+  <PPTE2_ArenaCircle.reportString>相手と距離を取っている</PPTE2_ArenaCircle.reportString>
+  <PPTE2_ArenaExecution.reportString>倒れた相手を処刑している</PPTE2_ArenaExecution.reportString>
+  <PPTE2_RedeemPrisoner.reportString>囚人の身請けを交渉している</PPTE2_RedeemPrisoner.reportString>
 </LanguageData>

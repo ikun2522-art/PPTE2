@@ -26,6 +26,7 @@ namespace PrisonersPayToEat2
             public int units = 1;      // 估算份数（用于前置拦截判断；尸体等堆叠不变的场景也用它计费）
             public int stackBefore;    // 进食前的堆叠数，用于事后精确算份数
             public bool consumable;    // 前缀时可正常食用（未被销毁、未在燃烧）
+            public bool drugPurchase; // v2.5.1：自主购买的成瘾品，严格付款且不允许赊账
             public bool applicable;
             public float TicketCost => unitCost * units;
         }
@@ -76,17 +77,18 @@ namespace PrisonersPayToEat2
             evt.units = CountUnits.Estimate(ingester, __instance);
             evt.stackBefore = __instance.stackCount;
             evt.consumable = !__instance.Destroyed && __instance.IngestibleNow;
+            evt.drugPurchase = DrugPurchaseSystem.TryGetPurchase(ingester, __instance, out evt.unitCost);
+            if (evt.drugPurchase) evt.units = 1;
 
-            // 赊账关闭且买不起这顿饭：拦下进食。Thing.Ingested 内部才销毁食物，
-            // 前缀直接跳过 = 食物保留、不加营养，囚犯只是吃不到（不会浪费饭）。
-            // 儿童可动用父母的饭票（可用余额 = 自己 + 在押父母），因此用可用余额判断。
-            if (!PrisonersPayToEat2Mod.Settings.allowMealDebt)
+            // 成瘾品交易永远要求实际付款；普通食物才遵循赊账设置。
+            if (evt.drugPurchase || !PrisonersPayToEat2Mod.Settings.allowMealDebt)
             {
                 var mgr = PrisonersPayToEat2Manager.Current;
                 float available = mgr?.AvailableBalance(ingester) ?? 0f;
                 if (available < evt.TicketCost)
                 {
-                    NotifyBlocked(ingester, evt.TicketCost, available);
+                    if (evt.drugPurchase) DrugPurchaseSystem.NotifyBlocked(ingester, evt.TicketCost);
+                    else NotifyBlocked(ingester, evt.TicketCost, available);
                     return false;
                 }
             }
@@ -130,15 +132,24 @@ namespace PrisonersPayToEat2
             else units = evt.units;                                                  // 堆叠未变（尸体等）
 
             float cost = evt.unitCost * units;
+            if (evt.drugPurchase) { units = 1; cost = evt.unitCost; }
             float available = mgr.AvailableBalance(ingester);
 
             if (available >= cost)
             {
                 mgr.PayWithSupport(ingester, cost);
+                if (evt.drugPurchase) DrugPurchaseSystem.CompletePurchase(ingester);
                 if (ingester.Spawned)
                     MoteMaker.ThrowText(ingester.DrawPos, ingester.Map, "-" + cost.ToString("0.##"), new Color(1f, 0.7f, 0.3f));
                 if (PrisonersPayToEat2Mod.Settings.logVerbose)
                     Log.Message($"[PPTE2] {ingester.LabelShortCap} ate {units}x {__instance.LabelNoCount} for {cost:0.##} tickets. balance={mgr.Balance(ingester):0.##}");
+                return;
+            }
+
+            // 成瘾品交易不允许欠款；正常情况下前缀已拦住，这里仅处理摄入瞬间的余额变化。
+            if (evt.drugPurchase)
+            {
+                DrugPurchaseSystem.NotifyBlocked(ingester, cost);
                 return;
             }
 
@@ -218,6 +229,8 @@ namespace PrisonersPayToEat2
             var s = PrisonersPayToEat2Mod.Settings;
             if (s.ignoreDuringRiot && (ingester.MentalStateDef != null || InPrisonBreak(ingester)))
                 return false;
+            // v2.5.1：仅对本次自主购买登记的成瘾品收费，其他药物的药品方案行为保持原样。
+            if (DrugPurchaseSystem.TryGetPurchase(ingester, food, out ticketCost)) return true;
             if (!IsChargeableFood(food.def)) return false;
             // 免付费：每囚犯豁免 / 全局豁免（任何食物免费、尸体免费、营养膏免费）
             if (PrisonersPayToEat2Manager.Current?.IsExempt(ingester, FeeCategory.Food, food.def) == true)

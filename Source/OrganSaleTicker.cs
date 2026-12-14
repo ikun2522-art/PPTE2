@@ -54,23 +54,73 @@ namespace PrisonersPayToEat2
                     if (pawn.needs?.food == null) continue;
 
                     var d = mgr.DataFor(pawn);
-                    if (d.organSaleRequested) continue;                 // 已在等玩家决定
+                    if (d == null) continue;
+                    // 已有任何待批的自愿交易：复查是否仍然成立，旧请求失效后自动作废。
+                    if (d.organSaleRequested)
+                    {
+                        // 等待批准期间已经脱贫或吃上饭：旧请求自动失效，避免有钱仍被安排卖器官。
+                        if (!WantsToSellOrgan(pawn, mgr))
+                        {
+                            d.organSaleRequested = false;
+                            d.organSaleRequestedKey = null;
+                        }
+                        continue;
+                    }
+                    if (d.fleshSaleRequested)
+                    {
+                        var part = BodySaleHelper.PartByIndex(pawn, d.fleshSaleRequestedPartIndex);
+                        if (!WantsToSellBodyPart(pawn, mgr) || part == null
+                            || !BodySaleHelper.IsSellableFleshPart(pawn, part))
+                        {
+                            d.fleshSaleRequested = false;
+                            d.fleshSaleRequestedPartIndex = -1;
+                        }
+                        continue;
+                    }
+                    if (d.implantSaleRequested)
+                    {
+                        if (!WantsToSellBodyPart(pawn, mgr) || mgr.ImplantSaleRequestHediff(pawn) == null)
+                        {
+                            d.implantSaleRequested = false;
+                            d.implantSaleRequestedDefName = null;
+                            d.implantSaleRequestedPartIndex = -1;
+                        }
+                        continue;
+                    }
                     if (now <= d.organSaleDeniedUntilTick) continue;    // 被拒绝后的冷却
+                    if (now <= d.bodySaleDeniedUntilTick) continue;
                     if (!askNow) continue;
-                    if (!WantsToSellOrgan(pawn, mgr)) continue;
+                    if (!WantsToSellBodyPart(pawn, mgr)) continue;
                     if (!Rand.Chance(AskChance)) continue;
 
-                    string organKey;
-                    if (!mgr.CanSellOrgan(pawn, out organKey)) continue;
-                    mgr.RequestOrganSale(pawn, organKey);
+                    // 卖什么由囚犯自己决定：能卖的前提下随机挑一种（没有次数上限的卖肉也参与）。
+                    bool canOrgan = mgr.CanSellOrgan(pawn, out string organKey);
+                    bool canFlesh = mgr.CanSellFlesh(pawn, out BodyPartRecord fleshPart);
+                    bool canImplant = mgr.CanSellImplant(pawn, out Hediff implantHediff);
+                    int count = (canOrgan ? 1 : 0) + (canFlesh ? 1 : 0) + (canImplant ? 1 : 0);
+                    if (count == 0) continue;
+                    int pick = Rand.Range(0, count);
+                    if (canOrgan && pick-- == 0) { mgr.RequestOrganSale(pawn, organKey); continue; }
+                    if (canFlesh && pick-- == 0) { mgr.RequestFleshSale(pawn, fleshPart); continue; }
+                    if (canImplant) mgr.RequestImplantSale(pawn, implantHediff);
                 }
             }
         }
 
-        /// <summary>快饿死或已经欠账，才会想到卖器官。</summary>
-        private static bool WantsToSellOrgan(Pawn pawn, PrisonersPayToEat2Manager mgr)
+        /// <summary>快饿死或已经欠账，才会想到卖身上的东西；具体卖什么由 TickBody 决定。</summary>
+        internal static bool WantsToSellBodyPart(Pawn pawn, PrisonersPayToEat2Manager mgr)
         {
+            if (pawn?.needs?.food == null) return false;
             if (pawn.needs.food.CurLevelPercentage > HungryThreshold) return false;
+            // 自愿卖身上的东西是贫困囚犯的救命手段，不是有钱囚犯的副业；儿童包含父母可代付余额。
+            if (mgr.AvailableBalance(pawn) >= PrisonersPayToEat2Mod.Settings.organSaleTriggerBalance) return false;
+            return true;
+        }
+
+        /// <summary>快饿死或已经欠账，才会想到卖器官。</summary>
+        internal static bool WantsToSellOrgan(Pawn pawn, PrisonersPayToEat2Manager mgr)
+        {
+            if (!WantsToSellBodyPart(pawn, mgr)) return false;
             if (!mgr.CanHarvestOrgans(pawn)) return false;
             return true;
         }

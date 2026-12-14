@@ -6,7 +6,7 @@
     <defName>PPTE2_ArenaSpot</defName>
     <label>arena spot</label>
     <description>Designates a spot for prisoner arena fights. Organized fighters walk here before the bout begins; nearby prisoners gather to watch. Build it inside the prison area so the fighters can reach it.</description>
-    <thingClass>Building</thingClass>
+    <thingClass>PrisonersPayToEat2.Building_ArenaSpot</thingClass>
     <category>Building</category>
     <graphicData>
       <texPath>Things/Building/Misc/PartySpot</texPath>
@@ -25,6 +25,9 @@
     <passability>Standable</passability>
     <building>
       <ai_chillDestination>false</ai_chillDestination>
+      <!-- 斗兽点是玩家建筑：即使只有 0 建造量和无血量，也必须允许拆除。 -->
+      <alwaysDeconstructible>true</alwaysDeconstructible>
+      <deconstructible>true</deconstructible>
     </building>
   </ThingDef>
 </Defs>

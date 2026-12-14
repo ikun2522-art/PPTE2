@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+  <ThoughtDef>
+    <defName>PPTE2_RouletteWinner</defName>
+    <label>roulette survivor</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>3</durationDays>
+    <stages>
+      <li>
+        <label>roulette survivor</label>
+        <description>The chamber clicked empty and I walked away with everything. Death missed me today.</description>
+        <baseMoodEffect>8</baseMoodEffect>
+        <baseOpinionOffset>-20</baseOpinionOffset>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>PPTE2_RouletteSpectator</defName>
+    <label>watched Russian roulette</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>1</durationDays>
+    <stages>
+      <li>
+        <label>watched Russian roulette</label>
+        <description>Six chambers, one revolver, and a dead man. What a way to spend an evening.</description>
+        <baseMoodEffect>3</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>PPTE2_RouletteBetWin</defName>
+    <label>won the prison bet</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stages>
+      <li>
+        <label>won the prison bet</label>
+        <description>I backed the right prisoner and the tickets came rolling in.</description>
+        <baseMoodEffect>4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+  <ThoughtDef>
+    <defName>PPTE2_RouletteBetLose</defName>
+    <label>lost the prison bet</label>
+    <thoughtClass>Thought_Memory</thoughtClass>
+    <durationDays>2</durationDays>
+    <stages>
+      <li>
+        <label>lost the prison bet</label>
+        <description>I backed the wrong horse. My tickets are gone.</description>
+        <baseMoodEffect>-4</baseMoodEffect>
+      </li>
+    </stages>
+  </ThoughtDef>
+</Defs>

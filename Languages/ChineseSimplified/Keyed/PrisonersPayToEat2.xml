@@ -173,7 +173,7 @@
   <PPTE2_OrganSaleRejected>你拒绝了 {0} 的卖器官请求。</PPTE2_OrganSaleRejected>
   <PPTE2_OrganSaleNoLongerPossible>{0} 已无法进行该手术（器官已摘除或状态改变），请求失效。</PPTE2_OrganSaleNoLongerPossible>
 
-  <!-- 内置囚犯劳工系统（v2.3+） -->
+  <!-- 内置囚犯劳工系统（+） -->
   <PPTE2_TabPrisonWork>囚犯工作</PPTE2_TabPrisonWork>
   <PPTE2_EnableBuiltinLabor>启用内置囚犯劳工系统（未安装 Prison Labor 时生效）</PPTE2_EnableBuiltinLabor>
   <PPTE2_BuiltinLaborDisabledByPL>已检测到 Prison Labor：内置劳工系统已停用，囚犯工作分配由 Prison Labor 管理。饭票工资结算不受影响。</PPTE2_BuiltinLaborDisabledByPL>
@@ -204,7 +204,7 @@
   <PPTE2_WorkSettingsTitle>工作</PPTE2_WorkSettingsTitle>
   <PPTE2_FeatureWork>强制工作</PPTE2_FeatureWork>
 
-  <!-- v2.3.1: 派系索要 -->
+  <!-- : 派系索要 -->
   <PPTE2_TabRequest>派系索要</PPTE2_TabRequest>
   <PPTE2_EnableFactionRequest>启用派系索要（通讯台）</PPTE2_EnableFactionRequest>
   <PPTE2_EnableCellAutoRequest>牢房内没钱的囚犯自动向派系索要</PPTE2_EnableCellAutoRequest>
@@ -231,7 +231,7 @@
   <PPTE2_RequestSucceededLetter>派系送来了生活费</PPTE2_RequestSucceededLetter>
   <PPTE2_RequestSucceededText>{0}的所属派系（{1}）答应了请求，空投来 {2} 白银，{0}同时获得 {3} {4}。</PPTE2_RequestSucceededText>
 
-  <!-- v2.3.1: 娱乐 -->
+  <!-- : 娱乐 -->
   <PPTE2_TabJoyHygiene>娱乐与卫生</PPTE2_TabJoyHygiene>
   <PPTE2_EnablePrisonerJoyNeed>启用囚犯娱乐需求条</PPTE2_EnablePrisonerJoyNeed>
   <PPTE2_EnableJoyFees>囚犯使用娱乐建筑收费</PPTE2_EnableJoyFees>
@@ -242,7 +242,7 @@
   <PPTE2_JoyOnCredit>{0} 娱乐时欠下 {1} {2}。</PPTE2_JoyOnCredit>
   <PPTE2_JoyBlocked>{0} 付不起娱乐费（需要 {1} {2}，只有 {3}），没有去娱乐。</PPTE2_JoyBlocked>
 
-  <!-- v2.3.1: 卫生 -->
+  <!-- : 卫生 -->
   <PPTE2_EnableHygieneFees>启用卫生费（上厕所/洗澡按水电消耗收费）</PPTE2_EnableHygieneFees>
   <PPTE2_WaterPricePerLiter>水费：每升 {0} {1}</PPTE2_WaterPricePerLiter>
   <PPTE2_PowerPricePerWd>电费：每 Wd {0} {1}</PPTE2_PowerPricePerWd>
@@ -250,7 +250,7 @@
   <PPTE2_HygieneHint>仅在安装卫生与温控模组后生效：囚犯上厕所、洗澡按实际水电消耗缴纳{0}。付不起的囚犯会被禁止使用——会一直憋尿直到憋不住，或忍着不洗；如果牢房活动区能够到河流，仍可去河里免费洗澡。卫生费不走赊账。</PPTE2_HygieneHint>
   <PPTE2_HygieneBlocked>{0} 付不起卫生费（需要 {1} {2}，只有 {3}），只能忍着。</PPTE2_HygieneBlocked>
 
-  <!-- v2.3.1: 免付费 -->
+  <!-- : 免付费 -->
   <PPTE2_FeeExemptTitle>免付费</PPTE2_FeeExemptTitle>
   <PPTE2_FreeAllFood>吃任何食物免费</PPTE2_FreeAllFood>
   <PPTE2_FreeJoyAll>所有囚犯免娱乐费</PPTE2_FreeJoyAll>
@@ -261,11 +261,11 @@
   <PPTE2_FeeJoy>娱乐费</PPTE2_FeeJoy>
   <PPTE2_FeeHygiene>卫生费</PPTE2_FeeHygiene>
 
-  <!-- v2.4.4: 首次捕获教学信 -->
+  <!-- : 首次捕获教学信 -->
   <PPTE2_TutorialLabel>新囚犯：{0}经济</PPTE2_TutorialLabel>
   <PPTE2_TutorialText>这名囚犯从此要为殖民地的食物付费——每顿饭都会从其{0}余额中扣除，余额不足时会挨饿（或在设置中允许赊账）。\n\n{0}从哪来：让囚犯工作赚取工资（内置劳工系统默认开启，也可安装 Prison Labor），或由你手动发放。囚犯还会主动请求卖出一颗肾/一叶肺来换取{0}。\n\n在哪管理：底部「囚犯」标签页总览所有囚犯的余额与工作；选中单个囚犯后点其「囚犯{0}」按钮，可发放/扣除{0}、批准赎身等请求。余额也会显示在囚犯的健康页。\n\n想把活留给囚犯干？在「建筑规划→区域」里划定「囚犯劳作区」，殖民者就不会在区域内工作。</PPTE2_TutorialText>
 
-  <!-- v2.4.4: 囚犯标签页经济概览条 -->
+  <!-- : 囚犯标签页经济概览条 -->
   <PPTE2_SummaryPrisoners>在押 {0} 人</PPTE2_SummaryPrisoners>
   <PPTE2_SummaryTickets>流通 {0} {1}</PPTE2_SummaryTickets>
   <PPTE2_SummaryCantAfford>{0} 人吃不起饭</PPTE2_SummaryCantAfford>
@@ -275,16 +275,16 @@
   <PPTE2_PendingOrgan>卖器官</PPTE2_PendingOrgan>
   <PPTE2_PendingLoan>借款</PPTE2_PendingLoan>
 
-  <!-- v2.4.4: 囚犯菜单 / 警报 -->
+  <!-- : 囚犯菜单 / 警报 -->
   <PPTE2_MenuPendingHeader>待处理请求</PPTE2_MenuPendingHeader>
   <PPTE2_AlertNoFoodAdvice>解决办法：\n• 选中囚犯，用「囚犯{0}」按钮手动发放一些{0}；\n• 确认囚犯的工作开关已打开、有可达的工作点，让其打工赚{0}；\n• 或在 MOD 设置中开启「允许赊账吃饭」，让囚犯先欠着。</PPTE2_AlertNoFoodAdvice>
 
-  <!-- v2.4.4: 待批请求的信封标题 -->
+  <!-- : 待批请求的信封标题 -->
   <PPTE2_PlayerLoanRequestLetterLabel>囚犯借款请求</PPTE2_PlayerLoanRequestLetterLabel>
   <PPTE2_OrganSaleRequestLetterLabel>囚犯卖器官请求</PPTE2_OrganSaleRequestLetterLabel>
   <PPTE2_RansomRequestLetterLabel>囚犯赎身请求</PPTE2_RansomRequestLetterLabel>
 
-  <!-- v2.4.5: 模组联动设置 -->
+  <!-- : 模组联动设置 -->
   <PPTE2_ModCompatTitle>模组联动（安装对应 MOD 后生效）</PPTE2_ModCompatTitle>
   <PPTE2_EnableGenevaCompat>联动 Geneva Checklist：战犯清单登记（卖器官/强迫劳动/债务饥饿/监狱暴力）</PPTE2_EnableGenevaCompat>
   <PPTE2_EnableRimTalkCompat>联动 RimTalk：囚犯 AI 对话（吃不起饭/赎身/卖器官/乞讨/借款/抢劫时开口）</PPTE2_EnableRimTalkCompat>
@@ -293,30 +293,30 @@
   <PPTE2_ModCompatHint>联动均为软兼容：未安装对应 MOD 时自动停用，不影响其他功能。RimTalk 对话每次触发都会消耗其 API 额度，已按事件类型逐囚犯冷却节流。</PPTE2_ModCompatHint>
 
 
-  <!-- ===== v2.5.0 · Medical ===== -->
+  <!-- =====  · Medical ===== -->
 
-  <!-- ===== v2.5.0 医疗费（U1） ===== -->
+  <!-- =====  医疗费（U1） ===== -->
   <!-- {0}=病人名 {1}=费用 {2}=货币名 -->
   <PPTE2_MedicalFeeCharged>{0} 接受了治疗，支付 {1} 张{2}。</PPTE2_MedicalFeeCharged>
   <!-- 慈善放行飘字：{0}=被免除的费用 {1}=货币名 -->
   <PPTE2_MedicalCharityMote>慈善免单 {0} {1}</PPTE2_MedicalCharityMote>
 
-  <!-- ===== v2.5.0 自动救济（U5） ===== -->
+  <!-- =====  自动救济（U5） ===== -->
   <!-- {0}=囚犯名 {1}=发放额 {2}=货币名 -->
   <PPTE2_AutoReliefGiven>自动救济：{0} 的余额见底，发放了 {1} 张{2}。</PPTE2_AutoReliefGiven>
 
-  <!-- ===== v2.5.0 · Fines ===== -->
+  <!-- =====  · Fines ===== -->
 
-  <!-- v2.5.0 罚款系统（U2）。参数：{0}=囚犯名 {1}=金额 {2}=饭票名称（PPTEName.Ticket，玩家可自定义） -->
+  <!--  罚款系统（U2）。参数：{0}=囚犯名 {1}=金额 {2}=饭票名称（PPTEName.Ticket，玩家可自定义） -->
   <PPTE2_FineEscapeMsg>{0} 参与越狱，被罚款 {1} {2}。</PPTE2_FineEscapeMsg>
   <PPTE2_FineAssaultMsg>{0} 袭击殖民者，被罚款 {1} {2}。</PPTE2_FineAssaultMsg>
   <PPTE2_FineBerserkMsg>{0} 精神崩溃发狂，被罚款 {1} {2}。</PPTE2_FineBerserkMsg>
 
-  <!-- ===== v2.5.0 · Settings ===== -->
+  <!-- =====  · Settings ===== -->
 
-  <!-- ============ v2.5.0 设置窗口：第 8 标签页 + 短标签 ============ -->
+  <!-- ============  设置窗口：第 8 标签页 + 短标签 ============ -->
   <!-- 8 个标签平分宽度，旧的长标签键保留不用，这里统一提供短文案 -->
-  <PPTE2_TabV250>v2.5</PPTE2_TabV250>
+  <PPTE2_TabManagement>监狱管理</PPTE2_TabManagement>
   <PPTE2_TabShort_General>综合</PPTE2_TabShort_General>
   <PPTE2_TabShort_WorkWages>工资</PPTE2_TabShort_WorkWages>
   <PPTE2_TabShort_FoodPrices>食物</PPTE2_TabShort_FoodPrices>
@@ -326,87 +326,87 @@
   <PPTE2_TabShort_JoyHygiene>娱乐卫生</PPTE2_TabShort_JoyHygiene>
 
   <!-- 分区标题 -->
-  <PPTE2_V250_SecMedical>医疗费</PPTE2_V250_SecMedical>
-  <PPTE2_V250_SecFines>罚款与满勤奖</PPTE2_V250_SecFines>
-  <PPTE2_V250_SecMealWage>伙食与工资</PPTE2_V250_SecMealWage>
-  <PPTE2_V250_SecRelief>自动救济</PPTE2_V250_SecRelief>
-  <PPTE2_V250_SecUnderground>地下秩序（二五仔 / 狱霸）</PPTE2_V250_SecUnderground>
-  <PPTE2_V250_SecArena>斗兽场</PPTE2_V250_SecArena>
+  <PPTE2_Management_SecMedical>医疗费</PPTE2_Management_SecMedical>
+  <PPTE2_Management_SecFines>罚款与满勤奖</PPTE2_Management_SecFines>
+  <PPTE2_Management_SecMealWage>伙食与工资</PPTE2_Management_SecMealWage>
+  <PPTE2_Management_SecRelief>自动救济</PPTE2_Management_SecRelief>
+  <PPTE2_Management_SecUnderground>地下秩序（二五仔 / 狱霸）</PPTE2_Management_SecUnderground>
+  <PPTE2_Management_SecArena>斗兽场</PPTE2_Management_SecArena>
 
   <!-- 分区 1：医疗费（{0} = 饭票名 / 当前值） -->
-  <PPTE2_V250_EnableMedicalFees>启用医疗费</PPTE2_V250_EnableMedicalFees>
-  <PPTE2_V250_EnableMedicalFeesTip>囚犯被治疗时收费：基础服务费 + 药品按市场价折算{0}。付不起且赊账关闭时免费（殖民地慈善）。默认：开。</PPTE2_V250_EnableMedicalFeesTip>
-  <PPTE2_V250_MedicalFeeMultiplier>医疗费倍率：{0} 倍</PPTE2_V250_MedicalFeeMultiplier>
-  <PPTE2_V250_MedicalFeeMultiplierTip>所有医疗费（服务费 + 药品费）乘以此倍率。范围 0~3，默认 1.0。</PPTE2_V250_MedicalFeeMultiplierTip>
-  <PPTE2_V250_MedicalTendFee>每次治疗服务费（{0}）</PPTE2_V250_MedicalTendFee>
-  <PPTE2_V250_MedicalTendFeeTip>每次治疗（tend）收取的基础服务费，药品费用另计。默认 1。0 = 只收药品费。</PPTE2_V250_MedicalTendFeeTip>
-  <PPTE2_V250_FreeMedicalAll>全员免医疗费</PPTE2_V250_FreeMedicalAll>
-  <PPTE2_V250_FreeMedicalAllTip>勾选后所有囚犯治疗免费。按囚犯单独豁免在“配置囚犯”窗口设置。默认：关。</PPTE2_V250_FreeMedicalAllTip>
+  <PPTE2_Management_EnableMedicalFees>启用医疗费</PPTE2_Management_EnableMedicalFees>
+  <PPTE2_Management_EnableMedicalFeesTip>囚犯被治疗时收费：基础服务费 + 药品按市场价折算{0}。付不起且赊账关闭时免费（殖民地慈善）。默认：开。</PPTE2_Management_EnableMedicalFeesTip>
+  <PPTE2_Management_MedicalFeeMultiplier>医疗费倍率：{0} 倍</PPTE2_Management_MedicalFeeMultiplier>
+  <PPTE2_Management_MedicalFeeMultiplierTip>所有医疗费（服务费 + 药品费）乘以此倍率。范围 0~3，默认 1.0。</PPTE2_Management_MedicalFeeMultiplierTip>
+  <PPTE2_Management_MedicalTendFee>每次治疗服务费（{0}）</PPTE2_Management_MedicalTendFee>
+  <PPTE2_Management_MedicalTendFeeTip>每次治疗（tend）收取的基础服务费，药品费用另计。默认 1。0 = 只收药品费。</PPTE2_Management_MedicalTendFeeTip>
+  <PPTE2_Management_FreeMedicalAll>全员免医疗费</PPTE2_Management_FreeMedicalAll>
+  <PPTE2_Management_FreeMedicalAllTip>勾选后所有囚犯治疗免费。按囚犯单独豁免在“配置囚犯”窗口设置。默认：关。</PPTE2_Management_FreeMedicalAllTip>
 
   <!-- 分区 2：罚款与满勤奖（{0} = 饭票名） -->
-  <PPTE2_V250_EnableFines>启用罚款</PPTE2_V250_EnableFines>
-  <PPTE2_V250_EnableFinesTip>囚犯越狱 / 袭击殖民者 / 发狂时扣除{0}；余额不足记为欠款。默认：开。</PPTE2_V250_EnableFinesTip>
-  <PPTE2_V250_FineEscapeAttempt>越狱罚款（{0}）</PPTE2_V250_FineEscapeAttempt>
-  <PPTE2_V250_FineEscapeAttemptTip>参与越狱（发起或响应）的罚款。默认 30。0 = 该项不罚。</PPTE2_V250_FineEscapeAttemptTip>
-  <PPTE2_V250_FineAssaultColonist>袭击殖民者罚款（{0}）</PPTE2_V250_FineAssaultColonist>
-  <PPTE2_V250_FineAssaultColonistTip>主动攻击殖民者或奴隶的罚款。默认 20。0 = 该项不罚。</PPTE2_V250_FineAssaultColonistTip>
-  <PPTE2_V250_FineBerserk>发狂罚款（{0}）</PPTE2_V250_FineBerserk>
-  <PPTE2_V250_FineBerserkTip>精神崩溃发狂的罚款。默认 10。0 = 该项不罚。</PPTE2_V250_FineBerserkTip>
-  <PPTE2_V250_EnableGoodBehaviorBonus>启用满勤奖</PPTE2_V250_EnableGoodBehaviorBonus>
-  <PPTE2_V250_EnableGoodBehaviorBonusTip>全天有工作收入且当天无罚单的囚犯，次日发放{0}奖励。默认：开。</PPTE2_V250_EnableGoodBehaviorBonusTip>
-  <PPTE2_V250_GoodBehaviorBonusPerDay>满勤奖金额（{0}/天）</PPTE2_V250_GoodBehaviorBonusPerDay>
-  <PPTE2_V250_GoodBehaviorBonusPerDayTip>每个符合条件的满勤日发放的金额。默认 5。</PPTE2_V250_GoodBehaviorBonusPerDayTip>
+  <PPTE2_Management_EnableFines>启用罚款</PPTE2_Management_EnableFines>
+  <PPTE2_Management_EnableFinesTip>囚犯越狱 / 袭击殖民者 / 发狂时扣除{0}；余额不足记为欠款。默认：开。</PPTE2_Management_EnableFinesTip>
+  <PPTE2_Management_FineEscapeAttempt>越狱罚款（{0}）</PPTE2_Management_FineEscapeAttempt>
+  <PPTE2_Management_FineEscapeAttemptTip>参与越狱（发起或响应）的罚款。默认 30。0 = 该项不罚。</PPTE2_Management_FineEscapeAttemptTip>
+  <PPTE2_Management_FineAssaultColonist>袭击殖民者罚款（{0}）</PPTE2_Management_FineAssaultColonist>
+  <PPTE2_Management_FineAssaultColonistTip>主动攻击殖民者或奴隶的罚款。默认 20。0 = 该项不罚。</PPTE2_Management_FineAssaultColonistTip>
+  <PPTE2_Management_FineBerserk>发狂罚款（{0}）</PPTE2_Management_FineBerserk>
+  <PPTE2_Management_FineBerserkTip>精神崩溃发狂的罚款。默认 10。0 = 该项不罚。</PPTE2_Management_FineBerserkTip>
+  <PPTE2_Management_EnableGoodBehaviorBonus>启用满勤奖</PPTE2_Management_EnableGoodBehaviorBonus>
+  <PPTE2_Management_EnableGoodBehaviorBonusTip>全天有工作收入且当天无罚单的囚犯，次日发放{0}奖励。默认：开。</PPTE2_Management_EnableGoodBehaviorBonusTip>
+  <PPTE2_Management_GoodBehaviorBonusPerDay>满勤奖金额（{0}/天）</PPTE2_Management_GoodBehaviorBonusPerDay>
+  <PPTE2_Management_GoodBehaviorBonusPerDayTip>每个符合条件的满勤日发放的金额。默认 5。</PPTE2_Management_GoodBehaviorBonusPerDayTip>
 
   <!-- 分区 3：伙食与工资（标签 {0} = 饭票名或百分比） -->
-  <PPTE2_V250_DefaultMealMaxPrice>默认单餐价格上限（{0}）</PPTE2_V250_DefaultMealMaxPrice>
-  <PPTE2_V250_DefaultMealMaxPriceTip>囚犯单餐最多花费的{0}，超过则改选更便宜的食物。0 = 不限。个人覆盖在“配置囚犯”窗口设置。默认 0。</PPTE2_V250_DefaultMealMaxPriceTip>
-  <PPTE2_V250_SkillWageBonus>技能工资加成：每级 {0}%</PPTE2_V250_SkillWageBonus>
-  <PPTE2_V250_SkillWageBonusTip>囚犯打工工资按其工作相关技能等级加成，每级 +{0}% 中的此百分比。范围 0~20%/级，0 = 关闭。默认 5%/级。</PPTE2_V250_SkillWageBonusTip>
+  <PPTE2_Management_DefaultMealMaxPrice>默认单餐价格上限（{0}）</PPTE2_Management_DefaultMealMaxPrice>
+  <PPTE2_Management_DefaultMealMaxPriceTip>囚犯单餐最多花费的{0}，超过则改选更便宜的食物。0 = 不限。个人覆盖在“配置囚犯”窗口设置。默认 0。</PPTE2_Management_DefaultMealMaxPriceTip>
+  <PPTE2_Management_SkillWageBonus>技能工资加成：每级 {0}%</PPTE2_Management_SkillWageBonus>
+  <PPTE2_Management_SkillWageBonusTip>囚犯打工工资按其工作相关技能等级加成。范围 0~20%/级，0 = 关闭。默认 5%/级。</PPTE2_Management_SkillWageBonusTip>
 
   <!-- 分区 4：自动救济（{0} = 饭票名 / 天数） -->
-  <PPTE2_V250_EnableAutoRelief>启用自动救济（自动发放{0}）</PPTE2_V250_EnableAutoRelief>
-  <PPTE2_V250_EnableAutoReliefTip>余额低于门槛的囚犯自动发放救济{0}。默认：关（自动发钱应由玩家主动选择）。</PPTE2_V250_EnableAutoReliefTip>
-  <PPTE2_V250_AutoReliefThreshold>救济触发余额（{0}）</PPTE2_V250_AutoReliefThreshold>
-  <PPTE2_V250_AutoReliefThresholdTip>囚犯余额低于此值时触发救济。默认 3。</PPTE2_V250_AutoReliefThresholdTip>
-  <PPTE2_V250_AutoReliefAmount>每次救济金额（{0}）</PPTE2_V250_AutoReliefAmount>
-  <PPTE2_V250_AutoReliefAmountTip>每次发放的{0}数量。默认 5。</PPTE2_V250_AutoReliefAmountTip>
-  <PPTE2_V250_AutoReliefCooldown>救济冷却：{0} 天</PPTE2_V250_AutoReliefCooldown>
-  <PPTE2_V250_AutoReliefCooldownTip>同一囚犯两次救济的最小间隔。范围 0.5~5 天，默认 1 天。</PPTE2_V250_AutoReliefCooldownTip>
+  <PPTE2_Management_EnableAutoRelief>启用自动救济（自动发放{0}）</PPTE2_Management_EnableAutoRelief>
+  <PPTE2_Management_EnableAutoReliefTip>余额低于门槛的囚犯自动发放救济{0}。默认：关（自动发钱应由玩家主动选择）。</PPTE2_Management_EnableAutoReliefTip>
+  <PPTE2_Management_AutoReliefThreshold>救济触发余额（{0}）</PPTE2_Management_AutoReliefThreshold>
+  <PPTE2_Management_AutoReliefThresholdTip>囚犯余额低于此值时触发救济。默认 3。</PPTE2_Management_AutoReliefThresholdTip>
+  <PPTE2_Management_AutoReliefAmount>每次救济金额（{0}）</PPTE2_Management_AutoReliefAmount>
+  <PPTE2_Management_AutoReliefAmountTip>每次发放的{0}数量。默认 5。</PPTE2_Management_AutoReliefAmountTip>
+  <PPTE2_Management_AutoReliefCooldown>救济冷却：{0} 天</PPTE2_Management_AutoReliefCooldown>
+  <PPTE2_Management_AutoReliefCooldownTip>同一囚犯两次救济的最小间隔。范围 0.5~5 天，默认 1 天。</PPTE2_Management_AutoReliefCooldownTip>
 
   <!-- 分区 5：地下秩序（{0} = 饭票名 / 百分比） -->
-  <PPTE2_V250_EnableInformants>启用线人（二五仔）</PPTE2_V250_EnableInformants>
-  <PPTE2_V250_EnableInformantsTip>可花{0}策反囚犯当线人，定期汇报越狱 / 骚乱等阴谋。默认：开。</PPTE2_V250_EnableInformantsTip>
-  <PPTE2_V250_InformantRecruitCost>策反花费（{0}）</PPTE2_V250_InformantRecruitCost>
-  <PPTE2_V250_InformantRecruitCostTip>策反一名线人的花费（直接发给该囚犯）。默认 50。</PPTE2_V250_InformantRecruitCostTip>
-  <PPTE2_V250_InformantExposeChance>线人暴露概率：每天 {0}%</PPTE2_V250_InformantExposeChance>
-  <PPTE2_V250_InformantExposeChanceTip>线人每天被发现的概率；暴露后线人失效并可能被围殴。范围 0~20%/天，默认 4%/天。</PPTE2_V250_InformantExposeChanceTip>
-  <PPTE2_V250_EnablePrisonBoss>启用狱霸</PPTE2_V250_EnablePrisonBoss>
-  <PPTE2_V250_EnablePrisonBossTip>囚犯够多时会自然产生狱霸，向其他囚犯收保护费。默认：开。</PPTE2_V250_EnablePrisonBossTip>
-  <PPTE2_V250_BossMinPrisoners>狱霸产生人数门槛</PPTE2_V250_BossMinPrisoners>
-  <PPTE2_V250_BossMinPrisonersTip>同一张地图上的成年囚犯达到此数才会产生狱霸。范围 2~20，默认 4。</PPTE2_V250_BossMinPrisonersTip>
-  <PPTE2_V250_ProtectionFeePerDay>保护费（{0}/天）</PPTE2_V250_ProtectionFeePerDay>
-  <PPTE2_V250_ProtectionFeePerDayTip>每个囚犯每天交给狱霸的{0}。默认 3。</PPTE2_V250_ProtectionFeePerDayTip>
-  <PPTE2_V250_BossEmergeDelay>新狱霸上位延迟：{0} 天</PPTE2_V250_BossEmergeDelay>
-  <PPTE2_V250_BossEmergeDelayTip>旧狱霸消失后，新狱霸上位的等待时间。范围 0~5 天，默认 1 天。</PPTE2_V250_BossEmergeDelayTip>
+  <PPTE2_Management_EnableInformants>启用线人（二五仔）</PPTE2_Management_EnableInformants>
+  <PPTE2_Management_EnableInformantsTip>可花{0}策反囚犯当线人，定期汇报越狱 / 骚乱等阴谋。默认：开。</PPTE2_Management_EnableInformantsTip>
+  <PPTE2_Management_InformantRecruitCost>策反花费（{0}）</PPTE2_Management_InformantRecruitCost>
+  <PPTE2_Management_InformantRecruitCostTip>策反一名线人的花费（直接发给该囚犯）。默认 50。</PPTE2_Management_InformantRecruitCostTip>
+  <PPTE2_Management_InformantExposeChance>线人暴露概率：每天 {0}%</PPTE2_Management_InformantExposeChance>
+  <PPTE2_Management_InformantExposeChanceTip>线人每天被发现的概率；暴露后线人失效并可能被围殴。范围 0~20%/天，默认 4%/天。</PPTE2_Management_InformantExposeChanceTip>
+  <PPTE2_Management_EnablePrisonBoss>启用狱霸</PPTE2_Management_EnablePrisonBoss>
+  <PPTE2_Management_EnablePrisonBossTip>囚犯够多时会自然产生狱霸，向其他囚犯收保护费。默认：开。</PPTE2_Management_EnablePrisonBossTip>
+  <PPTE2_Management_BossMinPrisoners>狱霸产生人数门槛</PPTE2_Management_BossMinPrisoners>
+  <PPTE2_Management_BossMinPrisonersTip>同一张地图上的成年囚犯达到此数才会产生狱霸。范围 2~20，默认 4。</PPTE2_Management_BossMinPrisonersTip>
+  <PPTE2_Management_ProtectionFeePerDay>保护费（{0}/天）</PPTE2_Management_ProtectionFeePerDay>
+  <PPTE2_Management_ProtectionFeePerDayTip>每个囚犯每天交给狱霸的{0}。默认 3。</PPTE2_Management_ProtectionFeePerDayTip>
+  <PPTE2_Management_BossEmergeDelay>新狱霸上位延迟：{0} 天</PPTE2_Management_BossEmergeDelay>
+  <PPTE2_Management_BossEmergeDelayTip>旧狱霸消失后，新狱霸上位的等待时间。范围 0~5 天，默认 1 天。</PPTE2_Management_BossEmergeDelayTip>
 
   <!-- 分区 6：斗兽场（{0} = 饭票名 / 小时数） -->
-  <PPTE2_V250_EnableArena>启用斗兽场</PPTE2_V250_EnableArena>
-  <PPTE2_V250_EnableArenaTip>定期举办囚犯角斗，胜者赢得{0}奖池。默认：开。</PPTE2_V250_EnableArenaTip>
-  <PPTE2_V250_ArenaPurseTickets>胜者额外奖励（{0}）</PPTE2_V250_ArenaPurseTickets>
-  <PPTE2_V250_ArenaPurseTicketsTip>胜者额外获得的饭票。默认 0 = 纯掠夺制：赢家通吃输家全部余额，不增发饭票。</PPTE2_V250_ArenaPurseTicketsTip>
-  <PPTE2_V250_ArenaCooldownHours>参赛间隔：{0} 小时</PPTE2_V250_ArenaCooldownHours>
-  <PPTE2_V250_ArenaCooldownHoursTip>同一囚犯两次参赛的最小间隔（整数小时）。范围 0~48，默认 12。</PPTE2_V250_ArenaCooldownHoursTip>
+  <PPTE2_Management_EnableArena>启用斗兽场</PPTE2_Management_EnableArena>
+  <PPTE2_Management_EnableArenaTip>定期举办囚犯角斗，胜者赢得{0}奖池。默认：开。</PPTE2_Management_EnableArenaTip>
+  <PPTE2_Management_ArenaPurseTickets>胜者额外奖励（{0}）</PPTE2_Management_ArenaPurseTickets>
+  <PPTE2_Management_ArenaPurseTicketsTip>胜者额外获得的饭票。默认 0 = 纯掠夺制：赢家通吃输家全部余额，不增发饭票。</PPTE2_Management_ArenaPurseTicketsTip>
+  <PPTE2_Management_ArenaCooldownHours>参赛间隔：{0} 小时</PPTE2_Management_ArenaCooldownHours>
+  <PPTE2_Management_ArenaCooldownHoursTip>同一囚犯两次参赛的最小间隔（整数小时）。范围 0~48，默认 12。</PPTE2_Management_ArenaCooldownHoursTip>
 
-  <!-- ===== v2.5.0 · UI ===== -->
+  <!-- =====  · UI ===== -->
 
-  <!-- v2.5.0：配置囚犯窗口新增区 -->
+  <!-- ：配置囚犯窗口新增区 -->
   <PPTE2_FeeMedical>医疗费</PPTE2_FeeMedical>
   <PPTE2_MealMaxPriceTitle>伙食标准</PPTE2_MealMaxPriceTitle>
   <PPTE2_MealMaxPriceOverrideLabel>单餐{0}上限（0/留空 = 跟随全局）</PPTE2_MealMaxPriceOverrideLabel>
   <PPTE2_MealMaxPriceEffective>当前生效上限：{0}</PPTE2_MealMaxPriceEffective>
   <PPTE2_MealMaxPriceUnlimited>不限</PPTE2_MealMaxPriceUnlimited>
 
-  <!-- v2.5.0：收支流水（配置窗口只读区 + 总览表流水列 tooltip 共用） -->
+  <!-- ：收支流水（配置窗口只读区 + 总览表流水列 tooltip 共用） -->
   <PPTE2_LedgerTitle>收支流水</PPTE2_LedgerTitle>
   <PPTE2_LedgerEarned>累计进账：{0} {1}</PPTE2_LedgerEarned>
   <PPTE2_LedgerSpent>累计支出：{0} {1}</PPTE2_LedgerSpent>
@@ -414,7 +414,7 @@
   <PPTE2_LedgerCellEarn>收{0}</PPTE2_LedgerCellEarn>
   <PPTE2_LedgerCellSpend>支{0}</PPTE2_LedgerCellSpend>
 
-  <!-- v2.5.0：批量操作 -->
+  <!-- ：批量操作 -->
   <PPTE2_BatchActions>批量操作</PPTE2_BatchActions>
   <PPTE2_BatchSelectAll>全选</PPTE2_BatchSelectAll>
   <PPTE2_BatchSelectNone>全不选</PPTE2_BatchSelectNone>
@@ -433,9 +433,9 @@
   <PPTE2_BatchFoodMulDone>已将 {0} 名囚犯的个人食物倍率设为 {1}。</PPTE2_BatchFoodMulDone>
   <PPTE2_BatchWageMulDone>已将 {0} 名囚犯的个人工资倍率设为 {1}。</PPTE2_BatchWageMulDone>
 
-  <!-- ===== v2.5.0 · Underworld ===== -->
+  <!-- =====  · Underworld ===== -->
 
-  <!-- ===== v2.5.0 F0 二五仔（线人）/ F1 狱霸 ===== -->
+  <!-- =====  F0 二五仔（线人）/ F1 狱霸 ===== -->
 
   <!-- 策反按钮与确认 -->
   <PPTE2_RecruitInformant>策反为线人（{0} {1}）</PPTE2_RecruitInformant>
@@ -474,7 +474,7 @@
   <PPTE2_ColEscapeRiskCannot>无</PPTE2_ColEscapeRiskCannot>
   <PPTE2_ColDebtWebTip>该囚犯的借贷关系（数据来源：线人）。欠 = 欠别人的{0}；放 = 别人欠他的{0}。</PPTE2_ColDebtWebTip>
 
-  <!-- ===== v2.5.0 · Arena ===== -->
+  <!-- =====  · Arena ===== -->
 
   <!-- 右键菜单与目标选择 -->
   <PPTE2_ArenaOption>组织斗兽…</PPTE2_ArenaOption>
@@ -512,7 +512,7 @@
   <PPTE2_ArenaSpareThem>放过他们</PPTE2_ArenaSpareThem>
   <PPTE2_ArenaExecuteWhoTitle>处死谁</PPTE2_ArenaExecuteWhoTitle>
   <PPTE2_ArenaExecuteWhoText>选择要处死的囚犯（关闭本窗口 = 谁都不杀）。</PPTE2_ArenaExecuteWhoText>
-  <PPTE2_ArenaExecutedMsg>{0} 已被处决。</PPTE2_ArenaExecutedMsg>
+  <PPTE2_ArenaExecutedMsg>{0} 已被下令处决，典狱长会执行。</PPTE2_ArenaExecutedMsg>
 
   <!-- 抗拒死斗（关系好） -->
   <PPTE2_ArenaRefuseKillTitle>囚犯抗拒死斗</PPTE2_ArenaRefuseKillTitle>
@@ -525,10 +525,190 @@
   <PPTE2_ArenaLetItGo>随他去</PPTE2_ArenaLetItGo>
 
 
-  <!-- ===== v2.5.0 · Arena 斗兽点补充 ===== -->
+  <!-- =====  · Arena 斗兽点补充 ===== -->
   <PPTE2_ArenaNA_NoSpot>需要先建造斗兽点（建筑规划 → 杂项）</PPTE2_ArenaNA_NoSpot>
   <PPTE2_ArenaUnreachableMsg>囚犯无法到达斗兽点（门锁着或不在活动区内），无法组织比赛。</PPTE2_ArenaUnreachableMsg>
   <PPTE2_ArenaAssemblingMsg>{0} 与 {1} 正在走向斗兽点……</PPTE2_ArenaAssemblingMsg>
   <PPTE2_ArenaAssembleFailMsg>{0} 与 {1} 没能在时限内到达斗兽点，比赛取消。</PPTE2_ArenaAssembleFailMsg>
+
+  <!-- ===== ：成瘾品 / 轮盘赌 / 器官 / 派系赎回 ===== -->
+  <PPTE2_FeatureDrugPurchase>购买成瘾品</PPTE2_FeatureDrugPurchase>
+  <PPTE2_DrugBuyMote>买药 -{0} {1}</PPTE2_DrugBuyMote>
+  <PPTE2_DrugPurchasedMsg>{0} 付了 {1}，买下并使用了成瘾品。</PPTE2_DrugPurchasedMsg>
+  <PPTE2_DrugPurchaseBlocked>{0} 想买成瘾品，但付不起 {1} {2}。</PPTE2_DrugPurchaseBlocked>
+  <PPTE2_OrganSaleNoLongerNeeded>{0} 已经不再缺钱，卖器官的请求自动取消。</PPTE2_OrganSaleNoLongerNeeded>
+  <PPTE2_Management_SecDrugs>成瘾品交易</PPTE2_Management_SecDrugs>
+  <PPTE2_Management_EnableDrugs>启用囚犯购买成瘾品</PPTE2_Management_EnableDrugs>
+  <PPTE2_Management_EnableDrugsTip>有化学依赖或对化学品感兴趣的囚犯会花{0}从殖民地库存购买成瘾品。默认：开。</PPTE2_Management_EnableDrugsTip>
+  <PPTE2_Management_DrugPriceMul>成瘾品价格倍率：{0}</PPTE2_Management_DrugPriceMul>
+  <PPTE2_Management_DrugPriceMulTip>药物市价×汇率×此倍率。范围 0.1~5，默认 1.0。</PPTE2_Management_DrugPriceMulTip>
+  <PPTE2_Management_DrugChance>购买意愿：{0}</PPTE2_Management_DrugChance>
+  <PPTE2_Management_DrugChanceTip>冷却结束后每次检查真正下单的概率。默认 50%。</PPTE2_Management_DrugChanceTip>
+  <PPTE2_Management_DrugCooldown>购买间隔：{0} 天</PPTE2_Management_DrugCooldown>
+  <PPTE2_Management_DrugCooldownTip>同一囚犯两次购买的最小间隔，默认 1 天。</PPTE2_Management_DrugCooldownTip>
+  <PPTE2_Management_DrugWhitelist>允许自动购买的成瘾品</PPTE2_Management_DrugWhitelist>
+  <PPTE2_Management_SecOrgan>器官贩卖修正</PPTE2_Management_SecOrgan>
+  <PPTE2_Management_OrganBalance>主动卖器官余额门槛：{0}</PPTE2_Management_OrganBalance>
+  <PPTE2_Management_OrganBalanceTip>可用余额达到此值的囚犯不会主动请求卖器官。默认 10 {0}。</PPTE2_Management_OrganBalanceTip>
+  <PPTE2_Management_SecRoulette>轮盘赌</PPTE2_Management_SecRoulette>
+  <PPTE2_Management_EnableRoulette>启用轮盘赌</PPTE2_Management_EnableRoulette>
+  <PPTE2_Management_EnableRouletteTip>两名囚犯共用一把左轮，赢家拿走输家全部{0}；围观囚犯会自愿下注。默认：开。</PPTE2_Management_EnableRouletteTip>
+  <PPTE2_Management_RoulettePurse>每发子弹奖金：{0}</PPTE2_Management_RoulettePurse>
+  <PPTE2_Management_RoulettePurseTip>总奖金=此值×装弹数；0 = 纯掠夺制。默认 20 {0}。</PPTE2_Management_RoulettePurseTip>
+  <PPTE2_Management_RouletteCooldown>参赛间隔：{0} 小时</PPTE2_Management_RouletteCooldown>
+  <PPTE2_Management_RouletteCooldownTip>同一囚犯两次参赛的最小间隔，默认 12 小时。</PPTE2_Management_RouletteCooldownTip>
+  <PPTE2_Management_RouletteReserve>下注保留底金：{0}</PPTE2_Management_RouletteReserve>
+  <PPTE2_Management_RouletteReserveTip>观众下注后至少保留的{0}，默认 10。</PPTE2_Management_RouletteReserveTip>
+  <PPTE2_Management_RouletteBetFraction>单场上限：余额的 {0}%</PPTE2_Management_RouletteBetFraction>
+  <PPTE2_Management_RouletteBetFractionTip>每名观众单场最多拿出的可支配余额比例，默认 25%。</PPTE2_Management_RouletteBetFractionTip>
+  <PPTE2_Management_SecRedemption>派系赎回</PPTE2_Management_SecRedemption>
+  <PPTE2_Management_EnableRedemption>启用通讯台派系赎回</PPTE2_Management_EnableRedemption>
+  <PPTE2_Management_EnableRedemptionTip>可联系囚犯原派系，由其支付白银赎回囚犯。默认：开。</PPTE2_Management_EnableRedemptionTip>
+  <PPTE2_Management_RedemptionMin>赎金下限：市价的 {0} 倍</PPTE2_Management_RedemptionMin>
+  <PPTE2_Management_RedemptionMinTip>可报价下限=囚犯市场价值×此系数，默认 0.50。</PPTE2_Management_RedemptionMinTip>
+  <PPTE2_Management_RedemptionMax>赎金上限：市价的 {0} 倍</PPTE2_Management_RedemptionMax>
+  <PPTE2_Management_RedemptionMaxTip>可报价上限=囚犯市场价值×此系数，默认 1.50。</PPTE2_Management_RedemptionMaxTip>
+  <PPTE2_Management_RedemptionBase>赎回基础成功率：{0}</PPTE2_Management_RedemptionBase>
+  <PPTE2_Management_RedemptionBaseTip>社交与关系修正前的基础成功率，默认 65%。</PPTE2_Management_RedemptionBaseTip>
+  <PPTE2_Management_RedemptionSocial>每级社交加成：{0}%</PPTE2_Management_RedemptionSocial>
+  <PPTE2_Management_RedemptionSocialTip>打电话者每级社交技能增加的成功率，默认 2%/级。</PPTE2_Management_RedemptionSocialTip>
+  <PPTE2_Management_RedemptionGoodwill>每点派系好感加成：{0}%</PPTE2_Management_RedemptionGoodwill>
+  <PPTE2_Management_RedemptionGoodwillTip>派系对殖民地的每点好感增加的成功率，默认 0.2%/点。</PPTE2_Management_RedemptionGoodwillTip>
+  <PPTE2_Management_RedemptionPenalty>报价惩罚：{0}</PPTE2_Management_RedemptionPenalty>
+  <PPTE2_Management_RedemptionPenaltyTip>按报价接近上限的比例扣减成功率，默认 0.35。</PPTE2_Management_RedemptionPenaltyTip>
+  <PPTE2_Management_RedemptionCooldown>赎回冷却：{0} 天</PPTE2_Management_RedemptionCooldown>
+  <PPTE2_Management_RedemptionCooldownTip>同一囚犯两次赎回尝试的最小间隔，默认 2 天。</PPTE2_Management_RedemptionCooldownTip>
+
+  <PPTE2_RouletteOption>组织轮盘赌…</PPTE2_RouletteOption>
+  <PPTE2_RouletteChooseOpponent>为 {0} 点选另一名参赛囚犯，右键取消</PPTE2_RouletteChooseOpponent>
+  <PPTE2_RouletteInvalidOpponent>无效的对手：必须是同图另一名囚犯</PPTE2_RouletteInvalidOpponent>
+  <PPTE2_RouletteNA_Disabled>轮盘赌已在设置中关闭</PPTE2_RouletteNA_Disabled>
+  <PPTE2_RouletteNA_Generic>无法参赛</PPTE2_RouletteNA_Generic>
+  <PPTE2_RouletteNA_Incapable>倒地或无行动能力</PPTE2_RouletteNA_Incapable>
+  <PPTE2_RouletteNA_Mental>精神崩溃或正在越狱</PPTE2_RouletteNA_Mental>
+  <PPTE2_RouletteNA_Armed>参赛前必须空手</PPTE2_RouletteNA_Armed>
+  <PPTE2_RouletteNA_InProgress>已有比赛进行中</PPTE2_RouletteNA_InProgress>
+  <PPTE2_RouletteNA_Cooldown>{0} 还在参赛冷却中</PPTE2_RouletteNA_Cooldown>
+  <PPTE2_RouletteNA_NoSpot>需要先建造斗兽点</PPTE2_RouletteNA_NoSpot>
+  <PPTE2_ArenaNA_RouletteInProgress>轮盘赌正在进行</PPTE2_ArenaNA_RouletteInProgress>
+  <PPTE2_RouletteSetupTitle>轮盘赌</PPTE2_RouletteSetupTitle>
+  <PPTE2_RouletteWarning>实弹会当场打死输家，且无法中止。确认前请确保你愿意失去这名囚犯。</PPTE2_RouletteWarning>
+  <PPTE2_RouletteMatchup>{0} 对阵 {1}</PPTE2_RouletteMatchup>
+  <PPTE2_RouletteChooseGun>选择左轮：</PPTE2_RouletteChooseGun>
+  <PPTE2_RouletteBullets>装弹数：{0} / 6</PPTE2_RouletteBullets>
+  <PPTE2_RoulettePursePreview>胜者额外奖金：{0} {1}</PPTE2_RoulettePursePreview>
+  <PPTE2_RouletteBetExplain>附近爱赌的囚犯会自行判断是否围观、支持谁以及下注多少；他们拿出的是自己的饭票。</PPTE2_RouletteBetExplain>
+  <PPTE2_RouletteCancel>取消</PPTE2_RouletteCancel>
+  <PPTE2_RouletteConfirm>开始轮盘赌</PPTE2_RouletteConfirm>
+  <PPTE2_RouletteCannotStart>轮盘赌无法开始，请检查囚犯、左轮与场地状态</PPTE2_RouletteCannotStart>
+  <PPTE2_RouletteAssemblingMsg>{0} 与 {1} 的轮盘赌开始集结：{2} 发子弹，胜者奖金 {3} {4}。</PPTE2_RouletteAssemblingMsg>
+  <PPTE2_RouletteBetMote>押 {0} → {1}</PPTE2_RouletteBetMote>
+  <PPTE2_RouletteStartMsg>{0} 与 {1} 就位。{2} 先手，扣下扳机……</PPTE2_RouletteStartMsg>
+  <PPTE2_RouletteClickMsg>{0} 扣动第 {1} 仓——空枪。</PPTE2_RouletteClickMsg>
+  <PPTE2_RouletteShotMsg>{0} 扣动第 {1} 仓——实弹！</PPTE2_RouletteShotMsg>
+  <PPTE2_RouletteCancelledMsg>轮盘赌已取消。</PPTE2_RouletteCancelledMsg>
+  <PPTE2_RouletteRefundMsg>已退还注池 {0} {1}。</PPTE2_RouletteRefundMsg>
+  <PPTE2_RouletteWinMsg>{0} 活了下来，拿走 {1} 的全部 {2} {4}，外加 {3} {4} 奖金；{5} 笔囚犯注单已结算。</PPTE2_RouletteWinMsg>
+
+  <!-- 轮盘赌反戈 -->
+  <PPTE2_RouletteBetrayalLetterLabel>轮盘赌失控</PPTE2_RouletteBetrayalLetterLabel>
+  <PPTE2_RouletteBetrayalLetterText>{0} 突然把左轮转向 {1}，正举枪瞄准。你可以在约五秒内阻止，或者放任事态发展。</PPTE2_RouletteBetrayalLetterText>
+  <PPTE2_RouletteBetrayalStop>阻止（结束比赛）</PPTE2_RouletteBetrayalStop>
+  <PPTE2_RouletteBetrayalAllow>不阻止</PPTE2_RouletteBetrayalAllow>
+  <PPTE2_RouletteBetrayalWarnMsg>{0} 举枪对准了 {1}！</PPTE2_RouletteBetrayalWarnMsg>
+  <PPTE2_RouletteBetrayalStoppedMsg>你制止了 {0}，轮盘赌作废。</PPTE2_RouletteBetrayalStoppedMsg>
+  <PPTE2_RouletteBetrayalOverMsg>{0} 的反戈把比赛变成了场外私斗。</PPTE2_RouletteBetrayalOverMsg>
+  <PPTE2_RouletteBetrayalRefundMsg>比赛作废，已退还注池 {0} {1}。</PPTE2_RouletteBetrayalRefundMsg>
+  <PPTE2_RouletteBetrayalSeizedKillMsg>{1} 夺过枪并扣下扳机——实弹！{0} 当场倒地死亡。</PPTE2_RouletteBetrayalSeizedKillMsg>
+  <PPTE2_RouletteBetrayalSeizedClickMsg>{1} 夺过枪扣下扳机，却是空枪；随后把 {0} 按在地上一顿痛打。</PPTE2_RouletteBetrayalSeizedClickMsg>
+  <PPTE2_RouletteBetrayalDisarmedMsg>{1} 打落了 {0} 手里的枪，赤手空拳把 {0} 打倒在地。</PPTE2_RouletteBetrayalDisarmedMsg>
+  <PPTE2_RouletteBetrayalShotTargetMsg>{0} 抢先开枪——实弹击中 {1}，{1} 当场死亡。</PPTE2_RouletteBetrayalShotTargetMsg>
+  <PPTE2_RouletteBrawlDisarmedMsg>{1} 打落了 {0} 手里的枪，两人随即扭打起来。</PPTE2_RouletteBrawlDisarmedMsg>
+  <PPTE2_RouletteBrawlSeizedClickMsg>{1} 夺过枪扣下扳机，却是空枪；两人随即扭打起来。</PPTE2_RouletteBrawlSeizedClickMsg>
+  <PPTE2_RouletteBrawlResultMsg>{0} 把 {1} 打倒在地。</PPTE2_RouletteBrawlResultMsg>
+  <PPTE2_RouletteBrawlKillMsg>{0} 把 {1} 打死了。</PPTE2_RouletteBrawlKillMsg>
+  <PPTE2_RouletteBrawlDrawMsg>{0} 和 {1} 扭打成一团，最后都倒下了。</PPTE2_RouletteBrawlDrawMsg>
+  <PPTE2_RouletteBrawlTimeoutMsg>斗殴迟迟没有结果。</PPTE2_RouletteBrawlTimeoutMsg>
+  <PPTE2_RouletteBetrayalExecutedMsg>你下令处决违规开枪的 {0}，典狱长会执行。</PPTE2_RouletteBetrayalExecutedMsg>
+  <PPTE2_RouletteBetrayalDispositionLabel>如何处置违规囚犯</PPTE2_RouletteBetrayalDispositionLabel>
+  <PPTE2_RouletteBetrayalDispositionText>{0} 在轮盘赌中违规开枪，你可以处置他，也可以放他一马。</PPTE2_RouletteBetrayalDispositionText>
+  <PPTE2_RouletteBetrayalExecute>处决</PPTE2_RouletteBetrayalExecute>
+  <PPTE2_RouletteBetrayalSpare>放过</PPTE2_RouletteBetrayalSpare>
+
+  <PPTE2_RedemptionOption>联系派系赎回囚犯…</PPTE2_RedemptionOption>
+  <PPTE2_RedemptionTitle>派系赎回</PPTE2_RedemptionTitle>
+  <PPTE2_RedemptionSelectHint>选择一名囚犯，向他的原派系提出赎人报价。</PPTE2_RedemptionSelectHint>
+  <PPTE2_RedemptionPrisoner>{0}（{1}）</PPTE2_RedemptionPrisoner>
+  <PPTE2_RedemptionValue>市场价值：{0} 白银；可报价 {1}～{2} 白银</PPTE2_RedemptionValue>
+  <PPTE2_RedemptionAmount>赎金报价：{0} 白银</PPTE2_RedemptionAmount>
+  <PPTE2_RedemptionChance>成功率：{0}（社交 {1}）</PPTE2_RedemptionChance>
+  <PPTE2_RedemptionInProgress>赎回谈判进行中……</PPTE2_RedemptionInProgress>
+  <PPTE2_RedemptionCooldown>该囚犯的赎回冷却还剩 {0} 天。</PPTE2_RedemptionCooldown>
+  <PPTE2_RedemptionConfirm>联系派系</PPTE2_RedemptionConfirm>
+  <PPTE2_RedemptionBlocked>{0} 现在无法发起赎人通话。</PPTE2_RedemptionBlocked>
+  <PPTE2_RedemptionFailed>{0} 的派系（{1}）拒绝了 {2} 白银的赎回报价。</PPTE2_RedemptionFailed>
+  <PPTE2_RedemptionLetterLabel>派系赎回成功</PPTE2_RedemptionLetterLabel>
+  <PPTE2_RedemptionLetterText>{1} 接受了 {2} 白银的赎金，{0} 已被释放并交还派系。白银已空投到通讯台附近。</PPTE2_RedemptionLetterText>
+
+  <!-- 自愿卖肉 / 卖植入物 -->
+  <PPTE2_PendingFlesh>卖肉</PPTE2_PendingFlesh>
+  <PPTE2_PendingImplant>卖植入物</PPTE2_PendingImplant>
+  <PPTE2_FleshSaleRequestLetterLabel>囚犯请求卖肉</PPTE2_FleshSaleRequestLetterLabel>
+  <PPTE2_FleshSaleRequestMsg>{0} 快饿死了，想卖掉一部分{1}上的肉换 {2}。手术会留下永久疤痕，但不会切掉部位。</PPTE2_FleshSaleRequestMsg>
+  <PPTE2_FleshSaleRequestPending>{0} 请求卖掉{1}上的肉换 {2}</PPTE2_FleshSaleRequestPending>
+  <PPTE2_FleshSaleApprove>批准卖肉</PPTE2_FleshSaleApprove>
+  <PPTE2_FleshSaleReject>拒绝</PPTE2_FleshSaleReject>
+  <PPTE2_FleshSaleApproved>{0} 的卖肉交易已批准，等待医生对{1}动刀。</PPTE2_FleshSaleApproved>
+  <PPTE2_BodySaleRejected>{0} 的自愿交易被拒绝，短期内不会再来问。</PPTE2_BodySaleRejected>
+  <PPTE2_FleshSold>{0} 卖掉了{1}上的一小份肉：你获得 {2} 份{3}，{0} 得到 {4} {5}，并留下永久疤痕。</PPTE2_FleshSold>
+  <PPTE2_FleshSaleNoMeat>{0} 的种族没有可用的肉类，交易取消。</PPTE2_FleshSaleNoMeat>
+  <PPTE2_ImplantSaleRequestLetterLabel>囚犯请求卖植入物</PPTE2_ImplantSaleRequestLetterLabel>
+  <PPTE2_ImplantSaleRequestMsg>{0} 快饿死了，想把身上的 {1} 卖给你换 {2}。</PPTE2_ImplantSaleRequestMsg>
+  <PPTE2_ImplantSaleRequestPending>{0} 请求卖掉 {1} 换 {2}</PPTE2_ImplantSaleRequestPending>
+  <PPTE2_ImplantSaleApprove>批准拆售</PPTE2_ImplantSaleApprove>
+  <PPTE2_ImplantSaleReject>拒绝</PPTE2_ImplantSaleReject>
+  <PPTE2_ImplantSaleApproved>{0} 的拆售交易已批准，等待医生取出 {1}。</PPTE2_ImplantSaleApproved>
+  <PPTE2_ImplantSold>{0} 卖掉了 {1}：你获得 {2}，{0} 得到 {3} {4}。</PPTE2_ImplantSold>
+
+  <!-- v2.5.1 斗兽/轮盘 GUI 与动画事件 -->
+  <PPTE2_PairSetupFighterA>参赛者 A</PPTE2_PairSetupFighterA>
+  <PPTE2_PairSetupFighterB>参赛者 B</PPTE2_PairSetupFighterB>
+  <PPTE2_PairSetupPool>未参加</PPTE2_PairSetupPool>
+  <PPTE2_PairSetupCandidates>可参加的囚犯</PPTE2_PairSetupCandidates>
+  <PPTE2_PairSetupStart>开始</PPTE2_PairSetupStart>
+  <PPTE2_PairSetupCancel>取消</PPTE2_PairSetupCancel>
+  <PPTE2_PairSetupNoCandidates>没有符合条件的囚犯</PPTE2_PairSetupNoCandidates>
+  <PPTE2_PairSetupMelee>近战 {0}</PPTE2_PairSetupMelee>
+  <PPTE2_PairSetupTicketLine>{0} {1}</PPTE2_PairSetupTicketLine>
+  <PPTE2_PairSetupNeedA>请选择参赛者 A</PPTE2_PairSetupNeedA>
+  <PPTE2_PairSetupNeedB>请选择参赛者 B</PPTE2_PairSetupNeedB>
+  <PPTE2_PairSetupSamePawn>不能选同一名囚犯</PPTE2_PairSetupSamePawn>
+  <PPTE2_PairSetupEmptyRole>点击左侧囚犯分配</PPTE2_PairSetupEmptyRole>
+  <PPTE2_PairSetupAssignHint>点击分配；右键移除。</PPTE2_PairSetupAssignHint>
+  <PPTE2_PairSetupRemove>移除</PPTE2_PairSetupRemove>
+  <PPTE2_PairSetupRules>规则</PPTE2_PairSetupRules>
+  <PPTE2_ArenaPanelTitle>组织斗兽</PPTE2_ArenaPanelTitle>
+  <PPTE2_ArenaPanelHint>选择两名囚犯和赛制。两人到斗兽点到齐后开打，附近够得着的囚犯会来围观。</PPTE2_ArenaPanelHint>
+  <PPTE2_ArenaPanelMode>赛制</PPTE2_ArenaPanelMode>
+  <PPTE2_ArenaPanelDeathHint>死斗：打到一方死亡。倒地的败者会被胜者处决，胜者掠夺败者的全部饭票。</PPTE2_ArenaPanelDeathHint>
+  <PPTE2_ArenaPanelSparHint>点到为止：一方倒地即停，胜者掠夺败者的全部饭票。</PPTE2_ArenaPanelSparHint>
+  <PPTE2_ArenaPanelMatchup>对阵：{0} vs {1}</PPTE2_ArenaPanelMatchup>
+  <PPTE2_ArenaPanelRules>胜者掠夺败者的全部饭票。死斗会处决倒地的败者；双方关系好时可能抗命。</PPTE2_ArenaPanelRules>
+  <PPTE2_ArenaRemoveSpot>移除斗兽点</PPTE2_ArenaRemoveSpot>
+  <PPTE2_ArenaSpotRemoved>斗兽点已移除。</PPTE2_ArenaSpotRemoved>
+  <PPTE2_ArenaCannotStart>斗兽无法开始，请检查斗兽点、参赛者状态和是否已有比赛。</PPTE2_ArenaCannotStart>
+  <PPTE2_RouletteNeedGun>赌桌里没有左轮手枪（建造赌桌时会自带一把）</PPTE2_RouletteNeedGun>
+  <PPTE2_RouletteNeedSeats>赌桌两侧需要各放一把没人坐的凳子或椅子</PPTE2_RouletteNeedSeats>
+  <PPTE2_RoulettePanelTitle>轮盘赌</PPTE2_RoulettePanelTitle>
+  <PPTE2_RoulettePanelHint>选两名囚犯坐到赌桌两端。桌面上的左轮由当前回合的人拿起来对自己扣扳机；两人轮流，直到实弹响起。</PPTE2_RoulettePanelHint>
+  <PPTE2_RoulettePanelBullets>装弹数：{0} / 6</PPTE2_RoulettePanelBullets>
+  <PPTE2_RoulettePanelRisk>{0} 发实弹、{1} 个空仓。实弹会当场打死开枪的囚犯。</PPTE2_RoulettePanelRisk>
+  <PPTE2_RoulettePanelTableHint>赌桌两侧要各有一把空凳子。附近爱赌的囚犯会自行围观和下注；桌子被拆或枪被毁会中止比赛。</PPTE2_RoulettePanelTableHint>
+  <PPTE2_RoulettePanelRules>实弹会当场打死开枪者，空枪换人。反戈、迟疑、补枪都是小概率事件；反戈空枪后会演变成原版社交斗殴。</PPTE2_RoulettePanelRules>
+  <PPTE2_RouletteHesitateMote>犹豫了…</PPTE2_RouletteHesitateMote>
+  <PPTE2_RouletteReloadMsg>六个弹仓都打空了，重新装填 {0} 发实弹，继续。</PPTE2_RouletteReloadMsg>
+  <PPTE2_RouletteExtraClickMsg>{0} 扣动第 {1} 仓，还是空枪——他对着自己又补了一下。</PPTE2_RouletteExtraClickMsg>
+  <PPTE2_RouletteExtraShotMsg>{0} 补了一枪，第 {1} 仓是实弹！</PPTE2_RouletteExtraShotMsg>
+  <PPTE2_RouletteCancelUnreachable>{0} 与 {1} 没能在时限内坐到赌桌两侧，轮盘赌取消。</PPTE2_RouletteCancelUnreachable>
 
 </LanguageData>
